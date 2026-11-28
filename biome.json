@@ -9,26 +9,16 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
-      "!node_modules",
-      "!.next",
       "!dist",
-      "!build",
       "!graphql/generated.ts",
       "!public/assets/matomo.js"
     ]
   },
   "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
+    "indentStyle": "space"
   },
   "linter": {
-    "enabled": true,
     "rules": {
-      "recommended": true,
-      "correctness": {
-        "useExhaustiveDependencies": "warn"
-      },
       "suspicious": {
         "noExplicitAny": "error"
       }
@@ -36,13 +26,6 @@
     "domains": {
       "next": "recommended",
       "react": "recommended"
-    }
-  },
-  "assist": {
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
     }
   },
   "overrides": [
@@ -57,7 +40,6 @@
             "noSvgWithoutTitle": "warn",
             "useAriaPropsSupportedByRole": "warn",
             "useButtonType": "warn",
-            "useMediaCaption": "warn",
             "useSemanticElements": "warn",
             "useValidAnchor": "warn"
           },
@@ -70,7 +52,6 @@
           "suspicious": {
             "noArrayIndexKey": "warn",
             "noDoubleEquals": "warn",
-            "noImplicitAnyLet": "warn",
             "useIterableCallbackReturn": "warn"
           }
         }

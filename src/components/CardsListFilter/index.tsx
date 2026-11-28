@@ -4,7 +4,7 @@ import { CardsListFilterRecord } from "@/graphql/generated";
 import { usePages } from "@/src/contexts/PagesContext";
 import { Select } from "design-react-kit";
 import { CardMisura } from "@/src/components/CardMisura";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 import styles from "./index.module.scss";
 import classNames from "classnames/bind";
@@ -31,7 +31,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
       .replace(/(^-|-$)/g, "");
   };
 
-  const updateVisibleCards = () => {
+  const updateVisibleCards = useCallback(() => {
     const elements = document.querySelectorAll(
       "[data-beneficiari][data-promotore]"
     );
@@ -62,7 +62,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
     });
 
     setVisibleCards(hasVisibleCards);
-  };
+  }, []);
 
   const handleChangePromotore = (selectedOption: string) => {
     if (selectedOption === "") {
@@ -95,7 +95,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
   // Update visible cards state on component mount
   useEffect(() => {
     updateVisibleCards();
-  }, []);
+  }, [updateVisibleCards]);
 
   return (
     <div className={cn("container-xxl px-md-4 py-lg-5")}>

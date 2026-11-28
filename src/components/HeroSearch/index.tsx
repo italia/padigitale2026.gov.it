@@ -332,6 +332,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const previousFilters = useRef<string[] | null>(null);
 
   // Inizializza il componente e leggi la pagina dall'URL
   useEffect(() => {
@@ -343,9 +344,11 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
     }
   }, []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Reset pagination when the selected filters change.
   useEffect(() => {
-    if (mounted && currentPage > 1) {
+    if (!mounted || previousFilters.current === selectedFilters) return;
+    previousFilters.current = selectedFilters;
+
+    if (currentPage > 1) {
       setCurrentPage(1);
       const searchParams = new URLSearchParams(window.location.search);
       searchParams.delete("page");
@@ -353,7 +356,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
         scroll: false,
       });
     }
-  }, [selectedFilters, mounted, router]);
+  }, [selectedFilters, currentPage, mounted, router]);
 
   // Aggiorna l'URL quando cambia la pagina
   useEffect(() => {

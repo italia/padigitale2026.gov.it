@@ -2,7 +2,7 @@
 
 import { AccordionsFilterRecord } from "@/graphql/generated";
 import { usePages } from "@/src/contexts/PagesContext";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   Select,
   Accordion,
@@ -21,7 +21,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
   const { items } = props;
   const { misuras, enteBeneficiarios } = usePages();
 
-  const createSlug = (text: string) => {
+  const createSlug = useCallback((text: string) => {
     return text
       .toLowerCase()
       .replace(/à/g, "a")
@@ -31,7 +31,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       .replace(/ù/g, "u")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
-  };
+  }, []);
 
   const [collapseElementOpen, setCollapseElement] = useState(
     items[0]?.titleMisura?.slug ? createSlug(items[0].titleMisura.slug) : ""
@@ -47,7 +47,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
   const [selectedBeneficiario, setSelectedBeneficiario] = useState<string>("");
   const [selectedMisura, setSelectedMisura] = useState<string>("");
 
-  const updateVisibleCards = () => {
+  const updateVisibleCards = useCallback(() => {
     const newVisibleCards: { [key: string]: boolean } = {};
     items.forEach((item, index) => {
       const accordionId = createSlug(
@@ -74,7 +74,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       newVisibleCards[accordionId] = hasVisibleCards;
     });
     setVisibleCards(newVisibleCards);
-  };
+  }, [createSlug, items]);
 
   const handleChangeMisura = (selectedOption: string) => {
     setSelectedMisura(selectedOption);
@@ -186,10 +186,9 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
     updateVisibleCards();
   };
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Initialize visible cards once on mount.
   useEffect(() => {
     updateVisibleCards();
-  }, []);
+  }, [updateVisibleCards]);
 
   // Scroll automatico all'apertura di un accordion
   useEffect(() => {

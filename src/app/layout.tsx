@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Script from "next/script";
 import { Titillium_Web, Roboto_Mono, Lora } from "next/font/google";
 
@@ -135,9 +136,12 @@ export default async function RootLayout({
 
         {/* Noscript fallback */}
         <noscript>
-          {/* biome-ignore lint/performance/noImgElement: Matomo's tracking pixel must work without JavaScript. */}
-          <img
-            src="https://ingestion.webanalytics.italia.it//matomo.php?idsite=${process.env.NEXT_PUBLIC_MATOMO_SITE_ID || 'R9pxNNv0Xm'}&rec=1&url=https://padigitale2026.gov.it/"
+          <Image
+            src={`https://ingestion.webanalytics.italia.it/matomo.php?idsite=${encodeURIComponent(process.env.NEXT_PUBLIC_MATOMO_SITE_ID || "R9pxNNv0Xm")}&rec=1&url=https://padigitale2026.gov.it/`}
+            width={1}
+            height={1}
+            unoptimized
+            loading="eager"
             style={{ border: 0 }}
             alt="tracker"
           />
