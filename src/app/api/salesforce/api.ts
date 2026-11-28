@@ -1,19 +1,23 @@
-import { sendPostToBetterStack } from '@/lib/datocms';
+import { type JsonValue, sendPostToBetterStack } from '@/lib/datocms';
 import { getSalesforceToken } from './auth';
-import { records } from './types';
+import type { records } from './types';
 
 const version = 'v57.0';
 
-// Funzione helper per il logging con BetterStack
-async function logToBetterStack(
+async function readSalesforceResponse(
   functionName: string,
-  // biome-ignore lint/suspicious/noExplicitAny: Salesforce requests and responses have endpoint-specific shapes.
-  payload: any,
+  payload: object,
   response: Response,
-  responseText: string,
-  // biome-ignore lint/suspicious/noExplicitAny: Salesforce requests and responses have endpoint-specific shapes.
-  responseData: any
-) {
+): Promise<JsonValue> {
+  const responseText = await response.text();
+  let responseData: JsonValue;
+  try {
+    responseData = JSON.parse(responseText);
+  } catch (error) {
+    console.log(error);
+    responseData = null;
+  }
+
   await sendPostToBetterStack({
     message: `${functionName} called`,
     level: "info",
@@ -28,6 +32,24 @@ async function logToBetterStack(
       }
     }
   });
+
+  const firstResult: JsonValue | undefined = Array.isArray(responseData)
+    ? responseData[0]
+    : undefined;
+  const hasErrors =
+    typeof firstResult === "object" &&
+    firstResult !== null &&
+    "errors" in firstResult &&
+    Array.isArray(firstResult.errors) &&
+    firstResult.errors.length > 0;
+
+  if (!response.ok || hasErrors) {
+    throw new Error(
+      `Errore nella richiesta a Salesforce: ${response.status} ${response.statusText}. Dettagli: ${responseText}`,
+    );
+  }
+
+  return responseData;
 }
 
 export async function upsertFaqAggiornamenti(records: records[]) {
@@ -51,24 +73,11 @@ export async function upsertFaqAggiornamenti(records: records[]) {
       body: JSON.stringify(payload)
     });
 
-    // Leggi la risposta una sola volta
-    const responseText = await response.text();
-    let responseData;
-    try {
-      responseData = JSON.parse(responseText);
-    } catch (e) {
-      console.log(e);
-      responseData = null;
-    }
-
-    await logToBetterStack('upsertFaqAggiornamenti', payload, response, responseText, responseData);
-
-    // Verifica se la richiesta è andata a buon fine
-    if (!response.ok || (responseData && responseData[0] && responseData[0].errors && responseData[0].errors.length > 0)) {
-      throw new Error(`Errore nella richiesta a Salesforce: ${response.status} ${response.statusText}. Dettagli: ${responseText}`);
-    }    
-
-    return responseData;
+    return await readSalesforceResponse(
+      "upsertFaqAggiornamenti",
+      payload,
+      response,
+    );
   } catch (error) {
     console.error('Errore durante l\'aggiornamento dei record in Salesforce:', error);
     throw new Error(`Errore nell\' aggiornamento dei record in Salesforce: ${error}`);
@@ -96,24 +105,11 @@ export async function cancellazioneLineeGuidaFaqAggiornamenti(records: records[]
       body: JSON.stringify(payload)
     });
 
-    // Leggi la risposta una sola volta
-    const responseText = await response.text();
-    let responseData;
-    try {
-      responseData = JSON.parse(responseText);
-    } catch (e) {
-      console.log(e);
-      responseData = null;
-    }
-
-    await logToBetterStack('cancellazioneLineeGuidaFaqAggiornamenti', payload, response, responseText, responseData);
-
-    // Verifica se la richiesta è andata a buon fine
-    if (!response.ok || (responseData && responseData[0] && responseData[0].errors && responseData[0].errors.length > 0)) {
-      throw new Error(`Errore nella richiesta a Salesforce: ${response.status} ${response.statusText}. Dettagli: ${responseText}`);
-    }    
-
-    return responseData;
+    return await readSalesforceResponse(
+      "cancellazioneLineeGuidaFaqAggiornamenti",
+      payload,
+      response,
+    );
   } catch (error) {
     console.error('Errore durante la cancellazione dei record in Salesforce:', error);
     throw new Error(`Errore nella cancellazione dei record in Salesforce: ${error}`);
@@ -135,24 +131,7 @@ export async function creazioneLineeGuida(record: object) {
       body: JSON.stringify(record)
     });
 
-    // Leggi la risposta una sola volta
-    const responseText = await response.text();
-    let responseData;
-    try {
-      responseData = JSON.parse(responseText);
-    } catch (e) {
-      console.log(e);
-      responseData = null;
-    }
-
-    await logToBetterStack('creazioneLineeGuida', record, response, responseText, responseData);
-
-    // Verifica se la richiesta è andata a buon fine
-    if (!response.ok || (responseData && responseData[0] && responseData[0].errors && responseData[0].errors.length > 0)) {
-      throw new Error(`Errore nella richiesta a Salesforce: ${response.status} ${response.statusText}. Dettagli: ${responseText}`);
-    }
-
-    return responseData;
+    return await readSalesforceResponse("creazioneLineeGuida", record, response);
   } catch (error) {
     console.error('Errore durante la creazione dei record in Salesforce:', error);
     throw new Error(`Errore durante la creazione dei record in Salesforce: ${error}`);

@@ -15,14 +15,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const fullSlug = slug.join("/");
-  // biome-ignore lint/suspicious/noExplicitAny: This route serves several DatoCMS content types.
-  let pageData: any = {}
 
-  if (fullSlug === "domande-frequenti") {
-    pageData = await getPageData(`supporto/${fullSlug}`);
-  } else {
-    pageData = await getSupportoData(fullSlug);
-  }
+  const pageData =
+    fullSlug === "domande-frequenti"
+      ? await getPageData(`supporto/${fullSlug}`)
+      : await getSupportoData(fullSlug);
 
   if (!pageData) {
     return {
@@ -49,24 +46,16 @@ export default async function SupportoPage({
   params: Promise<{ slug: string[] }>;
 }) {
   const { slug } = await params;
-  // biome-ignore lint/suspicious/noExplicitAny: This route serves several DatoCMS content types.
-  let pageData: any = {}
   const fullSlug = slug.join("/");
 
-  if (fullSlug === "domande-frequenti") {
-    pageData = await getPageData(`supporto/${fullSlug}`);
-  } else {
-    pageData = await getSupportoData(fullSlug);
-  }
+  const pageData =
+    fullSlug === "domande-frequenti"
+      ? await getPageData(`supporto/${fullSlug}`)
+      : await getSupportoData(fullSlug);
 
   if (!pageData) return notFound();
 
   const { page } = pageData;
 
-  return (
-    <>
-      {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-      <ModularContent content={{ page } as any} pageContentType="supporto" />
-    </>
-  );
+  return <ModularContent content={{ page }} pageContentType="supporto" />;
 }

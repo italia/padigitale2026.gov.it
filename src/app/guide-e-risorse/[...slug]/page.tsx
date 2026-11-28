@@ -50,10 +50,5 @@ export default async function ResourcePage({
 
   const { page } = pageData;
 
-  return (
-    <>
-      {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-      <ModularContent content={{ page } as any} pageContentType="resource" />
-    </>
-  );
+  return <ModularContent content={{ page }} pageContentType="resource" />;
 }

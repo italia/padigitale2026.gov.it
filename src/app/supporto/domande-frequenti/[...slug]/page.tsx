@@ -30,20 +30,18 @@ export async function generateMetadata({
   // Costruisci il slug completo per il controllo delle eccezioni
   const fullSlugForCheck = `supporto/domande-frequenti/${fullSlug}`;
 
-  let pageData;
-
   // Se è un'eccezione, gestiscila come supporto
   if (supportoFaqExceptions.includes(fullSlugForCheck)) {
     const { getSupportoData } = await import("@/lib/pageHelpers");
     const exceptionSlug = `domande-frequenti/${fullSlug}`;
-    pageData = await getSupportoData(exceptionSlug);
+    const pageData = await getSupportoData(exceptionSlug);
 
     if (pageData) {
       const seo = pageData.page.seo;
       return toNextMetadata(seo as SeoOrFaviconTag[]);
     }
   } else {
-    pageData = await faq(fullSlugForCheck);
+    const pageData = await faq(fullSlugForCheck);
 
     const seo = pageData.faq?.seo;
     const nextSeo = toNextMetadata(seo as SeoOrFaviconTag[]);
@@ -83,12 +81,7 @@ export default async function FaqPage({
 
     const { page } = pageData;
 
-    return (
-      <>
-        {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-        <ModularContent content={{ page } as any} pageContentType="supporto" />
-      </>
-    );
+    return <ModularContent content={{ page }} pageContentType="supporto" />;
   }
 
   // Per le FAQ vere, usa getFaqData
@@ -98,10 +91,5 @@ export default async function FaqPage({
 
   const faq = pageData.faq;
 
-  return (
-    <>
-      {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-      <ModularContent content={{ page: faq } as any} pageContentType="faq" />
-    </>
-  );
+  return <ModularContent content={{ page: faq }} pageContentType="faq" />;
 }

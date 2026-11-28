@@ -1,12 +1,17 @@
 "use client";
 
-import {
+import type {
+  AllDatisQuery,
+  AllNewsQuery,
+  AllPagesQuery,
+  AllResourcesQuery,
+  AllSupportosQuery,
+  FaqQuery,
   PageQuery,
   HeroRecord,
   SplitBannerRecord,
   BannerRecord,
-  DataHeroRecord,
-  RichTextSectionRecord,
+  RichTextSectionFragmentFragment,
   VideoPlayerRecord,
   CardsGridGenericRecord,
   CardsGridAttachmentRecord,
@@ -14,13 +19,12 @@ import {
   CardsGridResourceRecord,
   CardsGridNewsRecord,
   CardsGridGuidelineRecord,
-  LayoutSidebarRecord,
+  LayoutSidebarFragmentFragment,
   TableListRecord,
   TableListFaqRecord,
   CardsGridAnnouncementRecord,
   CardsGridImagesFragmentFragment,
-  LayoutSidebarFilterRecord,
-  FaqRecord,
+  LayoutSidebarFilterFragmentFragment,
   AccordionsFilterRecord,
   TableListUpdateRecord,
   CardsListFilterRecord,
@@ -69,18 +73,44 @@ import { Timeline } from "@/src/components/Timeline";
 import { Immagine } from "@/src/components/Immagine";
 import { SelectGrafico } from "@/src/components/SelectGrafico";
 import FragmentRedirect from "./FragmentRedirect";
-import {
-  PageContentType,
-  PageContentTypeProvider,
-} from "@/src/contexts/PageContentTypeContext";
+import { PageContentTypeProvider } from "@/src/contexts/PageContentTypeContext";
+
+type ModularContentProps =
+  | {
+      content: PageQuery | { page: AllPagesQuery["allPages"][number] };
+      pageContentType: "page";
+    }
+  | { content: { page: NonNullable<FaqQuery["faq"]> }; pageContentType: "faq" }
+  | {
+      content: { page: AllNewsQuery["allNews"][number] };
+      pageContentType: "news";
+    }
+  | {
+      content: { page: AllResourcesQuery["allResources"][number] };
+      pageContentType: "resource";
+    }
+  | {
+      content: {
+        page:
+          | AllSupportosQuery["allSupportos"][number]
+          | AllPagesQuery["allPages"][number];
+      };
+      pageContentType: "supporto";
+    }
+  | {
+      content: { page: AllDatisQuery["allDatis"][number] };
+      pageContentType: "dati";
+    };
 
 export function ModularContent({
   content,
   pageContentType,
-}: {
-  content: PageQuery;
-  pageContentType: PageContentType;
-}) {
+}: ModularContentProps) {
+  const { page } = content;
+  const faq = pageContentType === "faq" ? content.page : null;
+  const customUpdateDate =
+    page && "customUpdateDate" in page ? page.customUpdateDate : null;
+
   return (
     <PageContentTypeProvider value={pageContentType}>
       <FragmentRedirect />
@@ -88,24 +118,20 @@ export function ModularContent({
         FAQ pages ALWAYS have a HeroWithData as first element in the body 
         that is populated by the CMS page data automatically 
       */}
-      {pageContentType === "faq" && (
+      {faq && (
         <HeroWithData
-          props={
-            {
-              _createdAt: content.page?._createdAt,
-              _updatedAt: content.page?._updatedAt,
-              title: content.page?.title || null,
-              updateDate: content.page?.customUpdateDate || null,
-              argomento:
-                (content.page as unknown as FaqRecord)?.category || null,
-              misura: (content.page as unknown as FaqRecord)?.misura || null,
-              beneficiari:
-                (content.page as unknown as FaqRecord)?.beneficiari || null,
-            } as DataHeroRecord
-          }
+          props={{
+            _createdAt: faq._createdAt,
+            _updatedAt: faq._updatedAt,
+            title: faq.title,
+            updateDate: faq.customUpdateDate,
+            argomento: faq.category,
+            misura: faq.misura,
+            beneficiari: faq.beneficiari,
+          }}
         />
       )}
-      {content.page?.body.map((el, idx) => {
+      {page?.body.map((el, idx) => {
         switch (el.__typename) {
           case "HeroRecord":
             return <Hero key={idx} props={el as HeroRecord} />;
@@ -115,7 +141,10 @@ export function ModularContent({
             return <Banner key={idx} props={el as BannerRecord} />;
           case "RichTextSectionRecord":
             return (
-              <RichTextSection key={idx} props={el as RichTextSectionRecord} />
+              <RichTextSection
+                key={idx}
+                props={el as RichTextSectionFragmentFragment}
+              />
             );
           case "VideoPlayerRecord":
             return <VideoPlayer key={idx} props={el as VideoPlayerRecord} />;
@@ -150,13 +179,16 @@ export function ModularContent({
             );
           case "LayoutSidebarRecord":
             return (
-              <LayoutSidebar key={idx} props={el as LayoutSidebarRecord} />
+              <LayoutSidebar
+                key={idx}
+                props={el as LayoutSidebarFragmentFragment}
+              />
             );
           case "LayoutSidebarFilterRecord":
             return (
               <LayoutSidebarFilter
                 key={idx}
-                props={el as LayoutSidebarFilterRecord}
+                props={el as LayoutSidebarFilterFragmentFragment}
               />
             );
           case "TableListRecord":
@@ -223,13 +255,9 @@ export function ModularContent({
             return null;
         }
       })}
-      {content.page &&
-        "customUpdateDate" in content.page &&
-        content.page.customUpdateDate && (
-          <UpdateDate date={content.page.customUpdateDate} />
-        )}
-      {content.page?.nascondiValutazione === false && content.page?.id && (
-        <FormValutazione id={content.page?.id} />
+      {customUpdateDate && <UpdateDate date={customUpdateDate} />}
+      {page?.nascondiValutazione === false && page.id && (
+        <FormValutazione id={page.id} />
       )}
     </PageContentTypeProvider>
   );

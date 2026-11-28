@@ -30,10 +30,5 @@ export default async function OpenDataPage() {
 
   const { page } = pageData;
 
-  return (
-    <>
-      {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-      <ModularContent content={{ page } as any} pageContentType="dati" />
-    </>
-  );
+  return <ModularContent content={{ page }} pageContentType="dati" />;
 }

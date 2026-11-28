@@ -10,7 +10,7 @@ import {
   getAllResourcesWithOption,
   getAllFaqsSlug
 } from "@/lib/datocms";
-import {
+import type {
   AllPagesQuery,
   AllFaqsQuery,
   AllNewsQuery,
@@ -21,17 +21,8 @@ import {
 
 export type PageContentType = "page" | "faq" | "news" | "resource" | "supporto" | "dati";
 
-// Tipo union per tutti i possibili tipi di pagina
-type PageRecord = 
-  | AllPagesQuery['allPages'][0]
-  | AllFaqsQuery['allFaqs'][0]
-  | AllNewsQuery['allNews'][0]
-  | AllResourcesQuery['allResources'][0]
-  | AllSupportosQuery['allSupportos'][0]
-  | AllDatisQuery['allDatis'][0];
-
 // Helper per le pagine normali
-export async function getPageData(slug: string): Promise<{ page: PageRecord } | null> {
+export async function getPageData(slug: string) {
   const pages = (await getAllPages()) as AllPagesQuery;
   const page = pages.allPages.find((p) => p.slug === slug);
   
@@ -41,7 +32,7 @@ export async function getPageData(slug: string): Promise<{ page: PageRecord } | 
 }
 
 // Helper per le FAQ
-export async function getFaqData(slug: string): Promise<{ page: PageRecord } | null> {
+export async function getFaqData(slug: string) {
   const faqs = (await getAllFaqs()) as AllFaqsQuery;
   
   // Cerca il slug completo (incluso il prefisso supporto/domande-frequenti/)
@@ -55,7 +46,7 @@ export async function getFaqData(slug: string): Promise<{ page: PageRecord } | n
 }
 
 // Helper per le notizie
-export async function getNewsData(slug: string): Promise<{ page: PageRecord } | null> {
+export async function getNewsData(slug: string) {
   const news = (await getAllNews()) as AllNewsQuery;
   const page = news.allNews.find((p) => p.slug === slug);
   
@@ -65,7 +56,7 @@ export async function getNewsData(slug: string): Promise<{ page: PageRecord } | 
 }
 
 // Helper per le risorse
-export async function getResourceData(slug: string): Promise<{ page: PageRecord } | null> {
+export async function getResourceData(slug: string) {
   const resources = (await getAllResources()) as AllResourcesQuery;
   
   // Cerca il slug completo (incluso il prefisso guide-e-risorse/)
@@ -92,7 +83,7 @@ const supportoFaqExceptions = [
 ];
 
 // Helper per il supporto
-export async function getSupportoData(slug: string): Promise<{ page: PageRecord } | null> {
+export async function getSupportoData(slug: string) {
   const supportos = (await getAllSupportos()) as AllSupportosQuery;
   
   // Cerca il slug completo (incluso il prefisso supporto/)
@@ -106,7 +97,7 @@ export async function getSupportoData(slug: string): Promise<{ page: PageRecord 
 }
 
 // Helper per i dati (open-data)
-export async function getDatiData(slug: string): Promise<{ page: PageRecord } | null> {
+export async function getDatiData(slug: string) {
   const datis = (await getAllDatis()) as AllDatisQuery;
   const page = datis.allDatis.find((p) => p.slug === slug);
   
@@ -291,4 +282,4 @@ export async function generateAllStaticParams() {
   ];
 
   return params;
-} 
+}

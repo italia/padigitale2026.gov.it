@@ -2,13 +2,10 @@
 
 // import { SRCImage } from "react-datocms";
 import Link from "next/link";
-import { StructuredText, renderNodeRule } from "react-datocms";
-import {
+import { type RenderBlockContext, StructuredText, renderNodeRule } from "react-datocms";
+import type {
+  RichTextSectionFragmentFragment,
   ImagesGridRecord,
-  RichTextModelContentField,
-  RichTextSectionRecord,
-  StepperRecord,
-  AlertRecord,
   ImmagineRecord,
   TableListFaqRecord,
   VideoPlayerRecord,
@@ -35,51 +32,12 @@ import { Immagine } from "../Immagine";
 import { TableListFaq } from "../TableListFaq";
 const cn = classNames.bind(styles);
 
-type BlockContext = {
-  record:
-    | AlertRecord
-    | ImmagineRecord
-    | ImagesGridRecord
-    | {
-        __typename?: string;
-        color?: string;
-        text?: string;
-        href?: string;
-        target?: string;
-        icon?: string;
-        cmsPage?: {
-          slug?: string;
-        };
-        id?: string;
-        images?: Array<{
-          url: string;
-          basename: string;
-          alt: string;
-          format: string;
-          width: number;
-          height: number;
-          id: string;
-          title: string;
-          responsiveImage: {
-            src: string;
-            srcSet: string;
-            title: string;
-            width: number;
-            height: number;
-            alt: string;
-            aspectRatio: number;
-          };
-        }>;
-      };
-};
+type RichTextBlock = NonNullable<
+  RichTextSectionFragmentFragment["richTextContent"]
+>["blocks"][number];
 
-interface RichTextProps extends RichTextSectionRecord {
-  richTextContent?: RichTextModelContentField;
-}
-
-export function RichTextSection({ props }: { props: RichTextSectionRecord }) {
-  const { richTextContent: content, alignment = "left" } =
-    props as RichTextProps;
+export function RichTextSection({ props }: { props: RichTextSectionFragmentFragment }) {
+  const { richTextContent: content, alignment = "left" } = props;
 
   const customNodeRules = [
     renderNodeRule(
@@ -113,14 +71,12 @@ export function RichTextSection({ props }: { props: RichTextSectionRecord }) {
     ),
   ];
 
-  const renderBlock = (context: BlockContext) => {
-    const record = context.record;
-
+  const renderBlock = ({ record }: RenderBlockContext<RichTextBlock>) => {
     if (!record?.__typename) return null;
 
     switch (record.__typename) {
       case "AlertRecord":
-        return <Alert key={record.id} props={record as AlertRecord} />;
+        return <Alert key={record.id} props={record} />;
       case "ImmagineRecord":
         return <Immagine key={record.id} props={record as ImmagineRecord} />;
       case "ImagesGridRecord":
@@ -223,7 +179,7 @@ export function RichTextSection({ props }: { props: RichTextSectionRecord }) {
         );
       case "StepperRecord":
         return (
-          <StepperAccordion key={record.id} props={record as StepperRecord} />
+          <StepperAccordion key={record.id} props={record} />
         );
       case "TableListFaqRecord":
         return (
@@ -257,8 +213,7 @@ export function RichTextSection({ props }: { props: RichTextSectionRecord }) {
             {content && (
               <StructuredText
                 key={JSON.stringify(content)}
-                // biome-ignore lint/suspicious/noExplicitAny: The rich-text renderer accepts several DatoCMS record types.
-                data={content as any}
+                data={content}
                 renderBlock={renderBlock}
                 customNodeRules={customNodeRules}
               />

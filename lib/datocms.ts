@@ -1312,6 +1312,14 @@ export async function getAlgoliaFaq(id: string) {
   });
 }
 
+export type JsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
 /**
  * Sends a log message to Better Stack with metadata and caller information
  * @param data - The log data object containing:
@@ -1323,8 +1331,7 @@ export async function getAlgoliaFaq(id: string) {
 export async function sendPostToBetterStack(data: {
   message: string;
   level?: 'info' | 'warning' | 'error';
-  // biome-ignore lint/suspicious/noExplicitAny: Log metadata can contain arbitrary values.
-  metadata?: Record<string, any>;
+  metadata?: Record<string, JsonValue>;
 }) {
   // Get Better Stack configuration from environment variables
   const enable = process.env.BETTERSTACK_ENABLE === 'true';

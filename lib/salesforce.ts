@@ -39,8 +39,7 @@ export async function getAvvisi(
   }
 
   // Inizializza Redis se non è già connesso
-  // biome-ignore lint/suspicious/noExplicitAny: The Redis client is initialized dynamically for optional caching.
-  let redis: any = null;
+  let redis: ReturnType<typeof createClient> | null = null;
   if (useCache) {
     try {
       redis = createClient({ url: process.env.REDIS_URL });
@@ -61,7 +60,7 @@ export async function getAvvisi(
         const cachedData = await redis.get(cacheKey);
         if (cachedData) {
           console.log("Cache hit for key:", cacheKey);
-          return JSON.parse(cachedData);
+          return JSON.parse(cachedData) as Avviso[];
         }
       } catch (cacheError) {
         console.warn("Cache read error:", cacheError);
@@ -172,8 +171,7 @@ export async function getAvvisi(
  * @param specificKey Chiave specifica da invalidare (opzionale)
  */
 export async function invalidateAvvisiCache(specificKey?: string) {
-  // biome-ignore lint/suspicious/noExplicitAny: The Redis client is initialized dynamically for optional caching.
-  let redis: any = null;
+  let redis: ReturnType<typeof createClient> | null = null;
   try {
     redis = createClient({ url: process.env.REDIS_URL });
     await redis.connect();
@@ -186,7 +184,7 @@ export async function invalidateAvvisiCache(specificKey?: string) {
       // Invalida tutte le chiavi che iniziano con "avvisi:"
       const keys = await redis.keys("avvisi:*");
       if (keys.length > 0) {
-        await redis.del(...keys);
+        await redis.del(keys);
         console.log("All avvisi cache invalidated. Keys removed:", keys.length);
       }
     }

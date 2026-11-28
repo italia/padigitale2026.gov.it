@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { StructuredText, renderNodeRule } from "react-datocms";
-import {
+import { type RenderBlockContext, StructuredText, renderNodeRule } from "react-datocms";
+import type {
+  AlertFragmentFragment,
+  StepperFragmentFragment,
   CardAttachmentRecord,
   ImagesGridRecord,
-  RichTextStepperRecord,
-  AlertRecord,
   ImmagineRecord,
   VideoPlayerRecord,
 } from "@/graphql/generated";
@@ -22,45 +22,18 @@ import { Immagine } from "../Immagine";
 
 const cn = classNames.bind(styles);
 
-type BlockContext = {
-  record:
-    | AlertRecord
-    | ImmagineRecord
-    | ImagesGridRecord
-    | {
-        __typename?: string;
-        color?: string;
-        text?: string;
-        href?: string;
-        target?: string;
-        icon?: string;
-        cmsPage?: {
-          slug?: string;
-        };
-        id?: string;
-        images?: Array<{
-          url: string;
-          basename: string;
-          alt: string;
-          format: string;
-          width: number;
-          height: number;
-          id: string;
-          title: string;
-          responsiveImage: {
-            src: string;
-            srcSet: string;
-            title: string;
-            width: number;
-            height: number;
-            alt: string;
-            aspectRatio: number;
-          };
-        }>;
-      };
-};
+type RichTextStepperProps = NonNullable<
+  StepperFragmentFragment["steps"][number]["stepBody"]
+>;
+type StepperContent = NonNullable<RichTextStepperProps["content"]>;
+type RichTextBlock =
+  | Extract<StepperContent["blocks"][number], { id: string }>
+  | AlertFragmentFragment
+  | (ImagesGridRecord & { __typename: "ImagesGridRecord" })
+  | (ImmagineRecord & { __typename: "ImmagineRecord" })
+  | (VideoPlayerRecord & { __typename: "VideoPlayerRecord" });
 
-export function RichTextStepper({ props }: { props: RichTextStepperRecord }) {
+export function RichTextStepper({ props }: { props: RichTextStepperProps }) {
   const { content, alignment = "left" } = props;
 
   const customNodeRules = [
@@ -95,14 +68,12 @@ export function RichTextStepper({ props }: { props: RichTextStepperRecord }) {
     ),
   ];
 
-  const renderBlock = (context: BlockContext) => {
-    const record = context.record;
-
+  const renderBlock = ({ record }: RenderBlockContext<RichTextBlock>) => {
     if (!record?.__typename) return null;
 
     switch (record.__typename) {
       case "AlertRecord":
-        return <Alert key={record.id} props={record as AlertRecord} />;
+        return <Alert key={record.id} props={record} />;
       case "ImmagineRecord":
         return <Immagine key={record.id} props={record as ImmagineRecord} />;
       case "ImagesGridRecord":
@@ -183,8 +154,11 @@ export function RichTextStepper({ props }: { props: RichTextStepperRecord }) {
             {content && (
               <StructuredText
                 key={JSON.stringify(content)}
-                // biome-ignore lint/suspicious/noExplicitAny: The rich-text renderer accepts several DatoCMS record types.
-                data={content as any}
+                data={{
+                  ...content,
+                  // La query può restituire blocchi senza ID, che il renderer non può associare al testo.
+                  blocks: content.blocks?.filter((block) => "id" in block),
+                }}
                 renderBlock={renderBlock}
                 customNodeRules={customNodeRules}
               />

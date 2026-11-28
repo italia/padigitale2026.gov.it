@@ -1,8 +1,7 @@
-import { WebhookPayload, ContentType } from "../../algolia/types";
+import type { WebhookPayload, ContentType } from "../../algolia/types";
 import { upsertFaqAggiornamenti } from "../api";
-import { FaqQuery, UpdateQuery } from "@/graphql/generated";
 import { updateWithOption, faqWithOption } from "@/lib/datocms";
-import { records } from "../types";
+import type { records } from "../types";
 
 export async function POST(request: Request) {
   const secret = request.headers.get("X-Webhook-Secret");
@@ -19,16 +18,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    let entity;
-    let entity_content;
     const records: records[] = [];
     const data: WebhookPayload = await request.json();
     const content_type: ContentType = data.related_entities.pop()?.attributes.api_key as ContentType;
 
     switch (content_type) {
-      case "update":
-        entity = (await updateWithOption(data.entity.id!, false)) as UpdateQuery;
-        entity_content = entity.update;
+      case "update": {
+        const { update: entity_content } = await updateWithOption(
+          data.entity.id!,
+          false,
+        );
 
         if (entity_content) {
           records.push({
@@ -41,9 +40,9 @@ export async function POST(request: Request) {
             Avviso__c: data.entity.attributes.id_avviso_salesforce || '',
           });
         }
-        break;      
-      case "faq":
-
+        break;
+      }
+      case "faq": {
         if (!data.entity.attributes.misura && !data.entity.attributes.beneficiari?.length) {
           return Response.json({ 
             success: true, 
@@ -51,8 +50,10 @@ export async function POST(request: Request) {
           }, { status: 200 });
         }
 
-        entity = (await faqWithOption(data.entity.attributes.slug, false)) as FaqQuery;
-        entity_content = entity.faq;
+        const { faq: entity_content } = await faqWithOption(
+          data.entity.attributes.slug,
+          false,
+        );
 
         if (entity_content) {
           records.push({
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
           });
         }
         break;
+      }
       default:
         throw Error("Tentativo di utilizzare webhook con un tipo di contenuto non riconosciuto");
     }

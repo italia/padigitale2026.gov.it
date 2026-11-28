@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
   const csrf_token = request.headers.get("X-CSRF-TOKEN");
 
   // Conterrà i dati in POST.
-  let data;
+  let data: z.infer<typeof FeedbackData>;
 
   // Parsing dei dati in POST
   try {

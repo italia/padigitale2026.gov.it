@@ -1,4 +1,4 @@
-import {
+import type {
   AlgoliaFaqQuery,
   AlgoliaNewsQuery,
   AlgoliaPageQuery,
@@ -31,25 +31,24 @@ export async function indexEntity(
   content_type: ContentType,
   algoliaClient: Algoliasearch
 ): Promise<AlgoliaResponse> {
-  let entity;
-  let entity_content;
+  let entity_content:
+    | AlgoliaPageQuery["page"]
+    | AlgoliaResourceQuery["resource"]
+    | AlgoliaNewsQuery["news"]
+    | AlgoliaFaqQuery["faq"];
 
   switch (content_type) {
     case "page":
-      entity = (await getAlgoliaPage(id)) as AlgoliaPageQuery;
-      entity_content = entity.page;
+      entity_content = (await getAlgoliaPage(id)).page;
       break;
     case "resource":
-      entity = (await getAlgoliaResource(id)) as AlgoliaResourceQuery;
-      entity_content = entity.resource;
+      entity_content = (await getAlgoliaResource(id)).resource;
       break;
     case "news":
-      entity = (await getAlgoliaNews(id)) as AlgoliaNewsQuery;
-      entity_content = entity.news;
+      entity_content = (await getAlgoliaNews(id)).news;
       break;
     case "faq":
-      entity = (await getAlgoliaFaq(id)) as AlgoliaFaqQuery;
-      entity_content = entity.faq;
+      entity_content = (await getAlgoliaFaq(id)).faq;
       break;
     default:
       throw Error("Trying to index an unrecognized content type");

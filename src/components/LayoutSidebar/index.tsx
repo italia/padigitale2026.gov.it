@@ -1,8 +1,4 @@
-import {
-  LayoutSidebarRecord,
-  RichTextModelContentField,
-  RichTextRecord,
-} from "@/graphql/generated";
+import type { LayoutSidebarFragmentFragment } from "@/graphql/generated";
 import { RichText } from "@/src/components/RichText";
 import { NavScroll } from "@/src/components/NavScroll";
 import { StepperAccordion } from "@/src/components/StepperAccordion";
@@ -14,11 +10,7 @@ type NavSubsection = {
   title: string;
 };
 
-type RichTextWithContent = RichTextRecord & {
-  richTextContent?: RichTextModelContentField;
-};
-
-export function LayoutSidebar({ props }: { props: LayoutSidebarRecord }) {
+export function LayoutSidebar({ props }: { props: LayoutSidebarFragmentFragment }) {
   const { sidebar, content } = props;
   const subsectionsBySection = content.reduce<Record<string, NavSubsection[]>>(
     (subsections, item) => {
@@ -27,9 +19,8 @@ export function LayoutSidebar({ props }: { props: LayoutSidebarRecord }) {
       }
 
       const sectionId = item.anchorId;
-      const richTextItem = item as RichTextWithContent;
       const subsectionsForSection =
-        richTextItem.richTextContent?.blocks.flatMap((block) => {
+        item.richTextContent?.blocks.flatMap((block) => {
           if (block.__typename !== "TableListFaqRecord" || !block.title) {
             return [];
           }

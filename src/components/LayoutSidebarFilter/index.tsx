@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutSidebarFilterRecord } from "@/graphql/generated";
+import type { LayoutSidebarFilterFragmentFragment } from "@/graphql/generated";
 import { RichText } from "@/src/components/RichText";
 import { NavScroll } from "@/src/components/NavScroll";
 import { usePages } from "@/src/contexts/PagesContext";
@@ -10,7 +10,7 @@ import { Select } from "design-react-kit";
 export function LayoutSidebarFilter({
   props,
 }: {
-  props: LayoutSidebarFilterRecord;
+  props: LayoutSidebarFilterFragmentFragment;
 }) {
   const { sidebar, content } = props;
   const { enteBeneficiarios } = usePages();

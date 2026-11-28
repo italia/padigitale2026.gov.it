@@ -1,4 +1,4 @@
-import { DataHeroRecord } from "@/graphql/generated";
+import type { DataHeroRecord } from "@/graphql/generated";
 import { Hero as HeroComponent, HeroTitle } from "design-react-kit";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { CopyLinkButton } from "@/src/components/CopyLinkButton";
@@ -8,7 +8,17 @@ import styles from "./index.module.scss";
 import classNames from "classnames/bind";
 const cn = classNames.bind(styles);
 
-const getBadge = (item: DataHeroRecord) => {
+type HeroWithDataProps = Pick<
+  DataHeroRecord,
+  "_createdAt" | "_updatedAt" | "title" | "updateDate"
+> & {
+  hideBreadcrumbs?: DataHeroRecord["hideBreadcrumbs"];
+  argomento?: Pick<NonNullable<DataHeroRecord["argomento"]>, "label"> | null;
+  misura?: Pick<NonNullable<DataHeroRecord["misura"]>, "label" | "ancora"> | null;
+  beneficiari?: Array<Pick<DataHeroRecord["beneficiari"][number], "label">> | null;
+};
+
+const getBadge = (item: HeroWithDataProps) => {
   const createdAt = item._createdAt;
   const updatedAt = item._updatedAt;
   const now = new Date();
@@ -30,7 +40,7 @@ const getBadge = (item: DataHeroRecord) => {
   return null;
 };
 
-export function HeroWithData({ props }: { props: DataHeroRecord }) {
+export function HeroWithData({ props }: { props: HeroWithDataProps }) {
   const {
     title,
     hideBreadcrumbs = false,

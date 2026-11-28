@@ -1,4 +1,8 @@
-import { getPageData, generatePageStaticParams } from "@/lib/pageHelpers";
+import {
+  getPageData,
+  generatePageStaticParams,
+  getSupportoData,
+} from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -25,14 +29,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const fullSlug = slug.join("/");
 
-  let pageData;
-
-  if (supportoFaqExceptions.includes(fullSlug)) {
-    const { getSupportoData } = await import("@/lib/pageHelpers");
-    pageData = await getSupportoData(fullSlug);
-  } else {
-    pageData = await getPageData(fullSlug);
-  }
+  const pageData = supportoFaqExceptions.includes(fullSlug)
+    ? await getSupportoData(fullSlug)
+    : await getPageData(fullSlug);
 
   if (!pageData) {
     return {
@@ -63,19 +62,13 @@ export default async function Page({
 
   // Se è un'eccezione, usa getSupportoData
   if (supportoFaqExceptions.includes(fullSlug)) {
-    const { getSupportoData } = await import("@/lib/pageHelpers");
     const pageData = await getSupportoData(fullSlug);
 
     if (!pageData) return notFound();
 
     const { page } = pageData;
 
-    return (
-      <>
-        {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-        <ModularContent content={{ page } as any} pageContentType="supporto" />
-      </>
-    );
+    return <ModularContent content={{ page }} pageContentType="supporto" />;
   }
 
   // Per tutte le altre pagine, usa getPageData
@@ -85,10 +78,5 @@ export default async function Page({
 
   const { page } = pageData;
 
-  return (
-    <>
-      {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-      <ModularContent content={{ page } as any} pageContentType="page" />
-    </>
-  );
+  return <ModularContent content={{ page }} pageContentType="page" />;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { NavScrollRecord } from "@/graphql/generated";
+import type { NavScrollFragmentFragment } from "@/graphql/generated";
 import { NavScroll as BootstrapNavScroll, Sticky } from "bootstrap-italia";
 import { Icon } from "design-react-kit";
 import { useEffect, useRef } from "react";
@@ -106,7 +106,7 @@ export function NavScroll({
   props,
   subsections = {},
 }: {
-  props: NavScrollRecord;
+  props: NavScrollFragmentFragment;
   subsections?: NavSubsections;
 }) {
   const { title, content } = props;

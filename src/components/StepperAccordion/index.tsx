@@ -1,6 +1,6 @@
 "use client";
 
-import { StepperRecord } from "@/graphql/generated";
+import type { StepperFragmentFragment } from "@/graphql/generated";
 import styles from "./index.module.scss";
 import classNames from "classnames/bind";
 import { Accordion, AccordionItem, AccordionBody } from "design-react-kit";
@@ -8,7 +8,7 @@ import { useEffect, useState, useRef } from "react";
 import { RichTextStepper } from "@/src/components/RichTextStepper";
 const cn = classNames.bind(styles);
 
-export function StepperAccordion({ props }: { props: StepperRecord }) {
+export function StepperAccordion({ props }: { props: StepperFragmentFragment }) {
   const [collapseElementOpen, setCollapseElementOpen] = useState<Array<string>>(
     []
   );

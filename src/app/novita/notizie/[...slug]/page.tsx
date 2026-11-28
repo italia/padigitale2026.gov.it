@@ -47,10 +47,5 @@ export default async function NewsPage({
 
   const { page } = pageData;
 
-  return (
-    <>
-      {/* biome-ignore lint/suspicious/noExplicitAny: ModularContent accepts multiple DatoCMS content types. */}
-      <ModularContent content={{ page } as any} pageContentType="news" />
-    </>
-  );
+  return <ModularContent content={{ page }} pageContentType="news" />;
 }
