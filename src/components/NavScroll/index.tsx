@@ -149,11 +149,10 @@ export function NavScroll({
         type="button"
         aria-controls="navbarNav"
         aria-expanded="false"
-        aria-label="Toggle navigation"
         data-bs-toggle="navbarcollapsible"
         data-bs-target="#navbarNav"
       >
-        <span className="it-list"></span>
+        <span className="it-list" aria-hidden="true" />
         {navItems[0]?.children?.[0]?.children?.[0]?.children?.[0]?.value ||
           "Menu"}
       </button>

@@ -27,9 +27,8 @@ jobs:
         with:
           base-url: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
           suite: templates
-          # Comma-separated axe impacts that make the check fail, e.g.
-          # "critical,serious". Empty = report only, never fail on violations.
-          fail-on: ""
+          fail-on: "all"
+          fail-on-scan-errors: "true"
 
       - name: Comment on PR
         if: always()

@@ -324,7 +324,6 @@ export function TableListUpdates({
               href={getButtonHref(button)}
               target={button.target || "_self"}
               title={getButtonTitle(button)}
-              aria-label={getButtonTitle(button)}
             >
               {button.text}
               {button.icon && (
@@ -333,6 +332,7 @@ export function TableListUpdates({
                   color="primary"
                   icon={button.icon}
                   size="sm"
+                  aria-hidden="true"
                   padding
                 />
               )}

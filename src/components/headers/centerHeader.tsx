@@ -35,7 +35,6 @@ export default function CenterHeader({
           prefetch={false}
           href="/"
           className="d-flex align-items-center gap-4 text-decoration-none ms-4 ms-lg-0 ps-3 ps-lg-0"
-          aria-label={`${title} - ${subtitle} - Torna alla home page`}
         >
           <Image
             src="/images/logo-ri.svg"
@@ -53,7 +52,8 @@ export default function CenterHeader({
             height={56}
             aria-hidden="true"
           />
-          <div className="">
+          <div>
+            <span className="visually-hidden d-sm-none">{title}</span>
             <h1
               className="mb-0 d-none d-sm-block h3"
               style={{ fontSize: "2rem" }}
@@ -66,6 +66,7 @@ export default function CenterHeader({
             >
               {subtitle}
             </p>
+            <span className="visually-hidden">Torna alla home page</span>
           </div>
         </Link>
         <HeaderRightZone>

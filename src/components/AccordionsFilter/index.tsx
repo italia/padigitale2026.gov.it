@@ -348,10 +348,6 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                       collapseElementOpen ===
                       createSlug(item.titleMisura?.slug ?? index.toString())
                     }
-                    aria-expanded={
-                      collapseElementOpen ===
-                      createSlug(item.titleMisura?.slug ?? index.toString())
-                    }
                   >
                     {item.resources && (
                       <div className={"row"} role="list">

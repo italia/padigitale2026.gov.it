@@ -178,7 +178,6 @@ function SearchInput({
             color="primary"
             onClick={handleSearch}
             disabled={!inputValue || inputValue.length < 3}
-            aria-label="Esegui ricerca"
           >
             Cerca
           </Button>
@@ -215,7 +214,6 @@ function SearchInput({
         aria-describedby={
           suggestion && showSuggestions ? "search-suggestions" : undefined
         }
-        aria-expanded={suggestion && showSuggestions}
         aria-controls={
           suggestion && showSuggestions ? "search-suggestions" : undefined
         }

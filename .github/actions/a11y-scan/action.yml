@@ -14,9 +14,13 @@ inputs:
   fail-on:
     description: >
       Comma-separated axe impacts that make the action fail, e.g. "critical,serious".
-      Empty = report only, never fail on violations.
+      Use "all" to fail on every violation or leave empty to report violations only.
     required: false
     default: ""
+  fail-on-scan-errors:
+    description: Fail when a page cannot be scanned or the scan produces no page results.
+    required: false
+    default: "false"
   workers:
     description: Number of pages scanned in parallel.
     required: false
@@ -66,6 +70,7 @@ runs:
       env:
         BASE_URL: ${{ inputs.base-url }}
         A11Y_FAIL_ON: ${{ inputs.fail-on }}
+        A11Y_FAIL_ON_SCAN_ERRORS: ${{ inputs.fail-on-scan-errors }}
       run: bun run a11y:report
 
     - name: Job summary

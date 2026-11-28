@@ -56,7 +56,11 @@ function main(): number {
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
-  const failing = sorted.filter((r) => r.impact && failOn.includes(r.impact));
+  const failing = failOn.includes("all")
+    ? sorted
+    : sorted.filter((r) => r.impact && failOn.includes(r.impact));
+  const failOnScanErrors = process.env.A11Y_FAIL_ON_SCAN_ERRORS === "true";
+  const scanFailed = failOnScanErrors && (errors.length > 0 || results.length === 0);
 
   const lines: string[] = [];
   lines.push("## Accessibility report (axe-core)", "");
@@ -65,7 +69,9 @@ function main(): number {
   lines.push(`- **Pages scanned:** ${results.length} (page/viewport combinations)`);
   lines.push(`- **Pages with errors:** ${errors.length}`);
   lines.push(`- **Rules violated:** ${sorted.length}`);
-  lines.push(`- **Blocking impacts (A11Y_FAIL_ON):** ${failOn.length ? failOn.join(", ") : "none (report only)"}`, "");
+  lines.push(`- **Blocking impacts (A11Y_FAIL_ON):** ${failOn.length ? failOn.join(", ") : "none"}`);
+  if (failOnScanErrors) lines.push("- Scan errors fail the check.");
+  lines.push("");
 
   if (sorted.length) {
     lines.push("### Violations by rule", "", "| Rule | Impact | Pages | Nodes |", "| --- | --- | ---: | ---: |");
@@ -78,7 +84,7 @@ function main(): number {
       lines.push("");
     }
   } else {
-    lines.push("No violations found.", "");
+    lines.push(results.length ? "No violations found." : "No page results were recorded.", "");
   }
 
   if (errors.length) {
@@ -112,10 +118,12 @@ function main(): number {
 
   console.log(`Report written to ${REPORTS_DIR} (${results.length} pages, ${sorted.length} rules, ${errors.length} errors)`);
   if (failing.length) {
-    console.error(`Failing: violations with impact ${failOn.join(", ")}: ${failing.map((r) => r.id).join(", ")}`);
-    return 1;
+    console.error(`Blocking violations: ${failing.map((r) => r.id).join(", ")}`);
   }
-  return 0;
+  if (scanFailed) {
+    console.error(errors.length ? `${errors.length} page scans failed.` : "No page results were recorded.");
+  }
+  return failing.length || scanFailed ? 1 : 0;
 }
 
 try {

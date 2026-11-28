@@ -36,10 +36,12 @@ export function StepperAccordion({ props }: { props: StepperRecord }) {
     <Accordion
       className={cn("num-accordion", "border-bottom-0")}
       tag={"section"}
-      aria-multiselectable="true"
     >
       {steps &&
         steps.map((stepperStepRecord, idx) => {
+          const isOpen = collapseElementOpen.includes(stepperStepRecord.id);
+          const toggleLabel = isOpen ? "Nascondi dettagli" : "Mostra dettagli";
+
           return (
             <AccordionItem
               key={stepperStepRecord.id}
@@ -68,19 +70,9 @@ export function StepperAccordion({ props }: { props: StepperRecord }) {
                   ref={(el) => {
                     headerButtonRefs.current[idx] = el;
                   }}
-                  aria-expanded={collapseElementOpen.includes(
-                    stepperStepRecord.id
-                  )}
+                  aria-expanded={isOpen}
                   aria-controls={`content${stepperStepRecord.id}`}
-                  aria-label={`${
-                    collapseElementOpen.includes(stepperStepRecord.id)
-                      ? "Nascondi"
-                      : "Mostra"
-                  } il contenuto di questo articolo`}
                   onClick={() => {
-                    const isOpen = collapseElementOpen.includes(
-                      stepperStepRecord.id
-                    );
                     setCollapseElementOpen(
                       getFreshCollapsedArray(
                         stepperStepRecord.id,
@@ -115,9 +107,12 @@ export function StepperAccordion({ props }: { props: StepperRecord }) {
                     }
                   }}
                 >
-                  {collapseElementOpen.includes(stepperStepRecord.id)
-                    ? "Nascondi dettagli"
-                    : "Mostra dettagli"}
+                  {toggleLabel}
+                  {stepperStepRecord.stepTitle && (
+                    <span className="visually-hidden">
+                      {` — ${stepperStepRecord.stepTitle}`}
+                    </span>
+                  )}
                 </button>
               </div>
               {(!layout || layout !== "exploded") && (
@@ -129,7 +124,7 @@ export function StepperAccordion({ props }: { props: StepperRecord }) {
                 role="region"
                 id={`content${stepperStepRecord.id}`}
                 aria-labelledby={`label${stepperStepRecord.id}`}
-                active={collapseElementOpen.includes(stepperStepRecord.id)}
+                active={isOpen}
                 tabIndex={-1}
               >
                 {stepperStepRecord.stepBody?.__typename ===
@@ -161,9 +156,6 @@ export function StepperAccordion({ props }: { props: StepperRecord }) {
           aria-controls={allIndexes
             .map((itemid) => `content${itemid}`)
             .join(" ")}
-          aria-label={`${
-            collapseElementOpen.length > 0 ? "Nascondi" : "Mostra"
-          } i contenuti degli articoli sottostanti`}
           onClick={() =>
             collapseElementOpen.length
               ? setCollapseElementOpen([])

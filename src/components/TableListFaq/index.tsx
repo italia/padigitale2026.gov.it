@@ -16,6 +16,7 @@ export function TableListFaq({
   noPadding?: boolean;
 }) {
   const { title, alignment, questionsRef, id } = props;
+  const hasQuestions = Array.isArray(questionsRef) && questionsRef.some(Boolean);
   const pageContentType = usePageContentType();
   const isSupportPage = pageContentType === "supporto";
   const TitleTag = isSupportPage ? "h3" : "h2";
@@ -74,17 +75,15 @@ export function TableListFaq({
         </div>
       )}
       <div
-        role="list"
-        aria-label="Lista domande frequenti"
+        role={hasQuestions ? "list" : undefined}
+        aria-label={hasQuestions ? "Lista domande frequenti" : undefined}
         className={cn("row", {
           "py-0": isNestedSupportSubsection,
           "py-2": !isNestedSupportSubsection,
           "m-0": noPadding,
         })}
       >
-        {!questionsRef ||
-        !Array.isArray(questionsRef) ||
-        questionsRef.length === 0 ? (
+        {!hasQuestions ? (
           <div
             role="region"
             className={cn("col-12", {
@@ -126,11 +125,6 @@ export function TableListFaq({
                       href={`/${item.slug}`}
                       title={item.title || ""}
                       key={`faq-link-${item.id || idx}`}
-                      aria-label={
-                        item.category
-                          ? `Categoria: ${item.category.label}`
-                          : undefined
-                      }
                     >
                       <div className="me-4">
                         <h3

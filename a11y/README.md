@@ -10,7 +10,7 @@ The accessibility suite shares the app's Bun installation and lockfile.
 | `.github/workflows/a11y-weekly.yml` | Mondays 03:00 UTC, manual | Every path in `/sitemap.xml` (`tests/full.spec.ts`), **desktop only** to halve the runtime (mobile is covered by the template set). Creates/updates the open issue "Weekly accessibility report" (label `a11y`). |
 
 Both use the composite action `.github/actions/a11y-scan` (Node setup, install, scan, report,
-job summary, artifact upload) and only differ in trigger, suite and where the report is published.
+job summary, artifact upload). They differ in trigger, suite, failure criteria and where the report is published.
 Third-party scripts (Matomo, reCAPTCHA, Salesforce Agentforce) are blocked and their containers excluded from analysis.
 
 ## Run locally
@@ -37,8 +37,10 @@ export PLAYWRIGHT_BROWSERS_PATH=$(nix build --no-link --print-out-paths nixpkgs#
 export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
 ```
 
-## Enabling blocking
+## Failure criteria
 
-`bun run a11y:report` exits non-zero when a violation has an impact listed in `A11Y_FAIL_ON`
-(e.g. `critical,serious`). Both workflows use report-only mode by default. To block PRs,
-set `fail-on: "critical,serious"` on the `a11y-scan` step in `a11y-pr.yml`.
+The PR preview check fails on any axe violation, any page scan error, or a scan with zero page results.
+The weekly workflow reports violations and page scan errors in the issue. Both workflows publish their reports even when the check fails.
+
+Locally, set `A11Y_FAIL_ON=all` to fail on any violation, or provide a comma-separated list of impacts such as `critical,serious`.
+Set `A11Y_FAIL_ON_SCAN_ERRORS=true` to fail on page scan errors or missing page results.

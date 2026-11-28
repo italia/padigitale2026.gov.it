@@ -3,6 +3,10 @@
     background-color: #f2f7fc;
   }
 
+  :global(.cw-footer) {
+    color: var(--bs-body-color);
+  }
+
   .kpi-item-style {
     :global(.kpi-item) {
       background-color: #f2f7fc !important;
