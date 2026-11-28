@@ -9,7 +9,7 @@ import { faq } from "@/lib/datocms";
 // Lista delle eccezioni che devono essere gestite come supporto
 const supportoFaqExceptions = [
   "supporto/domande-frequenti/misure-e-avvisi",
-  "supporto/domande-frequenti/utilizzo-della-piattaforma",
+  "supporto/domande-frequenti/utilizzo-piattaforma",
   "supporto/domande-frequenti/piani-di-migrazione",
   "supporto/domande-frequenti/fondo-innovazione",
   "supporto/domande-frequenti/generali",
