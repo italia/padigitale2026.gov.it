@@ -1,11 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { buildClient } from "@datocms/cma-client";
-import { getIronSession } from "iron-session";
-import Tokens from "csrf";
-import { z } from "zod/v4";
+import { type NextRequest, NextResponse } from "next/server";
 import { createClient } from "redis";
-import { SessionData } from "../types";
+import { z } from "zod/v4";
 
 const redis = createClient({ url: process.env.REDIS_URL });
 await redis.connect();
@@ -14,12 +10,10 @@ await redis.connect();
 const RATE_LIMIT = 20;
 const WINDOW_SECONDS = 300; // 5 minuti
 
-import cors_headers from "../cors_headers.json";
-
 // Serve per validare i dati in POST che arrivano dal feedback
 const FeedbackData = z.object({
   utile: z.boolean(),
-  commento: z.string().optional(),
+  commento: z.string().max(500).optional(),
   link: z.string(),
 });
 
@@ -28,30 +22,36 @@ function getIP(req: NextRequest): string {
   return xff ? xff.split(",")[0].trim() : "unknown";
 }
 
-export async function OPTIONS(request: NextRequest) {
-  const origin = request.headers.get("Origin") as string;
-
-  return NextResponse.json(
-    {},
-    {
-      headers: {
-        ...cors_headers,
-        "Access-Control-Allow-Origin": origin,
-      },
-    },
-  );
-}
-
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  // Next.js può usare l'hostname interno in nextUrl dietro un proxy.
+  const host = request.headers.get("host");
+  const fetchSite = request.headers.get("sec-fetch-site");
   if (
-    !process.env.SESSION_SECRET ||
-    !process.env.FEEDBACK_API_TOKEN ||
-    !process.env.FEEDBACK_SCHEMA_ID
+    !host ||
+    origin !== `${request.nextUrl.protocol}//${host}` ||
+    (fetchSite !== null && fetchSite !== "same-origin")
   ) {
-    throw new Error("SESSION_SECRET and FEEDBACK_API_TOKEN must be set.");
+    return NextResponse.json({ message: "Invalid origin." }, { status: 403 });
   }
 
-  const origin = request.headers.get("Origin") as string;
+  const contentType = request.headers
+    .get("content-type")
+    ?.split(";", 1)[0]
+    .trim()
+    .toLowerCase();
+  if (contentType !== "application/json") {
+    return NextResponse.json(
+      { message: "Expected application/json." },
+      { status: 415 },
+    );
+  }
+
+  const apiToken = process.env.FEEDBACK_API_TOKEN;
+  const schemaId = process.env.FEEDBACK_SCHEMA_ID;
+  if (!apiToken || !schemaId) {
+    throw new Error("FEEDBACK_API_TOKEN and FEEDBACK_SCHEMA_ID must be set.");
+  }
 
   // START: Rate limit
   const ip = getIP(request);
@@ -70,84 +70,35 @@ export async function POST(request: NextRequest) {
     "X-RateLimit-Limit": RATE_LIMIT.toString(),
     "X-RateLimit-Remaining": remaining.toString(),
     "X-RateLimit-Reset": (Math.floor(Date.now() / 1000) + ttl).toString(), // UNIX timestamp
-    "Content-Type": "application/json",
-    "Access-Control-Allow-Origin": origin,
-    ...cors_headers,
   });
 
   if (count > RATE_LIMIT) {
-    return new NextResponse(
-      JSON.stringify({
-        message: "Too many requests. Try again later.",
-      }),
+    return NextResponse.json(
+      { message: "Too many requests. Try again later." },
       { status: 429, headers },
     );
   }
   // END: Rate limit
 
-  // Setup sessione
-  // La validazione prevede che:
-  // 1. Il CSRF token sia valido
-  // 2. Il CSRF token inviato sia uguale a quello in sessione.
-  const sessionOptions = {
-    password: process.env.SESSION_SECRET,
-    cookieName: "session",
-  };
-  const session = await getIronSession<SessionData>(
-    await cookies(),
-    sessionOptions,
-  );
-  const tokens = new Tokens();
-  const secret = session.secret;
-  const csrf_token = request.headers.get("X-CSRF-TOKEN");
-
-  // Conterrà i dati in POST.
   let data: z.infer<typeof FeedbackData>;
 
-  // Parsing dei dati in POST
   try {
     data = FeedbackData.parse(await request.json());
-  } catch (e) {
+  } catch {
     return NextResponse.json(
-      {
-        message: e,
-      },
-      {
-        status: 400,
-        headers,
-      },
-    );
-  }
-
-  // Fallisce se il CSRF token:
-  // 1. non è presente
-  // 2. non combacia con quello in sessione
-  // 3. non può essere verificato con il secret della sessione.
-  if (
-    !csrf_token ||
-    csrf_token != session.csrf_token ||
-    !secret ||
-    !tokens.verify(secret, csrf_token)
-  ) {
-    return NextResponse.json(
-      {
-        message: "Missing or mismatching CSRF Token.",
-      },
-      {
-        status: 400,
-        headers,
-      },
+      { message: "Invalid feedback data." },
+      { status: 400, headers },
     );
   }
 
   // Logica per salvare il feedback in DatoCMS usando la content management API.
-  const client = buildClient({ apiToken: process.env.FEEDBACK_API_TOKEN });
+  const client = buildClient({ apiToken });
 
   try {
     await client.items.create({
       item_type: {
         type: "item_type",
-        id: process.env.FEEDBACK_SCHEMA_ID,
+        id: schemaId,
       },
       utile: data.utile,
       commento: data.commento,
@@ -163,10 +114,6 @@ export async function POST(request: NextRequest) {
       { status: 500, headers },
     );
   }
-
-  // Alla fine delle operazioni, distrugge la sessione per prevenire richieste
-  // successive con lo stesso token.
-  session.destroy();
 
   return NextResponse.json(
     {

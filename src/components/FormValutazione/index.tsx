@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
-import { usePages } from "@/src/contexts/PagesContext";
 import {
   Button,
   Modal,
@@ -28,56 +26,11 @@ const cn = classNames.bind(styles);
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 export function FormValutazione({ id }: { id: string }) {
-  const pathname = usePathname();
-  const { pages, faqs, news, resources, supportos, datis } = usePages();
   const [isOpen, toggleModal] = useState<boolean>(false);
   const [isUseful, setIsUseful] = useState<boolean | null>(null);
   const [commento, setCommento] = useState<string>("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [message, setMessage] = useState<string>("");
-
-  // Funzione helper per trovare l'ID della pagina corrente
-  const getCurrentPageId = (): string => {
-    let currentSlug: string;
-
-    // Gestione speciale per l'homepage
-    if (pathname === "/") {
-      currentSlug = "homepage";
-    } else {
-      currentSlug = pathname.slice(1); // Rimuove il primo "/"
-    }
-
-    // Cerca nelle pagine normali
-    const normalPage = pages.allPages.find((p) => p.slug === currentSlug);
-    if (normalPage) return normalPage.id;
-
-    // Cerca nelle FAQ
-    const faqPage = faqs.allFaqs.find((p) => p.slug === currentSlug);
-    if (faqPage) return faqPage.id;
-
-    // Cerca nelle notizie
-    const newsPage = news.allNews.find((p) => p.slug === currentSlug);
-    if (newsPage) return newsPage.id;
-
-    // Cerca nelle risorse
-    const resourcePage = resources.allResources.find(
-      (p) => p.slug === currentSlug,
-    );
-    if (resourcePage) return resourcePage.id;
-
-    // Cerca nel supporto
-    const supportoPage = supportos.allSupportos.find(
-      (p) => p.slug === currentSlug,
-    );
-    if (supportoPage) return supportoPage.id;
-
-    // Cerca nei dati
-    const datiPage = datis.allDatis.find((p) => p.slug === currentSlug);
-    if (datiPage) return datiPage.id;
-
-    // Se non trova nulla, usa il pathname come fallback
-    return pathname;
-  };
 
   const handleCommentoChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
@@ -92,35 +45,16 @@ export function FormValutazione({ id }: { id: string }) {
     setMessage("");
 
     try {
-      // 1. Ottieni il token CSRF
-      const tokenResponse = await fetch("/api/feedback/token", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (!tokenResponse.ok) {
-        throw new Error("Errore nell'ottenimento del token");
-      }
-
-      const { csrf_token } = await tokenResponse.json();
-
-      const currentPageId = getCurrentPageId();
-      console.log("pathname", pathname);
-      console.log("currentPageId", currentPageId);
-
-      // 2. Invia il feedback
       const feedbackResponse = await fetch("/api/feedback/submit", {
         method: "POST",
+        credentials: "omit",
         headers: {
           "Content-Type": "application/json",
-          "X-CSRF-TOKEN": csrf_token,
         },
         body: JSON.stringify({
           utile: isUseful,
-          commento: commento,
-          link: currentPageId,
+          commento,
+          link: id,
         }),
       });
 
