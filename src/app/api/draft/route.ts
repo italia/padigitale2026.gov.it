@@ -16,7 +16,7 @@ export async function GET(request: Request) {
       {
         message: "Invalid token or missing slug",
       },
-      { status: 401 }
+      { status: 401 },
     );
   }
 

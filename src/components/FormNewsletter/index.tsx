@@ -53,8 +53,7 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
     }
 
     return (
-      requiredFields.every((field) => field && field.length > 0) &&
-      isEmailValid
+      requiredFields.every((field) => field && field.length > 0) && isEmailValid
     );
   };
 
@@ -130,7 +129,10 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
   }
 
   return (
-    <div className={cn("wrapper", "container-xxl px-md-4 py-5 my-5 mx-auto")} id={id}>
+    <div
+      className={cn("wrapper", "container-xxl px-md-4 py-5 my-5 mx-auto")}
+      id={id}
+    >
       <div className="row">
         <div className="col-12 col-md-10">
           <p className="text-muted">I campi con asterisco sono obbligatori</p>
@@ -151,9 +153,7 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
                   required
                   valid={showEmailError ? false : undefined}
                   validationText={
-                    showEmailError
-                      ? "Formato email non valido"
-                      : undefined
+                    showEmailError ? "Formato email non valido" : undefined
                   }
                   wrapperClassName={cn("field-validation")}
                   aria-invalid={showEmailError}

@@ -51,7 +51,10 @@ export function Hero({ props }: { props: HeroRecord }) {
           {/* Breadcrumbs */}
           {!hideBreadcrumbs && (
             <section
-              className={cn("breadcrumbs-section", "pt-2 px-3 container-xxl px-md-4")}
+              className={cn(
+                "breadcrumbs-section",
+                "pt-2 px-3 container-xxl px-md-4",
+              )}
             >
               <Breadcrumbs lightTheme={lightTheme} />
             </section>
@@ -130,7 +133,7 @@ export function Hero({ props }: { props: HeroRecord }) {
                   {
                     "text-secondary": lightTheme,
                     "text-white": !lightTheme,
-                  }
+                  },
                 )}
               >
                 {updateDate}

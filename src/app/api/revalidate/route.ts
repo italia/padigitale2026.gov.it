@@ -3,14 +3,15 @@ import { revalidatePath } from "next/cache";
 
 export async function POST(request: NextRequest) {
   try {
-    const revalidateToken = request.headers.get('x-revalidate-token');
+    const revalidateToken = request.headers.get("x-revalidate-token");
     const expectedToken = process.env.X_REVALIDATE_TOKEN;
 
-    if (!expectedToken || !revalidateToken || revalidateToken !== expectedToken) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      );
+    if (
+      !expectedToken ||
+      !revalidateToken ||
+      revalidateToken !== expectedToken
+    ) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const data = await request.json();

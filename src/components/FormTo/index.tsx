@@ -20,11 +20,18 @@ const cn = classNames.bind(styles);
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 const EMAIL_SCHEMA = z.string().email();
-const PHONE_SCHEMA = z.string().trim().refine((value) => {
-  const digits = value.replace(/\D/g, "");
+const PHONE_SCHEMA = z
+  .string()
+  .trim()
+  .refine((value) => {
+    const digits = value.replace(/\D/g, "");
 
-  return /^\+?[\d\s()./-]+$/.test(value) && digits.length >= 6 && digits.length <= 15;
-});
+    return (
+      /^\+?[\d\s()./-]+$/.test(value) &&
+      digits.length >= 6 &&
+      digits.length <= 15
+    );
+  });
 
 function FormToContent({ props }: { props: FormToRecord }) {
   const { id } = props;
@@ -58,7 +65,7 @@ function FormToContent({ props }: { props: FormToRecord }) {
 
     // Controlla che tutti i campi obbligatori siano compilati
     const allFieldsFilled = requiredFields.every(
-      (field) => field && field.length > 0
+      (field) => field && field.length > 0,
     );
 
     // Controlla che la descrizione non superi i 300 caratteri
@@ -124,7 +131,7 @@ function FormToContent({ props }: { props: FormToRecord }) {
   };
 
   const handleDescriptionChange = (
-    e: React.ChangeEvent<HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLTextAreaElement>,
   ) => {
     const value = e.target.value;
     // Limita a 300 caratteri
@@ -221,9 +228,7 @@ function FormToContent({ props }: { props: FormToRecord }) {
                   required
                   valid={showEmailError ? false : undefined}
                   validationText={
-                    showEmailError
-                      ? "Formato email non valido"
-                      : undefined
+                    showEmailError ? "Formato email non valido" : undefined
                   }
                   wrapperClassName={cn("field-validation")}
                   aria-invalid={showEmailError}

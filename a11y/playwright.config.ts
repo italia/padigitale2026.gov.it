@@ -2,7 +2,9 @@ import { defineConfig } from "@playwright/test";
 
 const baseURL = process.env.BASE_URL?.replace(/\/+$/, "");
 if (!baseURL) {
-  throw new Error("BASE_URL env variable is required (e.g. https://padigitale2026.gov.it)");
+  throw new Error(
+    "BASE_URL env variable is required (e.g. https://padigitale2026.gov.it)",
+  );
 }
 
 export default defineConfig({

@@ -1,13 +1,7 @@
 #import "./fragments.graphql"
 
-query AllFilteredMisuras ($idMisure: [ItemId]) {
-  allMisuras(
-    filter: {
-      id: {
-        in: $idMisure
-      }
-    }
-  ) {
+query AllFilteredMisuras($idMisure: [ItemId]) {
+  allMisuras(filter: { id: { in: $idMisure } }) {
     _createdAt
     _updatedAt
     label
@@ -19,4 +13,3 @@ query AllFilteredMisuras ($idMisure: [ItemId]) {
     count
   }
 }
-

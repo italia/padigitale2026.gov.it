@@ -4,10 +4,10 @@ The accessibility suite shares the app's Bun installation and lockfile.
 
 ## What runs where
 
-| Workflow | Trigger | Scope |
-| --- | --- | --- |
-| `.github/workflows/a11y-pr.yml` | Vercel `deployment_status` (Preview, success) | Template set (`tests/templates.spec.ts`): fixed pages + one news article, resource, FAQ category and FAQ from the sitemap + a 404 page; desktop and mobile. Posts/updates a PR comment (`<!-- a11y-axe-report -->`). |
-| `.github/workflows/a11y-weekly.yml` | Mondays 03:00 UTC, manual | Every path in `/sitemap.xml` (`tests/full.spec.ts`), **desktop only** to halve the runtime (mobile is covered by the template set). Creates/updates the open issue "Weekly accessibility report" (label `a11y`). |
+| Workflow                            | Trigger                                       | Scope                                                                                                                                                                                                                |
+| ----------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.github/workflows/a11y-pr.yml`     | Vercel `deployment_status` (Preview, success) | Template set (`tests/templates.spec.ts`): fixed pages + one news article, resource, FAQ category and FAQ from the sitemap + a 404 page; desktop and mobile. Posts/updates a PR comment (`<!-- a11y-axe-report -->`). |
+| `.github/workflows/a11y-weekly.yml` | Mondays 03:00 UTC, manual                     | Every path in `/sitemap.xml` (`tests/full.spec.ts`), **desktop only** to halve the runtime (mobile is covered by the template set). Creates/updates the open issue "Weekly accessibility report" (label `a11y`).     |
 
 Both use the composite action `.github/actions/a11y-scan` (Node setup, install, scan, report,
 job summary, artifact upload). They differ in trigger, suite, failure criteria and where the report is published.

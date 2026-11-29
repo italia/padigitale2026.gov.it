@@ -31,12 +31,12 @@ function ConfermaContent() {
           setStatus("success");
           //   setMessage(data.message || "Iscrizione confermata con successo!");
           setMessage(
-            "L'indirizzo email che hai scelto per ricevere comunicazioni da PA Digitale 2026 è stato confermato."
+            "L'indirizzo email che hai scelto per ricevere comunicazioni da PA Digitale 2026 è stato confermato.",
           );
         } else {
           setStatus("error");
           setMessage(
-            data.message || "Errore durante la conferma dell'iscrizione."
+            data.message || "Errore durante la conferma dell'iscrizione.",
           );
         }
       } catch {

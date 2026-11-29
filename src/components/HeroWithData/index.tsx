@@ -14,8 +14,13 @@ type HeroWithDataProps = Pick<
 > & {
   hideBreadcrumbs?: DataHeroRecord["hideBreadcrumbs"];
   argomento?: Pick<NonNullable<DataHeroRecord["argomento"]>, "label"> | null;
-  misura?: Pick<NonNullable<DataHeroRecord["misura"]>, "label" | "ancora"> | null;
-  beneficiari?: Array<Pick<DataHeroRecord["beneficiari"][number], "label">> | null;
+  misura?: Pick<
+    NonNullable<DataHeroRecord["misura"]>,
+    "label" | "ancora"
+  > | null;
+  beneficiari?: Array<
+    Pick<DataHeroRecord["beneficiari"][number], "label">
+  > | null;
 };
 
 const getBadge = (item: HeroWithDataProps) => {

@@ -36,18 +36,21 @@ const requiredFields = [
   "captcha",
 ] as const;
 
-const phoneSchema = z.string().trim().refine(
-  (phone) => {
-    const digits = phone.replace(/\D/g, "");
+const phoneSchema = z
+  .string()
+  .trim()
+  .refine(
+    (phone) => {
+      const digits = phone.replace(/\D/g, "");
 
-    return (
-      /^\+?[\d\s()./-]+$/.test(phone) &&
-      digits.length >= 6 &&
-      digits.length <= 15
-    );
-  },
-  { message: "Formato numero di telefono non valido" },
-);
+      return (
+        /^\+?[\d\s()./-]+$/.test(phone) &&
+        digits.length >= 6 &&
+        digits.length <= 15
+      );
+    },
+    { message: "Formato numero di telefono non valido" },
+  );
 
 const territoryMessageSchema = z.object({
   contact: z.string().trim().min(1),
@@ -114,7 +117,8 @@ async function verifyRecaptcha(captcha: string): Promise<boolean> {
   const result = (await response.json()) as RecaptchaResponse;
   const hasValidScore =
     result.score === undefined || result.score >= getRecaptchaScoreThreshold();
-  const hasValidAction = result.action === undefined || result.action === "submit";
+  const hasValidAction =
+    result.action === undefined || result.action === "submit";
 
   if (!result.success || !hasValidScore || !hasValidAction) {
     console.warn("Verifica reCAPTCHA non riuscita", {

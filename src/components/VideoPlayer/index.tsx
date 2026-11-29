@@ -94,10 +94,7 @@ export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
       {transcriptionLabel && transcription && (
         <div className="vjs-transcription accordion">
           <div className="accordion-item">
-            <h2
-              className="accordion-header"
-              id={`transcription-head-${id}`}
-            >
+            <h2 className="accordion-header" id={`transcription-head-${id}`}>
               <button
                 className={`accordion-button ${
                   !isAccordionOpen ? "collapsed" : ""

@@ -9,15 +9,15 @@ import { Chip, ChipLabel, Icon, Badge } from "design-react-kit";
 const cn = classNames.bind(styles);
 
 export enum CardAnnouncementStatusType {
-  "Aperto" = "Aperto",
-  "Chiuso" = "Chiuso",
+  Aperto = "Aperto",
+  Chiuso = "Chiuso",
 }
 
 export enum CardAnnouncementLayout {
-  "small" = "small",
-  "small_with_border_top" = "small_with_border_top",
-  "large_with_border_top" = "large_with_border_top",
-  "large" = "large",
+  small = "small",
+  small_with_border_top = "small_with_border_top",
+  large_with_border_top = "large_with_border_top",
+  large = "large",
 }
 
 export type CardAnnouncementRecord = {
@@ -68,7 +68,7 @@ export function CardAnnouncement({
             "small_with_border_top",
             "large_with_border_top",
           ].includes(layout),
-        }
+        },
       )}
     >
       {titolo && (

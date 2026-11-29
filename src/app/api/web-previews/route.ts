@@ -20,7 +20,7 @@ const ERROR_RESPONSE = Response.json(
   },
   {
     status: 401,
-  }
+  },
 );
 
 export async function POST(request: Request) {
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
           },
         ],
       },
-      withCORS()
+      withCORS(),
     );
   } catch {
     return ERROR_RESPONSE;

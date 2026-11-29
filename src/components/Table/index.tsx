@@ -53,10 +53,10 @@ export function Table({ props }: { props: TableRecord }) {
                             </th>
                           ) : (
                             <td key={colIndex}>{row[column] || ""}</td>
-                          )
+                          ),
                       )}
                     </tr>
-                  )
+                  ),
                 )}
               </tbody>
             </DTable>

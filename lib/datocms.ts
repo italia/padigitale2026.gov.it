@@ -50,7 +50,7 @@ import {
   MisuraDocument,
   MisuraQueryVariables,
   ArgomentoDocument,
-  ArgomentoQueryVariables
+  ArgomentoQueryVariables,
 } from "@/graphql/generated";
 import { unstable_cache } from "next/cache";
 
@@ -59,7 +59,7 @@ import { unstable_cache } from "next/cache";
 
 if (!process.env.DATOCMS_API_TOKEN) {
   throw new Error(
-    "DatoCMS API Token is not defined. Please check your .env file and next.config.js"
+    "DatoCMS API Token is not defined. Please check your .env file and next.config.js",
   );
 }
 
@@ -70,15 +70,16 @@ const baseOptions = {
 };
 
 function getOptions(referer: string) {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://padigitale2026.gov.it';
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://padigitale2026.gov.it";
   const refererUrl = `${baseUrl}/api/${referer}`;
 
   return {
     ...baseOptions,
     referer: refererUrl,
     requestInitOptions: {
-      referrer: refererUrl
-    }
+      referrer: refererUrl,
+    },
   };
 }
 
@@ -90,17 +91,17 @@ export const getAllPages = unstable_cache(
       level: "info",
       metadata: {
         function: "getAllPages",
-      }
+      },
     });
     return await executeQueryWithAutoPagination(
       AllPagesDocument,
-      getOptions(`fn_name:getAllPages`)
+      getOptions(`fn_name:getAllPages`),
     );
   },
-  ['getAllPages'],
+  ["getAllPages"],
   {
-    tags: ['pages']
-  }
+    tags: ["pages"],
+  },
 );
 
 export const page = unstable_cache(
@@ -110,8 +111,8 @@ export const page = unstable_cache(
       level: "info",
       metadata: {
         function: "page",
-        slug
-      }
+        slug,
+      },
     });
     return await executeQuery(PageDocument, {
       ...getOptions(`fn_name:page|slug:${slug}`),
@@ -121,10 +122,10 @@ export const page = unstable_cache(
       } as PageQueryVariables,
     });
   },
-  ['page'],
+  ["page"],
   {
-    tags: ['pages']
-  }
+    tags: ["pages"],
+  },
 );
 
 export const getAllFilteredUpdates = unstable_cache(
@@ -134,22 +135,22 @@ export const getAllFilteredUpdates = unstable_cache(
       level: "info",
       metadata: {
         function: "getAllFilteredUpdates",
-        idBeneficiari
-      }
+        idBeneficiari,
+      },
     });
     return await executeQuery(AllFilteredUpdatesDocument, {
       ...getOptions(
-        `fn_name:allFilteredUpdates|idBeneficiari:${idBeneficiari.toString()}`
+        `fn_name:allFilteredUpdates|idBeneficiari:${idBeneficiari.toString()}`,
       ),
       variables: {
         idBeneficiari: idBeneficiari,
       } as AllFilteredUpdatesQueryVariables,
     });
   },
-  ['getAllFilteredUpdates'],
+  ["getAllFilteredUpdates"],
   {
-    tags: ['updates']
-  }
+    tags: ["updates"],
+  },
 );
 
 export const getAllSupportos = unstable_cache(
@@ -158,18 +159,18 @@ export const getAllSupportos = unstable_cache(
       message: "getAllSupportos called",
       level: "info",
       metadata: {
-        function: "getAllSupportos"
-      }
+        function: "getAllSupportos",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllSupportosDocument,
-      getOptions(`fn_name:getAllSupportos`)
+      getOptions(`fn_name:getAllSupportos`),
     );
   },
-  ['getAllSupportos'],
+  ["getAllSupportos"],
   {
-    tags: ['supportos']
-  }
+    tags: ["supportos"],
+  },
 );
 
 export const supporto = unstable_cache(
@@ -179,8 +180,8 @@ export const supporto = unstable_cache(
       level: "info",
       metadata: {
         function: "supporto",
-        slug
-      }
+        slug,
+      },
     });
     return await executeQuery(SupportoDocument, {
       ...getOptions(`fn_name:supporto|slug:${slug}`),
@@ -190,10 +191,10 @@ export const supporto = unstable_cache(
       } as PageQueryVariables,
     });
   },
-  ['faq'],
+  ["faq"],
   {
-    tags: ['faqs']
-  }
+    tags: ["faqs"],
+  },
 );
 
 export const getAllFaqs = unstable_cache(
@@ -202,18 +203,18 @@ export const getAllFaqs = unstable_cache(
       message: "getAllFaqs called",
       level: "info",
       metadata: {
-        function: "getAllFaqs"
-      }
+        function: "getAllFaqs",
+      },
     });
     return await executeQuery(
       AllFaqsDocument,
-      getOptions(`fn_name:getAllFaqs`)
+      getOptions(`fn_name:getAllFaqs`),
     );
   },
-  ['getAllFaqs'],
+  ["getAllFaqs"],
   {
-    tags: ['faqs']
-  }
+    tags: ["faqs"],
+  },
 );
 
 export const faq = unstable_cache(
@@ -223,8 +224,8 @@ export const faq = unstable_cache(
       level: "info",
       metadata: {
         function: "faq",
-        slug
-      }
+        slug,
+      },
     });
     return await executeQuery(FaqDocument, {
       ...getOptions(`fn_name:faq|slug:${slug}`),
@@ -234,10 +235,10 @@ export const faq = unstable_cache(
       } as PageQueryVariables,
     });
   },
-  ['faq'],
+  ["faq"],
   {
-    tags: ['faqs']
-  }
+    tags: ["faqs"],
+  },
 );
 
 export const getAllNews = unstable_cache(
@@ -246,18 +247,18 @@ export const getAllNews = unstable_cache(
       message: "getAllNews called",
       level: "info",
       metadata: {
-        function: "getAllNews"
-      }
+        function: "getAllNews",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllNewsDocument,
-      getOptions(`fn_name:getAllNews`)
+      getOptions(`fn_name:getAllNews`),
     );
   },
-  ['getAllNews'],
+  ["getAllNews"],
   {
-    tags: ['news']
-  }
+    tags: ["news"],
+  },
 );
 
 export const news = unstable_cache(
@@ -267,8 +268,8 @@ export const news = unstable_cache(
       level: "info",
       metadata: {
         function: "news",
-        slug
-      }
+        slug,
+      },
     });
     return await executeQuery(NewsDocument, {
       ...getOptions(`fn_name:news|slug:${slug}`),
@@ -278,10 +279,10 @@ export const news = unstable_cache(
       } as PageQueryVariables,
     });
   },
-  ['news'],
+  ["news"],
   {
-    tags: ['news']
-  }
+    tags: ["news"],
+  },
 );
 
 export const getAllDatis = unstable_cache(
@@ -290,18 +291,18 @@ export const getAllDatis = unstable_cache(
       message: "getAllDatis called",
       level: "info",
       metadata: {
-        function: "getAllDatis"
-      }
+        function: "getAllDatis",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllDatisDocument,
-      getOptions(`fn_name:getAllDatis`)
+      getOptions(`fn_name:getAllDatis`),
     );
   },
-  ['getAllResources'],
+  ["getAllResources"],
   {
-    tags: ['resources']
-  }
+    tags: ["resources"],
+  },
 );
 
 export const dati = unstable_cache(
@@ -311,8 +312,8 @@ export const dati = unstable_cache(
       level: "info",
       metadata: {
         function: "dati",
-        slug
-      }
+        slug,
+      },
     });
     return await executeQuery(DatiDocument, {
       ...getOptions(`fn_name:dati|slug:${slug}`),
@@ -322,10 +323,10 @@ export const dati = unstable_cache(
       } as PageQueryVariables,
     });
   },
-  ['dati'],
+  ["dati"],
   {
-    tags: ['dati']
-  }
+    tags: ["dati"],
+  },
 );
 
 export const getAllResources = unstable_cache(
@@ -334,18 +335,18 @@ export const getAllResources = unstable_cache(
       message: "getAllResources called",
       level: "info",
       metadata: {
-        function: "getAllResources"
-      }
+        function: "getAllResources",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllResourcesDocument,
-      getOptions(`fn_name:getAllResources`)
+      getOptions(`fn_name:getAllResources`),
     );
   },
-  ['getAllResources'],
+  ["getAllResources"],
   {
-    tags: ['resources']
-  }
+    tags: ["resources"],
+  },
 );
 
 export const resource = unstable_cache(
@@ -355,8 +356,8 @@ export const resource = unstable_cache(
       level: "info",
       metadata: {
         function: "resource",
-        slug
-      }
+        slug,
+      },
     });
     return await executeQuery(ResourceDocument, {
       ...getOptions(`fn_name:resource|slug:${slug}`),
@@ -366,10 +367,10 @@ export const resource = unstable_cache(
       } as PageQueryVariables,
     });
   },
-  ['resource'],
+  ["resource"],
   {
-    tags: ['resources']
-  }
+    tags: ["resources"],
+  },
 );
 
 export const getFooter = unstable_cache(
@@ -378,15 +379,15 @@ export const getFooter = unstable_cache(
       message: "getFooter called",
       level: "info",
       metadata: {
-        function: "getFooter"
-      }
+        function: "getFooter",
+      },
     });
     return await executeQuery(FooterDocument, getOptions(`fn_name:getFooter`));
   },
-  ['getFooter'],
+  ["getFooter"],
   {
-    tags: ['footer']
-  }
+    tags: ["footer"],
+  },
 );
 
 export const getHeader = unstable_cache(
@@ -395,15 +396,15 @@ export const getHeader = unstable_cache(
       message: "getHeader called",
       level: "info",
       metadata: {
-        function: "getHeader"
-      }
+        function: "getHeader",
+      },
     });
     return await executeQuery(HeaderDocument, getOptions(`fn_name:getHeader`));
   },
-  ['getHeader'],
+  ["getHeader"],
   {
-    tags: ['header']
-  }
+    tags: ["header"],
+  },
 );
 
 export type SitemapRecord = { slug?: string | null; _updatedAt: string };
@@ -436,15 +437,15 @@ export const getSitemapPages = unstable_cache(
       message: "getSitemapPages called",
       level: "info",
       metadata: {
-        function: "getSitemapPages"
-      }
+        function: "getSitemapPages",
+      },
     });
     return await fetchAllSitemapRecords();
   },
-  ['getSitemapPages'],
+  ["getSitemapPages"],
   {
-    tags: ['sitemap']
-  }
+    tags: ["sitemap"],
+  },
 );
 
 export const getAllEnteBeneficiarios = unstable_cache(
@@ -453,18 +454,18 @@ export const getAllEnteBeneficiarios = unstable_cache(
       message: "getAllEnteBeneficiarios called",
       level: "info",
       metadata: {
-        function: "getAllEnteBeneficiarios"
-      }
+        function: "getAllEnteBeneficiarios",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllEnteBeneficiariosDocument,
-      getOptions(`fn_name:getAllEnteBeneficiarios`)
+      getOptions(`fn_name:getAllEnteBeneficiarios`),
     );
   },
-  ['getAllEnteBeneficiarios'],
+  ["getAllEnteBeneficiarios"],
   {
-    tags: ['beneficiari']
-  }
+    tags: ["beneficiari"],
+  },
 );
 
 export const getAllFilteredEnteBeneficiarios = unstable_cache(
@@ -474,22 +475,22 @@ export const getAllFilteredEnteBeneficiarios = unstable_cache(
       level: "info",
       metadata: {
         function: "getAllFilteredEnteBeneficiarios",
-        idBeneficiari
-      }
+        idBeneficiari,
+      },
     });
     return await executeQuery(AllFilteredEnteBeneficiariosDocument, {
       ...getOptions(
-        `fn_name:allFilteredEnteBeneficiarios|idBeneficiari:${idBeneficiari.toString()}`
+        `fn_name:allFilteredEnteBeneficiarios|idBeneficiari:${idBeneficiari.toString()}`,
       ),
       variables: {
         idBeneficiari: idBeneficiari,
       } as AllFilteredEnteBeneficiariosQueryVariables,
     });
   },
-  ['getAllFilteredEnteBeneficiarios'],
+  ["getAllFilteredEnteBeneficiarios"],
   {
-    tags: ['beneficiari']
-  }
+    tags: ["beneficiari"],
+  },
 );
 
 export const getAllEntePromotores = unstable_cache(
@@ -498,18 +499,18 @@ export const getAllEntePromotores = unstable_cache(
       message: "getAllEntePromotores called",
       level: "info",
       metadata: {
-        function: "getAllEntePromotores"
-      }
+        function: "getAllEntePromotores",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllEntePromotoresDocument,
-      getOptions(`fn_name:getAllEntePromotores`)
+      getOptions(`fn_name:getAllEntePromotores`),
     );
   },
-  ['getAllEntePromotores'],
+  ["getAllEntePromotores"],
   {
-    tags: ['promotores']
-  }
+    tags: ["promotores"],
+  },
 );
 
 export const getAllMisuras = unstable_cache(
@@ -518,18 +519,18 @@ export const getAllMisuras = unstable_cache(
       message: "getAllMisuras called",
       level: "info",
       metadata: {
-        function: "getAllMisuras"
-      }
+        function: "getAllMisuras",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllMisurasDocument,
-      getOptions(`fn_name:getAllMisuras`)
+      getOptions(`fn_name:getAllMisuras`),
     );
   },
-  ['getAllMisuras'],
+  ["getAllMisuras"],
   {
-    tags: ['misura']
-  }
+    tags: ["misura"],
+  },
 );
 
 export const misura = unstable_cache(
@@ -539,8 +540,8 @@ export const misura = unstable_cache(
       level: "info",
       metadata: {
         function: "misura",
-        id
-      }
+        id,
+      },
     });
     return await executeQuery(MisuraDocument, {
       ...getOptions(`fn_name:misura|id:${id}`),
@@ -550,10 +551,10 @@ export const misura = unstable_cache(
       } as MisuraQueryVariables,
     });
   },
-  ['misura'],
+  ["misura"],
   {
-    tags: ['misura']
-  }
+    tags: ["misura"],
+  },
 );
 
 export const getAllFilteredMisuras = unstable_cache(
@@ -563,22 +564,22 @@ export const getAllFilteredMisuras = unstable_cache(
       level: "info",
       metadata: {
         function: "getAllFilteredMisuras",
-        idMisure
-      }
+        idMisure,
+      },
     });
     return await executeQuery(AllFilteredMisurasDocument, {
       ...getOptions(
-        `fn_name:allFilteredMisuras|idMisure:${idMisure.toString()}`
+        `fn_name:allFilteredMisuras|idMisure:${idMisure.toString()}`,
       ),
       variables: {
         idMisure: idMisure,
       } as AllFilteredMisurasQueryVariables,
     });
   },
-  ['getAllFilteredMisuras'],
+  ["getAllFilteredMisuras"],
   {
-    tags: ['misure']
-  }
+    tags: ["misure"],
+  },
 );
 
 export const update = unstable_cache(
@@ -588,8 +589,8 @@ export const update = unstable_cache(
       level: "info",
       metadata: {
         function: "update",
-        id
-      }
+        id,
+      },
     });
     return await executeQuery(UpdateDocument, {
       ...getOptions(`fn_name:update|id:${id}`),
@@ -599,10 +600,10 @@ export const update = unstable_cache(
       } as UpdateQueryVariables,
     });
   },
-  ['update'],
+  ["update"],
   {
-    tags: ['update']
-  }
+    tags: ["update"],
+  },
 );
 
 export const getAllUpdates = unstable_cache(
@@ -611,18 +612,18 @@ export const getAllUpdates = unstable_cache(
       message: "getAllUpdates called",
       level: "info",
       metadata: {
-        function: "getAllUpdates"
-      }
+        function: "getAllUpdates",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllUpdatesDocument,
-      getOptions(`fn_name:getAllUpdates`)
+      getOptions(`fn_name:getAllUpdates`),
     );
   },
-  ['getAllUpdates'],
+  ["getAllUpdates"],
   {
-    tags: ['updates']
-  }
+    tags: ["updates"],
+  },
 );
 
 export const guideline = unstable_cache(
@@ -632,8 +633,8 @@ export const guideline = unstable_cache(
       level: "info",
       metadata: {
         function: "update",
-        id
-      }
+        id,
+      },
     });
     return await executeQuery(GuidelineDocument, {
       ...getOptions(`fn_name:guideline|id:${id}`),
@@ -643,10 +644,10 @@ export const guideline = unstable_cache(
       } as UpdateQueryVariables,
     });
   },
-  ['guideline'],
+  ["guideline"],
   {
-    tags: ['guidelines']
-  }
+    tags: ["guidelines"],
+  },
 );
 
 export const getAllGuidelines = unstable_cache(
@@ -655,18 +656,18 @@ export const getAllGuidelines = unstable_cache(
       message: "getAllGuidelines called",
       level: "info",
       metadata: {
-        function: "getAllGuidelines"
-      }
+        function: "getAllGuidelines",
+      },
     });
     return await executeQueryWithAutoPagination(
       AllGuidelinesDocument,
-      getOptions(`fn_name:getAllGuidelines`)
+      getOptions(`fn_name:getAllGuidelines`),
     );
   },
-  ['getAllGuidelines'],
+  ["getAllGuidelines"],
   {
-    tags: ['guidelines']
-  }
+    tags: ["guidelines"],
+  },
 );
 
 export const argomento = unstable_cache(
@@ -676,8 +677,8 @@ export const argomento = unstable_cache(
       level: "info",
       metadata: {
         function: "argomento",
-        id
-      }
+        id,
+      },
     });
     return await executeQuery(ArgomentoDocument, {
       ...getOptions(`fn_name:argomento|id:${id}`),
@@ -687,10 +688,10 @@ export const argomento = unstable_cache(
       } as ArgomentoQueryVariables,
     });
   },
-  ['argomento'],
+  ["argomento"],
   {
-    tags: ['argomento']
-  }
+    tags: ["argomento"],
+  },
 );
 
 // Wrapper functions with useCache parameter
@@ -703,12 +704,12 @@ export async function getAllPagesWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllPages",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllPagesDocument,
-      getOptions(`fn_name:getAllPages`)
+      getOptions(`fn_name:getAllPages`),
     );
   }
 }
@@ -723,8 +724,8 @@ export async function pageWithOption(slug: string, useCache: boolean = true) {
       metadata: {
         function: "page",
         slug,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(PageDocument, {
       ...getOptions(`fn_name:page|slug:${slug}`),
@@ -736,7 +737,10 @@ export async function pageWithOption(slug: string, useCache: boolean = true) {
   }
 }
 
-export async function getAllFilteredUpdatesWithOption(idBeneficiari: Array<string>, useCache: boolean = true) {
+export async function getAllFilteredUpdatesWithOption(
+  idBeneficiari: Array<string>,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await getAllFilteredUpdates(idBeneficiari);
   } else {
@@ -746,12 +750,12 @@ export async function getAllFilteredUpdatesWithOption(idBeneficiari: Array<strin
       metadata: {
         function: "getAllFilteredUpdates",
         idBeneficiari,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(AllFilteredUpdatesDocument, {
       ...getOptions(
-        `fn_name:allFilteredUpdates|idBeneficiari:${idBeneficiari.toString()}`
+        `fn_name:allFilteredUpdates|idBeneficiari:${idBeneficiari.toString()}`,
       ),
       variables: {
         idBeneficiari: idBeneficiari,
@@ -769,17 +773,20 @@ export async function getAllSupportosWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllSupportos",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllSupportosDocument,
-      getOptions(`fn_name:getAllSupportos`)
+      getOptions(`fn_name:getAllSupportos`),
     );
   }
 }
 
-export async function supportoWithOption(slug: string, useCache: boolean = true) {
+export async function supportoWithOption(
+  slug: string,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await supporto(slug);
   } else {
@@ -789,8 +796,8 @@ export async function supportoWithOption(slug: string, useCache: boolean = true)
       metadata: {
         function: "supporto",
         slug,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(SupportoDocument, {
       ...getOptions(`fn_name:supporto|slug:${slug}`),
@@ -811,12 +818,12 @@ export async function getAllFaqsWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllFaqs",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(
       AllFaqsDocument,
-      getOptions(`fn_name:getAllFaqs`)
+      getOptions(`fn_name:getAllFaqs`),
     );
   }
 }
@@ -827,12 +834,12 @@ export async function getAllFaqsSlug() {
     level: "info",
     metadata: {
       function: "getAllFaqsSlug",
-      useCache: false
-    }
+      useCache: false,
+    },
   });
   return await executeQuery(
     AllFaqsSlugDocument,
-    getOptions(`fn_name:getAllFaqsSlug`)
+    getOptions(`fn_name:getAllFaqsSlug`),
   );
 }
 
@@ -846,8 +853,8 @@ export async function faqWithOption(slug: string, useCache: boolean = true) {
       metadata: {
         function: "faq",
         slug,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(FaqDocument, {
       ...getOptions(`fn_name:faq|slug:${slug}`),
@@ -868,12 +875,12 @@ export async function getAllNewsWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllNews",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllNewsDocument,
-      getOptions(`fn_name:getAllNews`)
+      getOptions(`fn_name:getAllNews`),
     );
   }
 }
@@ -888,8 +895,8 @@ export async function newsWithOption(slug: string, useCache: boolean = true) {
       metadata: {
         function: "news",
         slug,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(NewsDocument, {
       ...getOptions(`fn_name:news|slug:${slug}`),
@@ -910,12 +917,12 @@ export async function getAllDatisWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllDatis",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllDatisDocument,
-      getOptions(`fn_name:getAllDatis`)
+      getOptions(`fn_name:getAllDatis`),
     );
   }
 }
@@ -930,8 +937,8 @@ export async function datiWithOption(slug: string, useCache: boolean = true) {
       metadata: {
         function: "dati",
         slug,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(DatiDocument, {
       ...getOptions(`fn_name:dati|slug:${slug}`),
@@ -952,17 +959,20 @@ export async function getAllResourcesWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllResources",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllResourcesDocument,
-      getOptions(`fn_name:getAllResources`)
+      getOptions(`fn_name:getAllResources`),
     );
   }
 }
 
-export async function resourceWithOption(slug: string, useCache: boolean = true) {
+export async function resourceWithOption(
+  slug: string,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await resource(slug);
   } else {
@@ -972,8 +982,8 @@ export async function resourceWithOption(slug: string, useCache: boolean = true)
       metadata: {
         function: "resource",
         slug,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(ResourceDocument, {
       ...getOptions(`fn_name:resource|slug:${slug}`),
@@ -994,8 +1004,8 @@ export async function getFooterWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getFooter",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(FooterDocument, getOptions(`fn_name:getFooter`));
   }
@@ -1010,8 +1020,8 @@ export async function getHeaderWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getHeader",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(HeaderDocument, getOptions(`fn_name:getHeader`));
   }
@@ -1026,14 +1036,16 @@ export async function getSitemapPagesWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getSitemapPages",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await fetchAllSitemapRecords();
   }
 }
 
-export async function getAllEnteBeneficiariosWithOption(useCache: boolean = true) {
+export async function getAllEnteBeneficiariosWithOption(
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await getAllEnteBeneficiarios();
   } else {
@@ -1042,17 +1054,20 @@ export async function getAllEnteBeneficiariosWithOption(useCache: boolean = true
       level: "info",
       metadata: {
         function: "getAllEnteBeneficiarios",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllEnteBeneficiariosDocument,
-      getOptions(`fn_name:getAllEnteBeneficiarios`)
+      getOptions(`fn_name:getAllEnteBeneficiarios`),
     );
   }
 }
 
-export async function getAllFilteredEnteBeneficiariosWithOption(idBeneficiari: Array<string>, useCache: boolean = true) {
+export async function getAllFilteredEnteBeneficiariosWithOption(
+  idBeneficiari: Array<string>,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await getAllFilteredEnteBeneficiarios(idBeneficiari);
   } else {
@@ -1062,12 +1077,12 @@ export async function getAllFilteredEnteBeneficiariosWithOption(idBeneficiari: A
       metadata: {
         function: "getAllFilteredEnteBeneficiarios",
         idBeneficiari,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(AllFilteredEnteBeneficiariosDocument, {
       ...getOptions(
-        `fn_name:allFilteredEnteBeneficiarios|idBeneficiari:${idBeneficiari.toString()}`
+        `fn_name:allFilteredEnteBeneficiarios|idBeneficiari:${idBeneficiari.toString()}`,
       ),
       variables: {
         idBeneficiari: idBeneficiari,
@@ -1085,12 +1100,12 @@ export async function getAllEntePromotoresWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllEntePromotores",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllEntePromotoresDocument,
-      getOptions(`fn_name:getAllEntePromotores`)
+      getOptions(`fn_name:getAllEntePromotores`),
     );
   }
 }
@@ -1104,12 +1119,12 @@ export async function getAllMisurasWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllMisuras",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllMisurasDocument,
-      getOptions(`fn_name:getAllMisuras`)
+      getOptions(`fn_name:getAllMisuras`),
     );
   }
 }
@@ -1124,8 +1139,8 @@ export async function misuraWithOption(id: string, useCache: boolean = true) {
       metadata: {
         function: "misura",
         id,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(MisuraDocument, {
       ...getOptions(`fn_name:misura|id:${id}`),
@@ -1137,7 +1152,10 @@ export async function misuraWithOption(id: string, useCache: boolean = true) {
   }
 }
 
-export async function getAllFilteredMisurasWithOption(idMisure: Array<string>, useCache: boolean = true) {
+export async function getAllFilteredMisurasWithOption(
+  idMisure: Array<string>,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await getAllFilteredMisuras(idMisure);
   } else {
@@ -1147,12 +1165,12 @@ export async function getAllFilteredMisurasWithOption(idMisure: Array<string>, u
       metadata: {
         function: "getAllFilteredMisuras",
         idMisure,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(AllFilteredMisurasDocument, {
       ...getOptions(
-        `fn_name:allFilteredMisuras|idMisure:${idMisure.toString()}`
+        `fn_name:allFilteredMisuras|idMisure:${idMisure.toString()}`,
       ),
       variables: {
         idMisure: idMisure,
@@ -1171,8 +1189,8 @@ export async function updateWithOption(id: string, useCache: boolean = true) {
       metadata: {
         function: "update",
         id,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(UpdateDocument, {
       ...getOptions(`fn_name:update|id:${id}`),
@@ -1193,17 +1211,20 @@ export async function getAllUpdatesWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllUpdates",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllUpdatesDocument,
-      getOptions(`fn_name:getAllUpdates`)
+      getOptions(`fn_name:getAllUpdates`),
     );
   }
 }
 
-export async function guidelineWithOption(id: string, useCache: boolean = true) {
+export async function guidelineWithOption(
+  id: string,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await guideline(id);
   } else {
@@ -1213,8 +1234,8 @@ export async function guidelineWithOption(id: string, useCache: boolean = true) 
       metadata: {
         function: "guideline",
         id,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(GuidelineDocument, {
       ...getOptions(`fn_name:guideline|id:${id}`),
@@ -1235,17 +1256,20 @@ export async function getAllGuidelinesWithOption(useCache: boolean = true) {
       level: "info",
       metadata: {
         function: "getAllGuidelines",
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQueryWithAutoPagination(
       AllGuidelinesDocument,
-      getOptions(`fn_name:getAllGuidelines`)
+      getOptions(`fn_name:getAllGuidelines`),
     );
   }
 }
 
-export async function argomentoWithOption(id: string, useCache: boolean = true) {
+export async function argomentoWithOption(
+  id: string,
+  useCache: boolean = true,
+) {
   if (useCache) {
     return await argomento(id);
   } else {
@@ -1255,8 +1279,8 @@ export async function argomentoWithOption(id: string, useCache: boolean = true) 
       metadata: {
         function: "argomento",
         id,
-        useCache: false
-      }
+        useCache: false,
+      },
     });
     return await executeQuery(ArgomentoDocument, {
       ...getOptions(`fn_name:argomento|id:${id}`),
@@ -1330,11 +1354,11 @@ export type JsonValue =
  */
 export async function sendPostToBetterStack(data: {
   message: string;
-  level?: 'info' | 'warning' | 'error';
+  level?: "info" | "warning" | "error";
   metadata?: Record<string, JsonValue>;
 }) {
   // Get Better Stack configuration from environment variables
-  const enable = process.env.BETTERSTACK_ENABLE === 'true';
+  const enable = process.env.BETTERSTACK_ENABLE === "true";
   const url = process.env.BETTERSTACK_URL;
   const token = process.env.BETTERSTACK_TOKEN;
 
@@ -1345,46 +1369,50 @@ export async function sendPostToBetterStack(data: {
 
   // Format current timestamp in UTC
   const now = new Date();
-  const dt = now.toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC");
+  const dt = now
+    .toISOString()
+    .replace("T", " ")
+    .replace(/\.\d+Z$/, " UTC");
 
   // Get caller information from stack trace
   const stack = new Error().stack;
 
   // Get all stack lines, skipping the first line (Error:)
-  const stackLines = stack?.split('\n').slice(1) || [];
+  const stackLines = stack?.split("\n").slice(1) || [];
 
   // Find the first line that doesn't contain internal Next.js or Node.js paths
   const relevantStack = stackLines
-    .map(line => line.trim().replace('at ', ''))
-    .filter(line => {
+    .map((line) => line.trim().replace("at ", ""))
+    .filter((line) => {
       // Only filter out pure Node.js internals
       const isInternal =
-        line.includes('node:async_hooks') ||
-        line.includes('AsyncLocalStorage') ||
-        line.includes('unstable-cache.js');
+        line.includes("node:async_hooks") ||
+        line.includes("AsyncLocalStorage") ||
+        line.includes("unstable-cache.js");
       return !isInternal;
     })
     .slice(0, 6); // Take the first 6 relevant lines
 
   // Clean up each line in the stack
-  const cleanStack = relevantStack.map(line =>
-    line
-      .replace('webpack-internal:///(rsc)/', '')
-      .replace('webpack-internal:///(ssr)/', '')
-      .replace('./', '') // Remove leading ./
+  const cleanStack = relevantStack.map(
+    (line) =>
+      line
+        .replace("webpack-internal:///(rsc)/", "")
+        .replace("webpack-internal:///(ssr)/", "")
+        .replace("./", ""), // Remove leading ./
   );
 
   // Prepare the log payload
   const body = JSON.stringify({
     message: data.message,
-    level: data.level || 'info',
+    level: data.level || "info",
     metadata: {
       ...data.metadata,
       environment: process.env.NODE_ENV,
       timestamp: dt,
       user: process.env.BETTERSTACK_USER,
-      callStack: cleanStack
-    }
+      callStack: cleanStack,
+    },
   });
 
   // Send the log to Better Stack
@@ -1392,7 +1420,7 @@ export async function sendPostToBetterStack(data: {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body,
   });

@@ -52,7 +52,7 @@ export async function generateMetadata({
   return {
     title: "FAQ non trovata - PA digitale 2026",
     description: "La FAQ richiesta non esiste.",
-  }
+  };
 }
 
 export async function generateStaticParams() {

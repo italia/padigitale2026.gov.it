@@ -1,19 +1,19 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
+import { useState, useRef, useCallback, useEffect } from "react";
+import ReCAPTCHA from "react-google-recaptcha";
 
 export const useRecaptcha = () => {
-  const [captchaToken, setCaptchaToken] = useState<string>('');
+  const [captchaToken, setCaptchaToken] = useState<string>("");
   const recaptchaRef = useRef<ReCAPTCHA | null>(null);
 
   const handleRecaptcha = useCallback((token: string | null) => {
-    setCaptchaToken(token || '');
+    setCaptchaToken(token || "");
   }, []);
 
   useEffect(() => {
     const refreshCaptcha = () => {
       if (recaptchaRef.current && captchaToken) {
         recaptchaRef.current.reset();
-        setCaptchaToken('');
+        setCaptchaToken("");
       }
     };
 

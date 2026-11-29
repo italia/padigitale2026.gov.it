@@ -21,11 +21,18 @@ type FormStatus = "idle" | "loading" | "success" | "error";
 const OBJECT_MAX_LENGTH = 150;
 const DESCRIPTION_MAX_LENGTH = 32000;
 const EMAIL_SCHEMA = z.string().email();
-const PHONE_SCHEMA = z.string().trim().refine((value) => {
-  const digits = value.replace(/\D/g, "");
+const PHONE_SCHEMA = z
+  .string()
+  .trim()
+  .refine((value) => {
+    const digits = value.replace(/\D/g, "");
 
-  return /^\+?[\d\s()./-]+$/.test(value) && digits.length >= 6 && digits.length <= 15;
-});
+    return (
+      /^\+?[\d\s()./-]+$/.test(value) &&
+      digits.length >= 6 &&
+      digits.length <= 15
+    );
+  });
 
 function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
   const { id } = props;
@@ -45,7 +52,8 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
   const isEmailValid = EMAIL_SCHEMA.safeParse(formState.address).success;
   const showEmailError = formState.address.length > 0 && !isEmailValid;
   const isPhoneValid =
-    formState.phone.length === 0 || PHONE_SCHEMA.safeParse(formState.phone).success;
+    formState.phone.length === 0 ||
+    PHONE_SCHEMA.safeParse(formState.phone).success;
   const showPhoneError = formState.phone.length > 0 && !isPhoneValid;
 
   // Logica per abilitare il bottone
@@ -61,14 +69,15 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
 
     // Controlla che tutti i campi obbligatori siano compilati
     const allFieldsFilled = requiredFields.every(
-      (field) => field && field.length > 0
+      (field) => field && field.length > 0,
     );
 
     // Controlla che Oggetto non superi i OBJECT_MAX_LENGTH caratteri
     const objectValid = formState.object.length <= OBJECT_MAX_LENGTH;
 
     // Controlla che Richiesta non superi i DESCRIPTION_MAX_LENGTH caratteri
-    const descriptionValid = formState.description.length <= DESCRIPTION_MAX_LENGTH;
+    const descriptionValid =
+      formState.description.length <= DESCRIPTION_MAX_LENGTH;
 
     return (
       allFieldsFilled &&
@@ -130,7 +139,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
       if (result.success) {
         setStatus("success");
         setMessage(
-          "Abbiamo ricevuto la tua richiesta di assistenza su PA digitale 2026. Riceverai una risposta al più presto ai contatti indicati."
+          "Abbiamo ricevuto la tua richiesta di assistenza su PA digitale 2026. Riceverai una risposta al più presto ai contatti indicati.",
         );
         // Reset del form
         setFormState({
@@ -174,7 +183,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
   };
 
   const handleDescriptionChange = (
-    e: React.ChangeEvent<HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLTextAreaElement>,
   ) => {
     const value = e.target.value;
     // Limita a DESCRIPTION_MAX_LENGTH caratteri
@@ -260,9 +269,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
                   required
                   valid={showEmailError ? false : undefined}
                   validationText={
-                    showEmailError
-                      ? "Formato email non valido"
-                      : undefined
+                    showEmailError ? "Formato email non valido" : undefined
                   }
                   wrapperClassName={cn("field-validation")}
                   aria-invalid={showEmailError}
@@ -328,9 +335,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
                   <option label="Processo di adesione e monitoraggio">
                     Processo di adesione e monitoraggio
                   </option>
-                  <option label="Open source">
-                    Open source
-                  </option>
+                  <option label="Open source">Open source</option>
                   <option label="Altro">Altro</option>
                 </Select>
               </Col>
@@ -359,9 +364,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
                     1.1 e 1.2 Multimisura (ASL/AO)
                   </option>
                   <option label="1.3.1 ANNCSU">1.3.1 ANNCSU</option>
-                  <option label="1.3.1 PDND">
-                    1.3.1 PDND
-                  </option>
+                  <option label="1.3.1 PDND">1.3.1 PDND</option>
                   <option label="1.4.1 Esperienza dei servizi pubblici">
                     1.4.1 Esperienza dei servizi pubblici
                   </option>
@@ -383,9 +386,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
                   <option label="2.2.3 Digitalizzazione SUAP e SUE">
                     2.2.3 Digitalizzazione delle procedure SUAP e SUE
                   </option>
-                  <option label="2.3.2 SIGP">
-                    2.3.2 SIGP
-                  </option>
+                  <option label="2.3.2 SIGP">2.3.2 SIGP</option>
                 </Select>
               </Col>
             </Row>
@@ -440,7 +441,8 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
                   </p>
                   <p
                     className={`${
-                      formState.description.length > (DESCRIPTION_MAX_LENGTH - 50)
+                      formState.description.length >
+                      (DESCRIPTION_MAX_LENGTH - 50)
                         ? "text-warning"
                         : "text-muted"
                     }`}

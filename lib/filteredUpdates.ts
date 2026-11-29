@@ -1,14 +1,14 @@
 "use server";
 
-import {
-  getAllFilteredUpdates
-} from "@/lib/datocms";
-import type {
-  AllFilteredUpdatesQuery
-} from "@/graphql/generated";
+import { getAllFilteredUpdates } from "@/lib/datocms";
+import type { AllFilteredUpdatesQuery } from "@/graphql/generated";
 
-export default async function filterUpdates({idBeneficiari}: {
+export default async function filterUpdates({
+  idBeneficiari,
+}: {
   idBeneficiari: string[];
 }) {
-  return (await getAllFilteredUpdates(idBeneficiari)) as AllFilteredUpdatesQuery;
+  return (await getAllFilteredUpdates(
+    idBeneficiari,
+  )) as AllFilteredUpdatesQuery;
 }

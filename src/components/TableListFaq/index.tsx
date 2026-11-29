@@ -16,7 +16,8 @@ export function TableListFaq({
   noPadding?: boolean;
 }) {
   const { title, alignment, questionsRef, id } = props;
-  const hasQuestions = Array.isArray(questionsRef) && questionsRef.some(Boolean);
+  const hasQuestions =
+    Array.isArray(questionsRef) && questionsRef.some(Boolean);
   const pageContentType = usePageContentType();
   const isSupportPage = pageContentType === "supporto";
   const TitleTag = isSupportPage ? "h3" : "h2";
@@ -59,16 +60,12 @@ export function TableListFaq({
         <div className={cn("row", { "m-0": noPadding })}>
           <TitleTag
             id={`${id}-title`}
-            className={cn(
-              "col-12",
-              isSupportPage ? "h3" : "h1",
-              {
-                "mb-4 pb-0": isNestedSupportSubsection,
-                "pb-4": !isNestedSupportSubsection,
-                "text-center": alignment === "center",
-                "px-0": noPadding,
-              }
-            )}
+            className={cn("col-12", isSupportPage ? "h3" : "h1", {
+              "mb-4 pb-0": isNestedSupportSubsection,
+              "pb-4": !isNestedSupportSubsection,
+              "text-center": alignment === "center",
+              "px-0": noPadding,
+            })}
           >
             {title}
           </TitleTag>
@@ -113,7 +110,7 @@ export function TableListFaq({
                       .replace(/ò/g, "o")
                       .replace(/ù/g, "u")
                       .replace(/[^a-z0-9]+/g, "-")
-                      .replace(/(^-|-$)/g, "")
+                      .replace(/(^-|-$)/g, ""),
                   )
                   .join(" ")}
               >
@@ -155,15 +152,12 @@ export function TableListFaq({
                           return (
                             badge && (
                               <Badge
-                                className={cn(
-                                  "badge me-2",
-                                  {
-                                    "lightgrey-bg-a3 text-primary":
-                                      badge === "Nuovo",
-                                    "neutral-1-bg-a2 text-dark":
-                                      badge === "Aggiornato",
-                                  }
-                                )}
+                                className={cn("badge me-2", {
+                                  "lightgrey-bg-a3 text-primary":
+                                    badge === "Nuovo",
+                                  "neutral-1-bg-a2 text-dark":
+                                    badge === "Aggiornato",
+                                })}
                                 aria-label={`${badge}`}
                               >
                                 {badge}

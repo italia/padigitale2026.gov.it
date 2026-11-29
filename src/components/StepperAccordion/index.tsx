@@ -8,9 +8,13 @@ import { useEffect, useState, useRef } from "react";
 import { RichTextStepper } from "@/src/components/RichTextStepper";
 const cn = classNames.bind(styles);
 
-export function StepperAccordion({ props }: { props: StepperFragmentFragment }) {
+export function StepperAccordion({
+  props,
+}: {
+  props: StepperFragmentFragment;
+}) {
   const [collapseElementOpen, setCollapseElementOpen] = useState<Array<string>>(
-    []
+    [],
   );
   const [allIndexes, setAllIndexes] = useState<Array<string>>([]);
   const { steps, layout } = props;
@@ -23,7 +27,7 @@ export function StepperAccordion({ props }: { props: StepperFragmentFragment }) 
 
   const getFreshCollapsedArray = function (
     elId: string,
-    arrayEl: Array<string>
+    arrayEl: Array<string>,
   ) {
     if (arrayEl.includes(elId)) {
       return arrayEl.filter((id) => id !== elId);
@@ -76,13 +80,13 @@ export function StepperAccordion({ props }: { props: StepperFragmentFragment }) 
                     setCollapseElementOpen(
                       getFreshCollapsedArray(
                         stepperStepRecord.id,
-                        collapseElementOpen
-                      )
+                        collapseElementOpen,
+                      ),
                     );
                     setLiveMessage(
                       `${stepperStepRecord.stepTitle}: ${
                         isOpen ? "chiuso" : "aperto"
-                      }`
+                      }`,
                     );
                   }}
                   className={
@@ -163,7 +167,7 @@ export function StepperAccordion({ props }: { props: StepperFragmentFragment }) 
           }
           className={cn(
             "neutral-1-color-a9 mt-3 m-0 mb-3 p-0 border-0 bg-transparent small fw-semibold",
-            "accordion-all-hide"
+            "accordion-all-hide",
           )}
         >
           {collapseElementOpen.length > 0 ? "Nascondi tutto" : "Mostra tutto"}

@@ -1,6 +1,6 @@
 export interface records {
   attributes: {
-      type: string;
+    type: string;
   };
   External_ID__c: string | undefined;
   Deleted__c?: string;

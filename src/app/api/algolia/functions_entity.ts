@@ -29,7 +29,7 @@ const CHUNK_MAX_LENGTH = 200;
 export async function indexEntity(
   id: string,
   content_type: ContentType,
-  algoliaClient: Algoliasearch
+  algoliaClient: Algoliasearch,
 ): Promise<AlgoliaResponse> {
   let entity_content:
     | AlgoliaPageQuery["page"]
@@ -59,11 +59,11 @@ export async function indexEntity(
   // su Algolia. In ogni caso, se il noIndex è true, l'indicizzazione su
   // Algolia viene saltata.
   if (entity_content?.seo?.noIndex) {
-    await removeEntity(entity_content.id, algoliaClient)
+    await removeEntity(entity_content.id, algoliaClient);
 
     return {
-      message: `La entity con ID ${entity_content.id} è stata rimossa da Algolia (o non indicizzata).`
-    }
+      message: `La entity con ID ${entity_content.id} è stata rimossa da Algolia (o non indicizzata).`,
+    };
   }
 
   // da qui in poi entity_content ha la stessa struttura
@@ -140,7 +140,10 @@ export async function indexEntity(
   });
 
   // Il contenuto testuale viene compresso e spezzettato in chunk.
-  algoliaDocument["content"] = splitStringToChunks(compressText(content), CHUNK_MAX_LENGTH);
+  algoliaDocument["content"] = splitStringToChunks(
+    compressText(content),
+    CHUNK_MAX_LENGTH,
+  );
 
   const response = await algoliaClient.addOrUpdateObject({
     indexName: process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME || "",
@@ -178,7 +181,7 @@ export async function indexAvvisi(algoliaClient: Algoliasearch) {
     batchWriteParams: {
       requests: avvisi.map((avviso: Avviso) => {
         return {
-          action: 'partialUpdateObject',
+          action: "partialUpdateObject",
           body: {
             objectID: avviso.id,
             url: `${process.env.SF_URL}?id=${avviso.id}`,
@@ -191,15 +194,15 @@ export async function indexAvvisi(algoliaClient: Algoliasearch) {
             start_date: avviso.startDate,
             end_date: avviso.endDate,
             ente_promotore: avviso.entePromotore,
-          }
-        }
-      })
-    }
-  })
+          },
+        };
+      }),
+    },
+  });
 
   return {
-    message: `${avvisi.length} Avvisi indexed.`
-  }
+    message: `${avvisi.length} Avvisi indexed.`,
+  };
 }
 
 /**
@@ -211,7 +214,7 @@ export async function indexAvvisi(algoliaClient: Algoliasearch) {
  */
 export async function removeEntity(
   id: string,
-  algoliaClient: Algoliasearch
+  algoliaClient: Algoliasearch,
 ): Promise<AlgoliaResponse> {
   const response = await algoliaClient.deleteObject({
     indexName: process.env.NEXT_PUBLIC_ALGOLIA_INDEX_NAME || "",

@@ -37,7 +37,7 @@ export function Banner({ props }: { props: BannerRecord }) {
         {
           "light-theme": lightTheme,
         },
-        "p-0"
+        "p-0",
       )}
     >
       <div className={cn("container-xxl px-md-4")}>

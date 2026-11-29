@@ -26,7 +26,7 @@ export function SelectGrafico({ props }: { props: SelectGraficoRecord }) {
 
   const selectedChart = useMemo(
     () => charts.find((chart) => chart.id === selectedId),
-    [charts, selectedId]
+    [charts, selectedId],
   );
 
   return (
@@ -37,7 +37,7 @@ export function SelectGrafico({ props }: { props: SelectGraficoRecord }) {
         {
           "bg-light-blue": !bgTransparent,
         },
-        "p-0"
+        "p-0",
       )}
     >
       <div className={cn("container-xxl px-md-4 py-4")}>

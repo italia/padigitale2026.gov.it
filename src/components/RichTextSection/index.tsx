@@ -2,7 +2,11 @@
 
 // import { SRCImage } from "react-datocms";
 import Link from "next/link";
-import { type RenderBlockContext, StructuredText, renderNodeRule } from "react-datocms";
+import {
+  type RenderBlockContext,
+  StructuredText,
+  renderNodeRule,
+} from "react-datocms";
 import type {
   RichTextSectionFragmentFragment,
   ImagesGridRecord,
@@ -36,7 +40,11 @@ type RichTextBlock = NonNullable<
   RichTextSectionFragmentFragment["richTextContent"]
 >["blocks"][number];
 
-export function RichTextSection({ props }: { props: RichTextSectionFragmentFragment }) {
+export function RichTextSection({
+  props,
+}: {
+  props: RichTextSectionFragmentFragment;
+}) {
   const { richTextContent: content, alignment = "left" } = props;
 
   const customNodeRules = [
@@ -67,7 +75,7 @@ export function RichTextSection({ props }: { props: RichTextSectionFragmentFragm
             )}
           </Link>
         );
-      }
+      },
     ),
   ];
 
@@ -178,9 +186,7 @@ export function RichTextSection({ props }: { props: RichTextSectionFragmentFragm
           />
         );
       case "StepperRecord":
-        return (
-          <StepperAccordion key={record.id} props={record} />
-        );
+        return <StepperAccordion key={record.id} props={record} />;
       case "TableListFaqRecord":
         return (
           <TableListFaq

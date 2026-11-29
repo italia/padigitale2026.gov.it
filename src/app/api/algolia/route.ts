@@ -10,13 +10,13 @@ if (
   !process.env.ALGOLIA_WRITE_API_KEY
 ) {
   throw Error(
-    "NEXT_PUBLIC_ALGOLIA_APP_ID, ALGOLIA_WRITE_API_KEY, NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY and NEXT_PUBLIC_ALGOLIA_INDEX_NAME, must be defined."
+    "NEXT_PUBLIC_ALGOLIA_APP_ID, ALGOLIA_WRITE_API_KEY, NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY and NEXT_PUBLIC_ALGOLIA_INDEX_NAME, must be defined.",
   );
 }
 
 const algoliaClient: Algoliasearch = algoliasearch(
   process.env.NEXT_PUBLIC_ALGOLIA_APP_ID,
-  process.env.ALGOLIA_WRITE_API_KEY
+  process.env.ALGOLIA_WRITE_API_KEY,
 );
 
 export async function POST(request: Request) {
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       },
       {
         status: 401,
-      }
+      },
     );
   }
 
@@ -44,8 +44,8 @@ export async function POST(request: Request) {
           await indexEntity(
             data.entity.id,
             data.related_entities.pop()?.attributes.api_key as ContentType,
-            algoliaClient
-          )
+            algoliaClient,
+          ),
         );
       case "unpublish":
       case "delete":
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
       },
       {
         status: 400,
-      }
+      },
     );
   }
 }

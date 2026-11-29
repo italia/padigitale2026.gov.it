@@ -34,12 +34,12 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
   }, []);
 
   const [collapseElementOpen, setCollapseElement] = useState(
-    items[0]?.titleMisura?.slug ? createSlug(items[0].titleMisura.slug) : ""
+    items[0]?.titleMisura?.slug ? createSlug(items[0].titleMisura.slug) : "",
   );
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [isUserClick, setIsUserClick] = useState(false);
   const [visibleCards, setVisibleCards] = useState<{ [key: string]: boolean }>(
-    {}
+    {},
   );
   const [statusMessageMisura, setStatusMessageMisura] = useState<string>("");
   const [statusMessageBeneficiario, setStatusMessageBeneficiario] =
@@ -51,7 +51,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
     const newVisibleCards: { [key: string]: boolean } = {};
     items.forEach((item, index) => {
       const accordionId = createSlug(
-        item.titleMisura?.slug ?? index.toString()
+        item.titleMisura?.slug ?? index.toString(),
       );
       const hasVisibleCards = item.resources?.some((resource) => {
         const element = document.querySelector(
@@ -65,9 +65,9 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                 .replace(/ò/g, "o")
                 .replace(/ù/g, "u")
                 .replace(/[^a-z0-9]+/g, "-")
-                .replace(/(^-|-$)/g, "")
+                .replace(/(^-|-$)/g, ""),
             )
-            .join(" ")}"]`
+            .join(" ")}"]`,
         );
         return !element?.classList.contains("d-none");
       });
@@ -85,10 +85,10 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       setStatusMessageMisura("Tutte le misure sono visibili");
     } else {
       const selectedMisura = misuras.allMisuras.find(
-        (misura) => createSlug(misura.label || "") === selectedOption
+        (misura) => createSlug(misura.label || "") === selectedOption,
       );
       setStatusMessageMisura(
-        `Contenuti filtrati per misura: ${selectedMisura?.label || ""}`
+        `Contenuti filtrati per misura: ${selectedMisura?.label || ""}`,
       );
     }
 
@@ -129,10 +129,10 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
       setStatusMessageBeneficiario("Tutti i beneficiari sono visibili");
     } else {
       const selectedEnte = enteBeneficiarios.allEnteBeneficiarios.find(
-        (ente) => createSlug(ente.label || "") === selectedOption
+        (ente) => createSlug(ente.label || "") === selectedOption,
       );
       setStatusMessageBeneficiario(
-        `Contenuti filtrati per beneficiario: ${selectedEnte?.label || ""}`
+        `Contenuti filtrati per beneficiario: ${selectedEnte?.label || ""}`,
       );
     }
 
@@ -155,7 +155,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
 
     // --- LOGICA AGGIUNTA: nascondi accordion senza risultati se Misura è "" e beneficiario selezionato ---
     const misuraSelect = document.getElementById(
-      "select-misura"
+      "select-misura",
     ) as HTMLSelectElement;
     const selectedMisura = misuraSelect ? misuraSelect.value : "";
     const accordions = document.querySelectorAll(".accordion");
@@ -167,7 +167,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
         } else {
           // Controlla se ci sono risorse visibili in questo accordion
           const visibleResources = accordion.querySelectorAll(
-            "[data-beneficiari]:not(.d-none)"
+            "[data-beneficiari]:not(.d-none)",
           );
           if (visibleResources.length === 0) {
             accordion.classList.add("d-none");
@@ -233,8 +233,8 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                     items.some(
                       (item) =>
                         createSlug(item.titleMisura?.label || "") ===
-                        createSlug(misura.label || "")
-                    )
+                        createSlug(misura.label || ""),
+                    ),
                 )
                 .map((misura) => (
                   <option
@@ -305,8 +305,8 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
               // Mostra solo gli accordion che hanno almeno una risorsa visibile per il beneficiario selezionato
               const hasVisibleResource = item.resources?.some((resource) =>
                 resource.entiBeneficiari?.some(
-                  (b) => createSlug(b.label || "") === selectedBeneficiario
-                )
+                  (b) => createSlug(b.label || "") === selectedBeneficiario,
+                ),
               );
               if (!hasVisibleResource) {
                 return null;
@@ -333,9 +333,9 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                         collapseElementOpen !==
                           createSlug(item.titleMisura?.slug ?? index.toString())
                           ? createSlug(
-                              item.titleMisura?.slug ?? index.toString()
+                              item.titleMisura?.slug ?? index.toString(),
                             )
-                          : ""
+                          : "",
                       );
                     }}
                   >
@@ -358,7 +358,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                             !resource.entiBeneficiari?.some(
                               (b) =>
                                 createSlug(b.label || "") ===
-                                selectedBeneficiario
+                                selectedBeneficiario,
                             )
                           ) {
                             return null;
@@ -377,7 +377,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                                     .replace(/ò/g, "o")
                                     .replace(/ù/g, "u")
                                     .replace(/[^a-z0-9]+/g, "-")
-                                    .replace(/(^-|-$)/g, "")
+                                    .replace(/(^-|-$)/g, ""),
                                 )
                                 .join(" ")}
                               role="listitem"

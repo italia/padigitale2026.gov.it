@@ -133,7 +133,7 @@ function SearchResults({ isFocused }: { isFocused: boolean }) {
                             ? item._highlightResult.content
                                 .filter(
                                   (item: HighlightResult) =>
-                                    item.matchedWords.length > 0
+                                    item.matchedWords.length > 0,
                                 )
                                 .map((item: HighlightResult) => item.value)
                                 .join(" ")
@@ -246,7 +246,7 @@ export function InstantSearchFaq({ props }: { props: InstantSearchFaqRecord }) {
                   <div
                     className={cn(
                       "search-results-container",
-                      "position-absolute top-0 start-0 w-100 bg-white"
+                      "position-absolute top-0 start-0 w-100 bg-white",
                     )}
                   >
                     <SearchResults isFocused={isFocused} />

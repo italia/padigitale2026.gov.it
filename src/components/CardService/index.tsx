@@ -26,7 +26,7 @@ export function CardService({
         <div
           className={cn(
             "fw-normal pb-0 lh-sm px-0 ps-lg-2 pe-lg-2",
-            "service_label"
+            "service_label",
           )}
         >
           {label}
@@ -50,7 +50,7 @@ export function CardService({
         {button && (
           <footer
             className={cn(
-              "it-card-related pb-4 pt-0 mt-0 d-flex justify-content-start"
+              "it-card-related pb-4 pt-0 mt-0 d-flex justify-content-start",
             )}
           >
             {button && (

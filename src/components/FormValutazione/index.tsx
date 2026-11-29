@@ -61,13 +61,13 @@ export function FormValutazione({ id }: { id: string }) {
 
     // Cerca nelle risorse
     const resourcePage = resources.allResources.find(
-      (p) => p.slug === currentSlug
+      (p) => p.slug === currentSlug,
     );
     if (resourcePage) return resourcePage.id;
 
     // Cerca nel supporto
     const supportoPage = supportos.allSupportos.find(
-      (p) => p.slug === currentSlug
+      (p) => p.slug === currentSlug,
     );
     if (supportoPage) return supportoPage.id;
 
@@ -134,7 +134,7 @@ export function FormValutazione({ id }: { id: string }) {
       } else {
         setStatus("error");
         setMessage(
-          feedbackData.message || "Errore durante l'invio del feedback"
+          feedbackData.message || "Errore durante l'invio del feedback",
         );
       }
     } catch (error) {

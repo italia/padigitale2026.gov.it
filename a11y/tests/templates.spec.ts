@@ -26,10 +26,13 @@ const FIXED_PATHS = [
 const seg = (p: string) => p.split("/").filter(Boolean);
 
 const DYNAMIC: Record<string, (p: string) => boolean> = {
-  "news article": (p) => p.startsWith("/novita/notizie/") && seg(p).length === 3,
+  "news article": (p) =>
+    p.startsWith("/novita/notizie/") && seg(p).length === 3,
   resource: (p) => p.startsWith("/guide-e-risorse/") && seg(p).length >= 3,
-  "FAQ category": (p) => p.startsWith("/supporto/domande-frequenti/") && seg(p).length === 3,
-  "single FAQ": (p) => p.startsWith("/supporto/domande-frequenti/") && seg(p).length === 4,
+  "FAQ category": (p) =>
+    p.startsWith("/supporto/domande-frequenti/") && seg(p).length === 3,
+  "single FAQ": (p) =>
+    p.startsWith("/supporto/domande-frequenti/") && seg(p).length === 4,
 };
 
 async function resolvePaths(): Promise<string[]> {
@@ -38,7 +41,9 @@ async function resolvePaths(): Promise<string[]> {
   try {
     sitemap = await fetchSitemapPaths();
   } catch (e) {
-    console.warn(`WARNING: cannot read sitemap, skipping dynamic templates: ${e}`);
+    console.warn(
+      `WARNING: cannot read sitemap, skipping dynamic templates: ${e}`,
+    );
   }
   for (const [name, match] of Object.entries(DYNAMIC)) {
     const found = sitemap.find(match);

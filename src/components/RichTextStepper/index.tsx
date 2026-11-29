@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { type RenderBlockContext, StructuredText, renderNodeRule } from "react-datocms";
+import {
+  type RenderBlockContext,
+  StructuredText,
+  renderNodeRule,
+} from "react-datocms";
 import type {
   AlertFragmentFragment,
   StepperFragmentFragment,
@@ -64,7 +68,7 @@ export function RichTextStepper({ props }: { props: RichTextStepperProps }) {
             )}
           </Link>
         );
-      }
+      },
     ),
   ];
 

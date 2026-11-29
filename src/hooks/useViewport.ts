@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 // Breakpoint variables (stessi valori definiti in src/styles/_mq.scss)
 const BREAKPOINTS = {
@@ -30,7 +30,7 @@ export function useViewport(): ViewportInfo {
     isTablet: false,
     isDesktop: false,
     isLargeDesktop: false,
-    breakpoint: 'xs',
+    breakpoint: "xs",
   });
 
   useEffect(() => {
@@ -39,12 +39,12 @@ export function useViewport(): ViewportInfo {
       const height = window.innerHeight;
 
       // Determina il breakpoint corrente
-      let breakpoint: Breakpoint = 'xs';
-      if (width >= BREAKPOINTS.xxl) breakpoint = 'xxl';
-      else if (width >= BREAKPOINTS.xl) breakpoint = 'xl';
-      else if (width >= BREAKPOINTS.lg) breakpoint = 'lg';
-      else if (width >= BREAKPOINTS.mb) breakpoint = 'mb';
-      else if (width >= BREAKPOINTS.sm) breakpoint = 'sm';
+      let breakpoint: Breakpoint = "xs";
+      if (width >= BREAKPOINTS.xxl) breakpoint = "xxl";
+      else if (width >= BREAKPOINTS.xl) breakpoint = "xl";
+      else if (width >= BREAKPOINTS.lg) breakpoint = "lg";
+      else if (width >= BREAKPOINTS.mb) breakpoint = "mb";
+      else if (width >= BREAKPOINTS.sm) breakpoint = "sm";
 
       setViewport({
         width,
@@ -61,10 +61,10 @@ export function useViewport(): ViewportInfo {
     updateViewport();
 
     // Aggiungi listener per il resize
-    window.addEventListener('resize', updateViewport);
+    window.addEventListener("resize", updateViewport);
 
     // Cleanup
-    return () => window.removeEventListener('resize', updateViewport);
+    return () => window.removeEventListener("resize", updateViewport);
   }, []);
 
   return viewport;
@@ -74,4 +74,4 @@ export function useViewport(): ViewportInfo {
 export function useBreakpoint(breakpoint: Breakpoint): boolean {
   const { width } = useViewport();
   return width >= BREAKPOINTS[breakpoint];
-} 
+}

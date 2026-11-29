@@ -2,7 +2,11 @@
 
 // import { SRCImage } from "react-datocms";
 import Link from "next/link";
-import { type RenderBlockContext, StructuredText, renderNodeRule } from "react-datocms";
+import {
+  type RenderBlockContext,
+  StructuredText,
+  renderNodeRule,
+} from "react-datocms";
 import type {
   LayoutSidebarFragmentFragment,
   VideoPlayerRecord,
@@ -39,7 +43,9 @@ type RichTextProps = Extract<
   LayoutSidebarFragmentFragment["content"][number],
   { __typename: "RichTextRecord" }
 >;
-type RichTextBlock = NonNullable<RichTextProps["richTextContent"]>["blocks"][number];
+type RichTextBlock = NonNullable<
+  RichTextProps["richTextContent"]
+>["blocks"][number];
 
 export function RichText({ props }: { props: RichTextProps }) {
   const { richTextContent: content, alignment = "left" } = props;
@@ -72,7 +78,7 @@ export function RichText({ props }: { props: RichTextProps }) {
             )}
           </Link>
         );
-      }
+      },
     ),
   ];
 
@@ -90,10 +96,7 @@ export function RichText({ props }: { props: RichTextProps }) {
         );
       case "VideoPlayerRecord":
         return (
-          <VideoPlayer
-            key={record.id}
-            props={record as VideoPlayerRecord}
-          />
+          <VideoPlayer key={record.id} props={record as VideoPlayerRecord} />
         );
       case "LinkRecord":
         return (

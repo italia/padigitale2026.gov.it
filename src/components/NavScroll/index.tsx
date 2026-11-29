@@ -37,7 +37,8 @@ const renderNavList = (items: DASTNode[], subsections: NavSubsections) => {
         if (item.type === "listItem") {
           const linkItem = item.children?.find(
             (child) =>
-              child.type === "paragraph" && child.children?.[0]?.type === "link"
+              child.type === "paragraph" &&
+              child.children?.[0]?.type === "link",
           );
 
           if (linkItem) {

@@ -33,7 +33,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
 
   const updateVisibleCards = useCallback(() => {
     const elements = document.querySelectorAll(
-      "[data-beneficiari][data-promotore]"
+      "[data-beneficiari][data-promotore]",
     );
     let hasVisibleCards = false;
 
@@ -69,10 +69,10 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
       setStatusMessagePromotore("Tutti gli enti promotori sono visibili");
     } else {
       const selectedEnte = entePromotores.allEntePromotores.find(
-        (ente) => createSlug(ente.label || "") === selectedOption
+        (ente) => createSlug(ente.label || "") === selectedOption,
       );
       setStatusMessagePromotore(
-        `Contenuti filtrati per promotore: ${selectedEnte?.label || ""}`
+        `Contenuti filtrati per promotore: ${selectedEnte?.label || ""}`,
       );
     }
     updateVisibleCards();
@@ -83,10 +83,10 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
       setStatusMessageBeneficiario("Tutti i beneficiari sono visibili");
     } else {
       const selectedEnte = enteBeneficiarios.allEnteBeneficiarios.find(
-        (ente) => createSlug(ente.label || "") === selectedOption
+        (ente) => createSlug(ente.label || "") === selectedOption,
       );
       setStatusMessageBeneficiario(
-        `Contenuti filtrati per beneficiario: ${selectedEnte?.label || ""}`
+        `Contenuti filtrati per beneficiario: ${selectedEnte?.label || ""}`,
       );
     }
     updateVisibleCards();
@@ -191,7 +191,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
                   .replace(/ò/g, "o")
                   .replace(/ù/g, "u")
                   .replace(/[^a-z0-9]+/g, "-")
-                  .replace(/(^-|-$)/g, "")
+                  .replace(/(^-|-$)/g, ""),
               )
               .join(" ")}
           >

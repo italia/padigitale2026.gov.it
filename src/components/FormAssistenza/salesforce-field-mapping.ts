@@ -34,21 +34,23 @@ const fieldMappings: Record<string, SalesforceFieldMapping> = {
 
 // Funzione per ottenere la mappatura corrente in base all'ambiente
 export function getSalesforceFieldMapping(): SalesforceFieldMapping {
-  const environment = process.env.NODE_ENV || 'development';
-  
+  const environment = process.env.NODE_ENV || "development";
+
   // Se siamo in produzione, usa la configurazione di produzione
-  if (environment === 'production') {
+  if (environment === "production") {
     return fieldMappings.production;
   }
-  
+
   // Default: development
   return fieldMappings.development;
 }
 
 // Funzione per mappare i dati del form ai campi Salesforce
-export function mapFormDataToSalesforce(formData: Record<string, string>): Record<string, string> {
+export function mapFormDataToSalesforce(
+  formData: Record<string, string>,
+): Record<string, string> {
   const mapping = getSalesforceFieldMapping();
-  
+
   return {
     [mapping.applicant]: formData.applicant,
     [mapping.address]: formData.address,

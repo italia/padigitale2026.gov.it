@@ -4,7 +4,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 
-export const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+export const AXE_TAGS = [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+];
 
 // Third-party containers/iframes excluded from the analysis.
 const EXCLUDE_SELECTORS = [
@@ -54,26 +60,47 @@ export interface PageResult {
 export async function blockThirdParties(page: Page): Promise<void> {
   await page.route("**/*", (route) => {
     const url = route.request().url();
-    return BLOCKED_URL.some((re) => re.test(url)) ? route.abort() : route.continue();
+    return BLOCKED_URL.some((re) => re.test(url))
+      ? route.abort()
+      : route.continue();
   });
 }
 
 function writeResult(result: PageResult): void {
   mkdirSync(PAGES_DIR, { recursive: true });
-  const hash = createHash("sha1").update(`${result.viewport}:${result.path}`).digest("hex").slice(0, 12);
-  writeFileSync(path.join(PAGES_DIR, `${result.viewport}-${hash}.json`), JSON.stringify(result, null, 2));
+  const hash = createHash("sha1")
+    .update(`${result.viewport}:${result.path}`)
+    .digest("hex")
+    .slice(0, 12);
+  writeFileSync(
+    path.join(PAGES_DIR, `${result.viewport}-${hash}.json`),
+    JSON.stringify(result, null, 2),
+  );
 }
 
 /**
  * Load a path, run axe and store the result. Never throws on load failures or
  * violations: those are recorded in the per-page JSON.
  */
-export async function scanPath(page: Page, testInfo: TestInfo, urlPath: string): Promise<PageResult> {
+export async function scanPath(
+  page: Page,
+  testInfo: TestInfo,
+  urlPath: string,
+): Promise<PageResult> {
   const viewport = testInfo.project.name;
-  const base: PageResult = { path: urlPath, url: "", viewport, status: null, violations: [] };
+  const base: PageResult = {
+    path: urlPath,
+    url: "",
+    viewport,
+    status: null,
+    violations: [],
+  };
   try {
     await blockThirdParties(page);
-    const response = await page.goto(urlPath, { waitUntil: "load", timeout: 60_000 });
+    const response = await page.goto(urlPath, {
+      waitUntil: "load",
+      timeout: 60_000,
+    });
     base.url = page.url();
     base.status = response?.status() ?? null;
     // The 404 page is expected to be analysed; other non-2xx are errors.
@@ -85,7 +112,9 @@ export async function scanPath(page: Page, testInfo: TestInfo, urlPath: string):
         return base;
       }
     }
-    await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
+    await page
+      .waitForLoadState("networkidle", { timeout: 15_000 })
+      .catch(() => {});
     await page.waitForTimeout(500);
 
     let builder = new AxeBuilder({ page }).withTags(AXE_TAGS);

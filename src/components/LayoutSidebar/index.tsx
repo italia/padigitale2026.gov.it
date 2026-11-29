@@ -10,7 +10,11 @@ type NavSubsection = {
   title: string;
 };
 
-export function LayoutSidebar({ props }: { props: LayoutSidebarFragmentFragment }) {
+export function LayoutSidebar({
+  props,
+}: {
+  props: LayoutSidebarFragmentFragment;
+}) {
   const { sidebar, content } = props;
   const subsectionsBySection = content.reduce<Record<string, NavSubsection[]>>(
     (subsections, item) => {

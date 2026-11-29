@@ -1,15 +1,15 @@
 @use "../../styles/index" as *;
 
 .bg-badge {
-  background-color: #F2F7FC;
+  background-color: #f2f7fc;
 }
-.decoration-1{
+.decoration-1 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.icon{
+.icon {
   width: 34px;
   height: 34px;
   position: relative;

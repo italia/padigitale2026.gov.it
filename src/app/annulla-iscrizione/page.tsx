@@ -31,15 +31,15 @@ function AnnullaIscrizioneContent() {
     try {
       const response = await fetch(
         `/api/newsletter/unsubscribe?address=${encodeURIComponent(
-          address
-        )}&uuid=${encodeURIComponent(uuid)}`
+          address,
+        )}&uuid=${encodeURIComponent(uuid)}`,
       );
       const data = await response.json();
 
       if (response.ok) {
         setStatus("success");
         setMessage(
-          "Hai annullato l'iscrizione: non riceverai ulteriori comuniazioni o aggiornamenti da PA Digitale 2026."
+          "Hai annullato l'iscrizione: non riceverai ulteriori comuniazioni o aggiornamenti da PA Digitale 2026.",
         );
       } else {
         setStatus("error");

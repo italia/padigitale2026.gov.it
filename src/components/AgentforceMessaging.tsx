@@ -29,8 +29,7 @@ const AGENTFORCE_DEPLOYMENT_NAME =
 const AGENTFORCE_SITE_URL = (
   process.env.NEXT_PUBLIC_AGENTFORCE_SITE_URL || ""
 ).replace(/\/+$/, "");
-const AGENTFORCE_SCRT2_URL =
-  process.env.NEXT_PUBLIC_AGENTFORCE_SCRT2_URL || "";
+const AGENTFORCE_SCRT2_URL = process.env.NEXT_PUBLIC_AGENTFORCE_SCRT2_URL || "";
 const AGENTFORCE_LANGUAGE = process.env.NEXT_PUBLIC_AGENTFORCE_LANGUAGE || "it";
 
 function initEmbeddedMessaging() {

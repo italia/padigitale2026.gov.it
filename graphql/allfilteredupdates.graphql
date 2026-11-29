@@ -1,13 +1,9 @@
 #import "./fragments.graphql"
 
-query AllFilteredUpdates ($idBeneficiari: [ItemId]) {
+query AllFilteredUpdates($idBeneficiari: [ItemId]) {
   allUpdates(
-    first: 6,
-    filter: {
-      beneficiari: {
-        anyIn: $idBeneficiari
-      }
-    },
+    first: 6
+    filter: { beneficiari: { anyIn: $idBeneficiari } }
     orderBy: customUpdateDate_DESC
   ) {
     _createdAt

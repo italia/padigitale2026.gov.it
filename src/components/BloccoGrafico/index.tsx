@@ -98,11 +98,11 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
             config: {
               ...(chart.chartData as ChartDataStructure).config,
               background: "transparent",
-              h: 500
+              h: 500,
             },
           }
         : null,
-    [chart]
+    [chart],
   );
 
   // Stato per feedback copia link
@@ -121,7 +121,7 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
         setIsLinkCopied(false);
       }, 3000);
     },
-    [pathname, id]
+    [pathname, id],
   );
 
   useEffect(() => {
@@ -154,7 +154,7 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
       downloadImage,
       showShare,
       handleShare,
-    ]
+    ],
   );
 
   return (
@@ -165,11 +165,13 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
         {
           "bg-light-blue": !bgTransparent,
         },
-        "p-0"
+        "p-0",
       )}
     >
       <div
-        className={cn("container-xxl px-md-4 py-4 px-0", { "px-4": !bgTransparent })}
+        className={cn("container-xxl px-md-4 py-4 px-0", {
+          "px-4": !bgTransparent,
+        })}
       >
         <div className={cn("", { "py-4": title || subtitle })}>
           {titleBig ? (

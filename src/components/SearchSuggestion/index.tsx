@@ -54,7 +54,7 @@ export function SearchSuggestion({
             aria-selected="false"
             className={cn(
               "d-flex align-items-center gap-3 px-2 py-3 border-bottom",
-              "focus-within:bg-light focus-within:outline-none"
+              "focus-within:bg-light focus-within:outline-none",
             )}
             tabIndex={0}
             onClick={(e) => handleClick(e, item.keyword || "")}
@@ -74,7 +74,7 @@ export function SearchSuggestion({
             />
             <span
               className={cn(
-                "fw-semibold text-primary text-decoration-underline"
+                "fw-semibold text-primary text-decoration-underline",
               )}
             >
               {item.keyword}

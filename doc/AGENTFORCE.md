@@ -5,13 +5,13 @@
 Il componente `src/components/AgentforceMessaging.tsx` usa le seguenti variabili
 d'ambiente pubbliche:
 
-| Variabile | Valore passato a Salesforce |
-| --- | --- |
-| `NEXT_PUBLIC_AGENTFORCE_ORGANIZATION_ID` | Primo argomento di `embeddedservice_bootstrap.init` |
-| `NEXT_PUBLIC_AGENTFORCE_DEPLOYMENT_NAME` | Secondo argomento di `embeddedservice_bootstrap.init` |
-| `NEXT_PUBLIC_AGENTFORCE_SITE_URL` | Terzo argomento di `init` e URL base dello script bootstrap |
-| `NEXT_PUBLIC_AGENTFORCE_SCRT2_URL` | Opzione `scrt2URL` di `init` |
-| `NEXT_PUBLIC_AGENTFORCE_LANGUAGE` | `embeddedservice_bootstrap.settings.language`; predefinito `it` |
+| Variabile                                | Valore passato a Salesforce                                     |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_AGENTFORCE_ORGANIZATION_ID` | Primo argomento di `embeddedservice_bootstrap.init`             |
+| `NEXT_PUBLIC_AGENTFORCE_DEPLOYMENT_NAME` | Secondo argomento di `embeddedservice_bootstrap.init`           |
+| `NEXT_PUBLIC_AGENTFORCE_SITE_URL`        | Terzo argomento di `init` e URL base dello script bootstrap     |
+| `NEXT_PUBLIC_AGENTFORCE_SCRT2_URL`       | Opzione `scrt2URL` di `init`                                    |
+| `NEXT_PUBLIC_AGENTFORCE_LANGUAGE`        | `embeddedservice_bootstrap.settings.language`; predefinito `it` |
 
 Lo script viene caricato da `<NEXT_PUBLIC_AGENTFORCE_SITE_URL>/assets/js/bootstrap.min.js`.
 L'URL del sito può essere fornito con o senza slash finale.

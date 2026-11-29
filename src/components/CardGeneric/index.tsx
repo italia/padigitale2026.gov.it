@@ -67,7 +67,7 @@ export function CardGeneric({
             "it-card-title fw-semibold pb-3 lh-sm h3 d-flex justify-content-between",
             {
               "px-0": cardLayout && cardLayout === "borderBottom",
-            }
+            },
           )}
         >
           {iconBeforeTitle && (

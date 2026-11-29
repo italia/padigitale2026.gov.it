@@ -68,7 +68,7 @@ export function CardsGridImages({
                   id={`section${id}`}
                   className={cn(
                     "mb-0 lh-sm",
-                    alignment === "center" ? "text-center" : "text-start"
+                    alignment === "center" ? "text-center" : "text-start",
                   )}
                 >
                   {title}
@@ -78,7 +78,7 @@ export function CardsGridImages({
                 <p
                   className={cn(
                     "font-sans-serif mt-3 mb-0",
-                    alignment === "center" ? "text-center" : "text-start"
+                    alignment === "center" ? "text-center" : "text-start",
                   )}
                 >
                   {description}
@@ -189,7 +189,7 @@ export function CardsGridImages({
               <div
                 className={cn(
                   "col-12 pt-5",
-                  alignment === "center" ? "text-center" : "text-start"
+                  alignment === "center" ? "text-center" : "text-start",
                 )}
               >
                 <Link

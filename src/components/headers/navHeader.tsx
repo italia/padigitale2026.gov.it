@@ -27,7 +27,7 @@ export default function NavHeader({
   // Funzione per determinare se un link è attivo, dando priorità al più specifico
   const isActiveLinkSpecific = (
     slug: string | null | undefined,
-    allLinks: Array<{ slug?: string | null | undefined }>
+    allLinks: Array<{ slug?: string | null | undefined }>,
   ) => {
     if (!slug) return false;
     const linkPath = `/${slug}`;
@@ -126,7 +126,7 @@ export default function NavHeader({
                             <NavLink
                               active={isActiveLinkSpecific(
                                 link.slug,
-                                mainLinks
+                                mainLinks,
                               )}
                               href={`/${link.slug || "#"}`}
                             >
@@ -142,21 +142,21 @@ export default function NavHeader({
                             key={link.id}
                             active={isActiveLinkSpecific(
                               link.slug,
-                              secondaryLinks
+                              secondaryLinks,
                             )}
                             className={index === 0 ? "ms-lg-auto" : ""}
                           >
                             <NavLink
                               active={isActiveLinkSpecific(
                                 link.slug,
-                                secondaryLinks
+                                secondaryLinks,
                               )}
                               href={`/${link.slug || "#"}`}
                             >
                               <span className="fw-semibold">{link.title}</span>
                               {isActiveLinkSpecific(
                                 link.slug,
-                                secondaryLinks
+                                secondaryLinks,
                               ) && (
                                 <span className="visually-hidden">current</span>
                               )}

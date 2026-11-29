@@ -293,7 +293,7 @@ function Filters({
 
   // Extract unique content types from results, exclude "page" and sort alphabetically
   const uniqueContentTypes = Array.from(
-    new Set(results?.hits?.map((hit) => hit.content_type))
+    new Set(results?.hits?.map((hit) => hit.content_type)),
   )
     .filter(Boolean)
     .filter((contentType) => contentType !== "page")
@@ -377,7 +377,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
 
   // Extract unique content types from results, exclude "page" and sort alphabetically
   const uniqueContentTypes = Array.from(
-    new Set(results?.hits?.map((hit) => hit.content_type))
+    new Set(results?.hits?.map((hit) => hit.content_type)),
   )
     .filter(Boolean)
     .filter((contentType) => contentType !== "page")
@@ -441,7 +441,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                     aria-label={`${hit.title}${
                       hit.content_type
                         ? `, tipo: ${getContentTypeDisplayName(
-                            hit.content_type
+                            hit.content_type,
                           )}`
                         : ""
                     }`}
@@ -465,7 +465,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                               ? hit._highlightResult.content
                                   .filter(
                                     (item: HighlightResult) =>
-                                      item.matchedWords.length > 0
+                                      item.matchedWords.length > 0,
                                   )
                                   .map((item: HighlightResult) => item.value)
                                   .join(" ")

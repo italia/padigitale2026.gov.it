@@ -46,7 +46,7 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
         {
           "light-theme": lightTheme,
         },
-        "p-0"
+        "p-0",
       )}
     >
       <div

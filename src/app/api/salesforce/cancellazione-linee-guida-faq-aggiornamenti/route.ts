@@ -12,31 +12,32 @@ export async function POST(request: Request) {
       },
       {
         status: 401,
-      }
+      },
     );
   }
 
   try {
-
     const data: WebhookPayload = await request.json();
-    
+
     const records: records[] = [
       {
-        attributes: { "type": "Informazione_CMS_Avviso__c" },
+        attributes: { type: "Informazione_CMS_Avviso__c" },
         External_ID__c: data.entity.id,
-        Deleted__c: "true"
-      }
+        Deleted__c: "true",
+      },
     ];
 
     // Elimina i record da Salesforce
     const result = await cancellazioneLineeGuidaFaqAggiornamenti(records);
 
-    return Response.json({ 
-      success: true, 
-      message: 'Dati sincronizzati con successo su Salesforce',
-      result 
-    }, { status: 200 });
-
+    return Response.json(
+      {
+        success: true,
+        message: "Dati sincronizzati con successo su Salesforce",
+        result,
+      },
+      { status: 200 },
+    );
   } catch (error) {
     return Response.json(
       {
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
       },
       {
         status: 400,
-      }
+      },
     );
   }
 }

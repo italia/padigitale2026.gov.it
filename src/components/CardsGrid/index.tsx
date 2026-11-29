@@ -182,7 +182,7 @@ export function CardsGrid({
   const createPageURL = (
     pageNumber: number,
     listItems: NewsRecord[],
-    limit: number
+    limit: number,
   ) => {
     if (pageNumber <= 1) {
       pageNumber = 1;
@@ -207,7 +207,7 @@ export function CardsGrid({
       return false;
     }
     return fetchedAnnouncements.every(
-      (announcement) => announcement.status !== "PUBBLICATO"
+      (announcement) => announcement.status !== "PUBBLICATO",
     );
   }, [fetchedAnnouncements]);
 
@@ -263,7 +263,7 @@ export function CardsGrid({
               : CardAnnouncementStatusType.Chiuso,
           titolo: announcement.name,
           dataDiPubblicazione: new Date(
-            announcement.startDate
+            announcement.startDate,
           ).toLocaleDateString("it-IT", {
             day: "numeric",
             month: "long",
@@ -275,7 +275,7 @@ export function CardsGrid({
               day: "numeric",
               month: "long",
               year: "numeric",
-            }
+            },
           ),
           href: `${announcement.url}`,
           target: "_blank",
@@ -373,7 +373,7 @@ export function CardsGrid({
                   id={`section${id}`}
                   className={cn(
                     "mb-0 lh-sm",
-                    alignment === "center" ? "text-center" : "text-start"
+                    alignment === "center" ? "text-center" : "text-start",
                   )}
                   aria-label={`Sezione: ${title}`}
                 >
@@ -384,7 +384,7 @@ export function CardsGrid({
                 <p
                   className={cn(
                     "font-sans-serif mt-3 mb-0",
-                    alignment === "center" ? "text-center" : "text-start"
+                    alignment === "center" ? "text-center" : "text-start",
                   )}
                 >
                   {description}
@@ -417,7 +417,7 @@ export function CardsGrid({
                           {
                             "pt-5": columns && columns === 1,
                             "pt-4": (columns && columns >= 2) || !columns,
-                          }
+                          },
                         )}
                       >
                         <CardAnnouncement
@@ -427,8 +427,8 @@ export function CardsGrid({
                                 ? CardAnnouncementLayout.large_with_border_top
                                 : CardAnnouncementLayout.large
                               : borderOnTop
-                              ? CardAnnouncementLayout.small_with_border_top
-                              : CardAnnouncementLayout.small
+                                ? CardAnnouncementLayout.small_with_border_top
+                                : CardAnnouncementLayout.small
                           }
                           TitleTag={cardTitleTag}
                           props={announcement}
@@ -652,7 +652,7 @@ export function CardsGrid({
                             href={createPageURL(
                               currentPage - 1,
                               news,
-                              itemsPerPage
+                              itemsPerPage,
                             )}
                           >
                             <span className="visually-hidden">
@@ -684,7 +684,7 @@ export function CardsGrid({
                               href={createPageURL(
                                 pageIndex + 1,
                                 news,
-                                itemsPerPage
+                                itemsPerPage,
                               )}
                             >
                               {pageIndex + 1}
@@ -707,7 +707,7 @@ export function CardsGrid({
                             href={createPageURL(
                               currentPage + 1,
                               news,
-                              itemsPerPage
+                              itemsPerPage,
                             )}
                           >
                             <span className="visually-hidden">
@@ -786,7 +786,7 @@ export function CardsGrid({
                               "col-12 col-lg-4 d-flex flex-column pt-3 justify-content-stretch border-neutral-1-bg-a3",
                               {
                                 "border-end-lg": (idx + 1) % 3 != 0,
-                              }
+                              },
                             )}
                           >
                             <CardService
@@ -861,7 +861,7 @@ export function CardsGrid({
               <div
                 className={cn(
                   "col-12 pt-5",
-                  alignment === "center" ? "text-center" : "text-start"
+                  alignment === "center" ? "text-center" : "text-start",
                 )}
               >
                 <Link

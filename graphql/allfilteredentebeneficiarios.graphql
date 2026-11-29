@@ -1,13 +1,7 @@
 #import "./fragments.graphql"
 
-query AllFilteredEnteBeneficiarios ($idBeneficiari: [ItemId]) {
-  allEnteBeneficiarios(
-    filter: {
-      id: {
-        in: $idBeneficiari
-      }
-    }
-  ) {
+query AllFilteredEnteBeneficiarios($idBeneficiari: [ItemId]) {
+  allEnteBeneficiarios(filter: { id: { in: $idBeneficiari } }) {
     _createdAt
     _updatedAt
     label
@@ -18,4 +12,3 @@ query AllFilteredEnteBeneficiarios ($idBeneficiari: [ItemId]) {
     count
   }
 }
-

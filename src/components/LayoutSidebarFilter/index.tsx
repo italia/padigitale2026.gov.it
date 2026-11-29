@@ -25,7 +25,7 @@ export function LayoutSidebarFilter({
       setStatusMessage("Tutti i contenuti sono visibili");
     } else {
       const selectedEnte = enteBeneficiarios.allEnteBeneficiarios.find(
-        (ente) => createSlug(ente.label || "") === selectedOption
+        (ente) => createSlug(ente.label || "") === selectedOption,
       );
       setStatusMessage(`Contenuti filtrati per: ${selectedEnte?.label || ""}`);
     }
@@ -73,7 +73,7 @@ export function LayoutSidebarFilter({
 
     containers.forEach((container) => {
       const visibleElements = container.querySelectorAll(
-        "[data-beneficiari]:not(.d-none)"
+        "[data-beneficiari]:not(.d-none)",
       );
       const containerId = container.id;
 
@@ -82,7 +82,7 @@ export function LayoutSidebarFilter({
         // Disable sidebar link pointing to this section
         if (containerId) {
           const sidebarLink = document.querySelector(
-            `a[href="#${containerId}"]`
+            `a[href="#${containerId}"]`,
           );
           if (sidebarLink) {
             sidebarLink.classList.remove("active");
@@ -97,7 +97,7 @@ export function LayoutSidebarFilter({
         // Re-enable sidebar link
         if (containerId) {
           const sidebarLink = document.querySelector(
-            `a[href="#${containerId}"]`
+            `a[href="#${containerId}"]`,
           );
           if (sidebarLink) {
             sidebarLink.classList.remove("disabled");

@@ -1,6 +1,6 @@
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 dotenv.config();
-import type { CodegenConfig } from '@graphql-codegen/cli';
+import type { CodegenConfig } from "@graphql-codegen/cli";
 
 const token = process.env.DATOCMS_API_TOKEN;
 const environment = process.env.DATOCMS_ENVIRONMENT ?? "main";
@@ -14,16 +14,14 @@ const config: CodegenConfig = {
           Authorization: `Bearer ${token}`,
           Referer: "codegen",
           "X-Environment": environment,
-        }
-      }
-    }
+        },
+      },
+    },
   ],
   documents: "./graphql/**/*.graphql",
   generates: {
     "graphql/generated.ts": {
-      plugins: [
-        "typescript", "typescript-operations", "typed-document-node"
-      ],
+      plugins: ["typescript", "typescript-operations", "typed-document-node"],
       config: {
         strictScalars: true,
         scalars: {
@@ -37,10 +35,10 @@ const config: CodegenConfig = {
           JsonField: "unknown",
           MetaTagAttributes: "Record<string, string>",
           UploadId: "string",
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 };
 
 export default config;

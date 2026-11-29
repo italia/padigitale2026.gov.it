@@ -1,4 +1,4 @@
 export type SessionData = {
-    "secret": string,
-    "csrf_token": string
-}
+  secret: string;
+  csrf_token: string;
+};
