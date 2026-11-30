@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 
 export const runtime = "nodejs";
 
-const RECAPTCHA_VERIFY_URL = "https://www.google.com/recaptcha/api/siteverify";
+const TURNSTILE_VERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const DEFAULT_SMTP_PORT = 465;
 const DEFAULT_FROM_ADDRESS = "no-reply@padigitale2026.gov.it";
 
@@ -63,7 +64,7 @@ const territoryMessageSchema = z.object({
   description: z.string().trim().min(1).max(300, {
     message: "La descrizione non può superare i 300 caratteri",
   }),
-  captcha: z.string().trim().min(1),
+  captcha: z.string().trim().min(1).max(2048),
 });
 
 type TerritoryMessageRequest = z.infer<typeof territoryMessageSchema>;
@@ -76,55 +77,42 @@ interface TerritoryMessageResponse {
   [key: string]: unknown;
 }
 
-interface RecaptchaResponse {
+interface TurnstileResponse {
   success?: boolean;
-  score?: number;
   action?: string;
   "error-codes"?: string[];
 }
 
-function getRecaptchaScoreThreshold(): number {
-  const configuredThreshold = Number(process.env.SCORE_THRESHOLD);
+async function verifyTurnstile(captcha: string): Promise<boolean> {
+  const secretKey = process.env.TURNSTILE_SECRET_KEY;
 
-  return Number.isFinite(configuredThreshold) ? configuredThreshold : 0.5;
-}
-
-async function verifyRecaptcha(captcha: string): Promise<boolean> {
-  const captchaKey = process.env.CAPTCHA_KEY;
-
-  if (!captchaKey) {
-    throw new Error("CAPTCHA_KEY non configurata");
+  if (!secretKey) {
+    throw new Error("TURNSTILE_SECRET_KEY non configurata");
   }
 
   const params = new URLSearchParams({
-    secret: captchaKey,
+    secret: secretKey,
     response: captcha,
   });
-  const response = await fetch(RECAPTCHA_VERIFY_URL, {
+  const response = await fetch(TURNSTILE_VERIFY_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: params,
     cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
   });
 
   if (!response.ok) {
-    console.error("Errore reCAPTCHA:", response.status);
-    return false;
+    throw new Error(`Errore Siteverify Turnstile: ${response.status}`);
   }
 
-  const result = (await response.json()) as RecaptchaResponse;
-  const hasValidScore =
-    result.score === undefined || result.score >= getRecaptchaScoreThreshold();
-  const hasValidAction =
-    result.action === undefined || result.action === "submit";
-
-  if (!result.success || !hasValidScore || !hasValidAction) {
-    console.warn("Verifica reCAPTCHA non riuscita", {
+  const result = (await response.json()) as TurnstileResponse;
+  if (result.success !== true || result.action !== "territory_message") {
+    console.warn("Verifica Turnstile non riuscita", {
       action: result.action,
       errorCodes: result["error-codes"],
-      score: result.score,
     });
     return false;
   }
@@ -263,9 +251,9 @@ export async function POST(
 
     const message = validationResult.data;
 
-    if (!(await verifyRecaptcha(message.captcha))) {
+    if (!(await verifyTurnstile(message.captcha))) {
       return NextResponse.json(
-        { message: "Verifica reCAPTCHA non riuscita" },
+        { message: "Verifica di sicurezza non riuscita. Riprova." },
         { status: 400 },
       );
     }

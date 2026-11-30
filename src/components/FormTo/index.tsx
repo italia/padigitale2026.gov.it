@@ -1,16 +1,13 @@
 "use client";
 
-import { FormToRecord } from "@/graphql/generated";
+import type { FormToRecord } from "@/graphql/generated";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 import Link from "next/link";
 import { Button, Input, Select, TextArea, Form } from "design-react-kit";
 import { Row } from "design-react-kit";
 import { Col } from "design-react-kit";
-import { useState } from "react";
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "react-google-recaptcha-v3";
+import { type SubmitEvent, useCallback, useRef, useState } from "react";
 import { z } from "zod";
 
 import classNames from "classnames/bind";
@@ -19,6 +16,7 @@ const cn = classNames.bind(styles);
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 const EMAIL_SCHEMA = z.string().email();
 const PHONE_SCHEMA = z
   .string()
@@ -33,7 +31,7 @@ const PHONE_SCHEMA = z
     );
   });
 
-function FormToContent({ props }: { props: FormToRecord }) {
+export function FormTo({ props }: { props: FormToRecord }) {
   const { id } = props;
   const [formState, setFormState] = useState({
     contact: "",
@@ -46,11 +44,18 @@ function FormToContent({ props }: { props: FormToRecord }) {
 
   const [status, setStatus] = useState<FormStatus>("idle");
   const [message, setMessage] = useState("");
-  const { executeRecaptcha } = useGoogleReCaptcha();
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [turnstileError, setTurnstileError] = useState(false);
+  const turnstileRef = useRef<TurnstileInstance>(null);
   const isEmailValid = EMAIL_SCHEMA.safeParse(formState.address).success;
   const showEmailError = formState.address.length > 0 && !isEmailValid;
   const isPhoneValid = PHONE_SCHEMA.safeParse(formState.phone).success;
   const showPhoneError = formState.phone.length > 0 && !isPhoneValid;
+
+  const handleTurnstileError = useCallback(() => {
+    setCaptchaToken("");
+    setTurnstileError(true);
+  }, []);
 
   // Logica per abilitare il bottone
   const isFormValid = () => {
@@ -74,16 +79,15 @@ function FormToContent({ props }: { props: FormToRecord }) {
     return allFieldsFilled && isEmailValid && isPhoneValid && descriptionValid;
   };
 
-  const handleSubmit = async () => {
-    if (!isFormValid() || !executeRecaptcha) return;
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!isFormValid() || !captchaToken || status === "loading") return;
 
     setStatus("loading");
     setMessage("");
+    setCaptchaToken("");
 
     try {
-      // Genera token reCAPTCHA
-      const captchaToken = await executeRecaptcha("submit");
-
       const response = await fetch("/api/territory/messages", {
         method: "POST",
         headers: {
@@ -114,20 +118,26 @@ function FormToContent({ props }: { props: FormToRecord }) {
           area: "",
           description: "",
         });
-      } else {
-        setStatus("error");
-        setMessage(data.message || "Errore durante l'invio del form");
+        return;
       }
+
+      setStatus("error");
+      setMessage(data.message || "Errore durante l'invio del form");
     } catch (error) {
       setStatus("error");
       console.error(error);
-      setMessage("Errore di connessione o reCAPTCHA. Riprova più tardi.");
+      setMessage("Errore di connessione. Riprova più tardi.");
     }
+
+    setCaptchaToken("");
+    turnstileRef.current?.reset();
   };
 
   const resetForm = () => {
     setStatus("idle");
     setMessage("");
+    setCaptchaToken("");
+    setTurnstileError(false);
   };
 
   const handleDescriptionChange = (
@@ -165,10 +175,7 @@ function FormToContent({ props }: { props: FormToRecord }) {
   }
 
   return (
-    <div
-      className={cn("wrapper", "container-xxl px-md-4 py-5 my-5 mx-auto")}
-      aria-labelledby={id}
-    >
+    <div className={cn("wrapper", "container-xxl px-md-4 py-5 my-5 mx-auto")}>
       <h2 className="mb-5" id={id}>
         Lascia i tuoi dati per essere contattato
       </h2>
@@ -181,7 +188,7 @@ function FormToContent({ props }: { props: FormToRecord }) {
               {message}
             </div>
           )}
-          <Form>
+          <Form aria-labelledby={id} onSubmit={handleSubmit}>
             <Row className="mt-5">
               <Col md="6">
                 <Input
@@ -329,13 +336,42 @@ function FormToContent({ props }: { props: FormToRecord }) {
               </Link>
             </p>
 
+            {TURNSTILE_SITE_KEY && (
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={TURNSTILE_SITE_KEY}
+                options={{
+                  action: "territory_message",
+                  appearance: "interaction-only",
+                  language: "it",
+                  size: "compact",
+                  responseField: false,
+                }}
+                scriptOptions={{ onError: handleTurnstileError }}
+                onSuccess={(token) => {
+                  setCaptchaToken(token);
+                  setTurnstileError(false);
+                }}
+                onExpire={() => setCaptchaToken("")}
+                onError={handleTurnstileError}
+                onTimeout={handleTurnstileError}
+                onUnsupported={handleTurnstileError}
+              />
+            )}
+            {(!TURNSTILE_SITE_KEY || turnstileError) && (
+              <p className="alert alert-danger mt-3" role="alert">
+                Verifica di sicurezza non disponibile. Riprova più tardi.
+              </p>
+            )}
+
             <Row className="mt-4">
               <Col sm="auto">
                 <Button
                   color="primary"
                   type="submit"
-                  disabled={!isFormValid() || status === "loading"}
-                  onClick={handleSubmit}
+                  disabled={
+                    !isFormValid() || !captchaToken || status === "loading"
+                  }
                 >
                   {status === "loading" ? "Invio in corso..." : "Invia"}
                 </Button>
@@ -345,20 +381,5 @@ function FormToContent({ props }: { props: FormToRecord }) {
         </div>
       </div>
     </div>
-  );
-}
-
-export function FormTo({ props }: { props: FormToRecord }) {
-  return (
-    <GoogleReCaptchaProvider
-      reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
-      scriptProps={{
-        async: true,
-        defer: true,
-        appendTo: "body",
-      }}
-    >
-      <FormToContent props={props} />
-    </GoogleReCaptchaProvider>
   );
 }

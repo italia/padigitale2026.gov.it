@@ -11,7 +11,7 @@ The accessibility suite shares the app's Bun installation and lockfile.
 
 Both use the composite action `.github/actions/a11y-scan` (Node setup, install, scan, report,
 job summary, artifact upload). They differ in trigger, suite, failure criteria and where the report is published.
-Third-party scripts (Matomo, reCAPTCHA, Salesforce Agentforce) are blocked and their containers excluded from analysis.
+Third-party scripts (Matomo, reCAPTCHA, Turnstile, Salesforce Agentforce) are blocked and their containers excluded from analysis.
 
 ## Run locally
 

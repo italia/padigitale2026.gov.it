@@ -23,12 +23,14 @@ const EXCLUDE_SELECTORS = [
   "iframe[src*='my.site.com']",
   "iframe[src*='recaptcha']",
   ".grecaptcha-badge",
+  "iframe[src^='https://challenges.cloudflare.com/']",
 ];
 
 const BLOCKED_URL = [
   /ingestion\.webanalytics\.italia\.it/,
   /^https?:\/\/www\.google\.com\/recaptcha/,
   /^https?:\/\/www\.gstatic\.com\/recaptcha/,
+  /^https:\/\/challenges\.cloudflare\.com\//,
   /^https?:\/\/[^/]*\.salesforce\.com/,
   /^https?:\/\/[^/]*\.force\.com/,
   /^https?:\/\/[^/]*\.my\.site\.com/,
