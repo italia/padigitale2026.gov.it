@@ -1,11 +1,10 @@
-import Link from "next/link";
-import { FaqRecord, TableListFaqRecord } from "@/graphql/generated";
-import { Badge } from "design-react-kit";
-import { Icon } from "design-react-kit";
-import { usePageContentType } from "@/src/contexts/PageContentTypeContext";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Badge, Icon } from "design-react-kit";
+import Link from "next/link";
+import type { FaqRecord, TableListFaqRecord } from "@/graphql/generated";
+import { usePageContentType } from "@/src/contexts/PageContentTypeContext";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function TableListFaq({

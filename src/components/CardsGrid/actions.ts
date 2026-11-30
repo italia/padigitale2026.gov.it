@@ -1,6 +1,6 @@
 "use server";
 
-import { CardsGridAnnouncementRecord } from "@/graphql/generated";
+import type { CardsGridAnnouncementRecord } from "@/graphql/generated";
 import { getAvvisi } from "@/lib/salesforce";
 
 export async function fetchAnnouncements(props: CardsGridAnnouncementRecord) {

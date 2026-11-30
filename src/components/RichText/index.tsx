@@ -1,42 +1,42 @@
 "use client";
 
+import classNames from "classnames/bind";
+import { Col, Container, Icon, Row, Section } from "design-react-kit";
 // import { SRCImage } from "react-datocms";
 import Link from "next/link";
 import {
   type RenderBlockContext,
-  StructuredText,
   renderNodeRule,
+  StructuredText,
 } from "react-datocms";
 import type {
-  LayoutSidebarFragmentFragment,
-  VideoPlayerRecord,
-  ImagesGridRecord,
-  CardsGridGenericRecord,
   CardsGridAttachmentRecord,
-  CardsGridServiceRecord,
-  CardsGridResourceRecord,
-  CardsGridNewsRecord,
+  CardsGridGenericRecord,
   CardsGridImagesFragmentFragment,
-  TableListRecord,
-  TableListFaqRecord,
-  TableListUpdateRecord,
+  CardsGridNewsRecord,
+  CardsGridResourceRecord,
+  CardsGridServiceRecord,
+  ImagesGridRecord,
   ImmagineRecord,
+  LayoutSidebarFragmentFragment,
+  TableListFaqRecord,
+  TableListRecord,
+  TableListUpdateRecord,
   TableRecord,
+  VideoPlayerRecord,
 } from "@/graphql/generated";
-import { Col, Container, Icon, Row, Section } from "design-react-kit";
-import { ImagesGrid } from "@/src/components/ImagesGrid";
+import { Alert } from "@/src/components/Alert";
 import { CardsGrid } from "@/src/components/CardsGrid";
 import { CardsGridImages } from "@/src/components/CardsGridImages";
+import { ImagesGrid } from "@/src/components/ImagesGrid";
+import { Table } from "@/src/components/Table";
+import { TableListUpdates } from "@/src/components/TableListUpdates";
+import { VideoPlayer } from "@/src/components/VideoPlayer";
+import { Immagine } from "../Immagine";
 import { TableList } from "../TableList";
 import { TableListFaq } from "../TableListFaq";
-import { TableListUpdates } from "@/src/components/TableListUpdates";
-import { Alert } from "@/src/components/Alert";
-import { VideoPlayer } from "@/src/components/VideoPlayer";
-import { Table } from "@/src/components/Table";
-
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
-import { Immagine } from "../Immagine";
+
 const cn = classNames.bind(styles);
 
 type RichTextProps = Extract<

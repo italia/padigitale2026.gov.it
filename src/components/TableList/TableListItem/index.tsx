@@ -1,6 +1,6 @@
-import { TableListItemRecord } from "@/graphql/generated";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
+import type { TableListItemRecord } from "@/graphql/generated";
 
 export function TableListItem({ props }: { props: TableListItemRecord }) {
   const { date, title, link } = props;

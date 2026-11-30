@@ -1,10 +1,9 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { faq, faqWithOption } from "@/lib/datocms";
 import { generateFaqStaticParams } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { SeoOrFaviconTag, toNextMetadata } from "react-datocms";
-import { faqWithOption } from "@/lib/datocms";
-import { faq } from "@/lib/datocms";
 
 // Lista delle eccezioni che devono essere gestite come supporto
 const supportoFaqExceptions = [

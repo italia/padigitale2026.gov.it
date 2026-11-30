@@ -1,8 +1,8 @@
-import { getNewsData, generateNewsStaticParams } from "@/lib/pageHelpers";
-import { ModularContent } from "@/src/components/ModularContent";
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { notFound } from "next/navigation";
+import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import { generateNewsStaticParams, getNewsData } from "@/lib/pageHelpers";
+import { ModularContent } from "@/src/components/ModularContent";
 
 export async function generateMetadata({
   params,

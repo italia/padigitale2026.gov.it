@@ -1,14 +1,13 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-
 import {
   Header,
   HeaderContent,
   HeaderRightZone,
   HeaderSearch,
 } from "design-react-kit";
+import Image from "next/image";
+import Link from "next/link";
 
 import type { HeaderQuery } from "@/graphql/generated";
 

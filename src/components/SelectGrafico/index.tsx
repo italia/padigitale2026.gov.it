@@ -1,10 +1,13 @@
-import { BloccoGraficoRecord, SelectGraficoRecord } from "@/graphql/generated";
-import { Select, Spinner } from "design-react-kit";
-import { useEffect, useState, useMemo } from "react";
-import { BloccoGrafico } from "@/src/components/BloccoGrafico";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Select, Spinner } from "design-react-kit";
+import { useEffect, useMemo, useState } from "react";
+import type {
+  BloccoGraficoRecord,
+  SelectGraficoRecord,
+} from "@/graphql/generated";
+import { BloccoGrafico } from "@/src/components/BloccoGrafico";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function SelectGrafico({ props }: { props: SelectGraficoRecord }) {

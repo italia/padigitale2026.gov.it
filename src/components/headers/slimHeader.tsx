@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import {
   Button,
   // Dropdown,
@@ -13,6 +12,7 @@ import {
   // LinkList,
   // LinkListItem,
 } from "design-react-kit";
+import Link from "next/link";
 
 export default function SlimHeader({ theme }: { theme?: "dark" | "light" }) {
   return (

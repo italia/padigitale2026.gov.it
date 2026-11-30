@@ -1,8 +1,8 @@
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, TestInfo } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
-import path from "node:path";
 
 export const AXE_TAGS = [
   "wcag2a",

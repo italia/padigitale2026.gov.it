@@ -1,21 +1,20 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-
 import {
-  Container,
+  BackToTop,
   Button,
+  Col,
+  Container,
+  Icon,
+  LinkList,
+  LinkListItem,
   // Form,
   // Input,
   // Label,
   Row,
-  Col,
-  Icon,
-  LinkList,
-  LinkListItem,
-  BackToTop,
 } from "design-react-kit";
+import Image from "next/image";
+import Link from "next/link";
 import type { FooterQuery } from "@/graphql/generated";
 
 export default function Footer({ props }: { props: FooterQuery }) {

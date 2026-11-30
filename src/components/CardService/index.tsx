@@ -1,10 +1,9 @@
-import { CardServiceRecord } from "@/graphql/generated";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
-import { ElementType } from "react";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
+import type { ElementType } from "react";
+import type { CardServiceRecord } from "@/graphql/generated";
+import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 

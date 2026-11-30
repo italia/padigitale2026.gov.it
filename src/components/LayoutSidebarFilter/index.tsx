@@ -1,11 +1,11 @@
 "use client";
 
-import type { LayoutSidebarFilterFragmentFragment } from "@/graphql/generated";
-import { RichText } from "@/src/components/RichText";
-import { NavScroll } from "@/src/components/NavScroll";
-import { usePages } from "@/src/contexts/PagesContext";
-import { useEffect, useState, Fragment } from "react";
 import { Select } from "design-react-kit";
+import { Fragment, useEffect, useState } from "react";
+import type { LayoutSidebarFilterFragmentFragment } from "@/graphql/generated";
+import { NavScroll } from "@/src/components/NavScroll";
+import { RichText } from "@/src/components/RichText";
+import { usePages } from "@/src/contexts/PagesContext";
 
 export function LayoutSidebarFilter({
   props,

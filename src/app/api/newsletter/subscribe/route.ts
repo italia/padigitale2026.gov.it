@@ -1,8 +1,9 @@
 import { SignJWT } from "jose";
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { v4 as uuidv4 } from "uuid";
 
 import { salesforceClient } from "../../salesforce/auth";
+
 //import { getSalesforceToken } from '../../salesforce/auth';
 
 interface SubscribeRequest {

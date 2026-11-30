@@ -1,9 +1,9 @@
-import { ResponsiveImageType, SRCImage } from "react-datocms";
-import { ImageTextColumnRecord } from "@/graphql/generated";
-import { Section, Row, Col, Container } from "design-react-kit";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Col, Container, Row, Section } from "design-react-kit";
+import { type ResponsiveImageType, SRCImage } from "react-datocms";
+import type { ImageTextColumnRecord } from "@/graphql/generated";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function ImageTextColumn({ props }: { props: ImageTextColumnRecord }) {

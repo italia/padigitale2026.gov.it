@@ -1,9 +1,9 @@
-import type { LayoutSidebarFragmentFragment } from "@/graphql/generated";
-import { RichText } from "@/src/components/RichText";
-import { NavScroll } from "@/src/components/NavScroll";
-import { StepperAccordion } from "@/src/components/StepperAccordion";
 import { Col } from "design-react-kit";
 import { Fragment } from "react";
+import type { LayoutSidebarFragmentFragment } from "@/graphql/generated";
+import { NavScroll } from "@/src/components/NavScroll";
+import { RichText } from "@/src/components/RichText";
+import { StepperAccordion } from "@/src/components/StepperAccordion";
 
 type NavSubsection = {
   id: string;

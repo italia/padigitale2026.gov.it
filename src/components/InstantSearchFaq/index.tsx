@@ -1,18 +1,17 @@
 "use client";
 
+import { liteClient as algoliasearch } from "algoliasearch/lite";
+import { Col, Container, Icon, Input, Row, Section } from "design-react-kit";
+import type { BaseHit } from "instantsearch.js";
 import Link from "next/link";
-import { Input, Icon, Section, Container, Row, Col } from "design-react-kit";
-import { InstantSearchFaqRecord } from "@/graphql/generated";
 import {
   Configure,
+  InstantSearch,
   useHits,
-  useSearchBox,
   useInstantSearch,
+  useSearchBox,
 } from "react-instantsearch";
-import { BaseHit } from "instantsearch.js";
-
-import { liteClient as algoliasearch } from "algoliasearch/lite";
-import { InstantSearch } from "react-instantsearch";
+import type { InstantSearchFaqRecord } from "@/graphql/generated";
 
 // Algolia configuration
 const algoliaAppId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID;
@@ -25,9 +24,10 @@ if (!algoliaAppId || !algoliaApiKey || !algoliaIndexName) {
 
 const searchClient = algoliasearch(algoliaAppId, algoliaApiKey);
 
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 interface HighlightResult {

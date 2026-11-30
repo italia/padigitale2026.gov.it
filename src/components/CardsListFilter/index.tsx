@@ -1,13 +1,13 @@
 "use client";
 
-import { CardsListFilterRecord } from "@/graphql/generated";
-import { usePages } from "@/src/contexts/PagesContext";
-import { Select } from "design-react-kit";
-import { CardMisura } from "@/src/components/CardMisura";
-import { useState, useEffect, useCallback } from "react";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Select } from "design-react-kit";
+import { useCallback, useEffect, useState } from "react";
+import type { CardsListFilterRecord } from "@/graphql/generated";
+import { CardMisura } from "@/src/components/CardMisura";
+import { usePages } from "@/src/contexts/PagesContext";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {

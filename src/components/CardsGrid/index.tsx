@@ -1,51 +1,49 @@
 "use client";
 
-import {
-  CardsGridGenericRecord,
-  CardsGridAttachmentRecord,
-  CardsGridServiceRecord,
-  CardsGridResourceRecord,
-  CardsGridNewsRecord,
-  CardsGridAnnouncementRecord,
-  CardsGridGuidelineRecord,
-  NewsRecord,
-  GuidelineRecord,
-  CardAttachmentRecord,
-} from "@/graphql/generated";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
-import Link from "next/link";
 import { Col, Icon, Pager, Row } from "design-react-kit";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
-  ElementType,
+  type ElementType,
   Fragment,
   startTransition,
   useCallback,
   useEffect,
-  useState,
   useMemo,
+  useState,
 } from "react";
 import { PaginationItem, PaginationLink } from "reactstrap";
-
-import {
-  genericCardLayoutEnum,
-  CardGeneric,
-} from "@/src/components/CardGeneric";
-import { CardAttachment } from "@/src/components/CardAttachment";
-import { CardResource } from "@/src/components/CardResource";
-import { CardService } from "@/src/components/CardService";
+import type {
+  CardAttachmentRecord,
+  CardsGridAnnouncementRecord,
+  CardsGridAttachmentRecord,
+  CardsGridGenericRecord,
+  CardsGridGuidelineRecord,
+  CardsGridNewsRecord,
+  CardsGridResourceRecord,
+  CardsGridServiceRecord,
+  GuidelineRecord,
+  NewsRecord,
+} from "@/graphql/generated";
+import type { Avviso } from "@/lib/salesforce";
 import {
   CardAnnouncement,
-  CardAnnouncementRecord,
-  CardAnnouncementStatusType,
   CardAnnouncementLayout,
+  type CardAnnouncementRecord,
+  CardAnnouncementStatusType,
 } from "@/src/components/CardAnnouncement";
-import { newsCardLayoutEnum, CardNews } from "@/src/components/CardNews";
-import { usePathname } from "next/navigation";
-import { usePages } from "@/src/contexts/PagesContext";
+import { CardAttachment } from "@/src/components/CardAttachment";
+import {
+  CardGeneric,
+  genericCardLayoutEnum,
+} from "@/src/components/CardGeneric";
+import { CardNews, newsCardLayoutEnum } from "@/src/components/CardNews";
+import { CardResource } from "@/src/components/CardResource";
+import { CardService } from "@/src/components/CardService";
 import { fetchAnnouncements } from "@/src/components/CardsGrid/actions";
-import { Avviso } from "@/lib/salesforce";
+import { usePages } from "@/src/contexts/PagesContext";
+import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
@@ -244,7 +242,7 @@ export function CardsGrid({
         const isEnding = endDate >= today && diffDaysEnd <= 15;
 
         // Determine badge text with priority: "Nuovo" takes precedence over "In scadenza"
-        let badgeText = undefined;
+        let badgeText: string | undefined;
         if (isNew) {
           badgeText = "Nuovo";
         } else if (isEnding) {

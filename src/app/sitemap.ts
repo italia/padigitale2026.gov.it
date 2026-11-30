@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { getSitemapPagesWithOption } from "@/lib/datocms";
 
 if (!process.env.NEXT_PUBLIC_DOMAIN) {

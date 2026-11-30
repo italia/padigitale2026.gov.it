@@ -1,19 +1,19 @@
-import { TimelineRecord } from "@/graphql/generated";
+import classNames from "classnames/bind";
 import {
-  Section,
-  Row,
-  Col,
-  Container,
   Card,
   CardBody,
-  CardTitle,
   CardText,
+  CardTitle,
+  Col,
+  Container,
+  Row,
+  Section,
   Timeline as TimelineKit,
   TimelinePin,
 } from "design-react-kit";
-
+import type { TimelineRecord } from "@/graphql/generated";
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
+
 const cn = classNames.bind(styles);
 
 export function Timeline({ props }: { props: TimelineRecord }) {

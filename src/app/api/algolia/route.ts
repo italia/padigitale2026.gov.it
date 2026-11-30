@@ -1,6 +1,6 @@
-import { algoliasearch } from "algoliasearch";
-import { indexEntity, indexAvvisi, removeEntity } from "./functions_entity";
 import type { Algoliasearch } from "algoliasearch";
+import { algoliasearch } from "algoliasearch";
+import { indexAvvisi, indexEntity, removeEntity } from "./functions_entity";
 import type { ContentType, WebhookPayload } from "./types";
 
 if (

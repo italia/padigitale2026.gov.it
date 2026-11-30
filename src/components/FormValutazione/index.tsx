@@ -1,26 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import classNames from "classnames/bind";
 import {
   Button,
+  CardBody,
+  CardTitle,
+  Col,
+  Form,
+  FormGroup,
+  Input,
+  Label,
   Modal,
   ModalBody,
   ModalFooter,
   ModalHeader,
   Row,
-  Col,
   Section,
-  CardBody,
-  CardTitle,
-  FormGroup,
-  Input,
-  Label,
-  Form,
   TextArea,
 } from "design-react-kit";
-
-import classNames from "classnames/bind";
+import { useState } from "react";
 import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 type FormStatus = "idle" | "loading" | "success" | "error";

@@ -1,8 +1,8 @@
-import { SearchSuggestionRecord } from "@/graphql/generated";
-import { Icon } from "design-react-kit";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Icon } from "design-react-kit";
+import type { SearchSuggestionRecord } from "@/graphql/generated";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function SearchSuggestion({

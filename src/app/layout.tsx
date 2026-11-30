@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { Lora, Roboto_Mono, Titillium_Web } from "next/font/google";
 import Image from "next/image";
 import Script from "next/script";
-import { Titillium_Web, Roboto_Mono, Lora } from "next/font/google";
 
 import "./globals.scss";
 
@@ -28,39 +28,39 @@ const lora = Lora({
   variable: "--font-lora",
 });
 
-import {
-  getFooter,
-  getHeader,
-  getAllPages,
-  getAllFaqs,
-  getAllNews,
-  getAllResources,
-  getAllEnteBeneficiarios,
-  getAllEntePromotores,
-  getAllMisuras,
-  getAllUpdates,
-  getAllSupportos,
-  getAllDatis,
-  getAllGuidelines,
-} from "@/lib/datocms";
 import type {
-  FooterQuery,
-  HeaderQuery,
-  AllPagesQuery,
-  AllFaqsQuery,
-  AllNewsQuery,
-  AllResourcesQuery,
+  AllDatisQuery,
   AllEnteBeneficiariosQuery,
   AllEntePromotoresQuery,
-  AllMisurasQuery,
-  AllUpdatesQuery,
-  AllSupportosQuery,
-  AllDatisQuery,
+  AllFaqsQuery,
   AllGuidelinesQuery,
+  AllMisurasQuery,
+  AllNewsQuery,
+  AllPagesQuery,
+  AllResourcesQuery,
+  AllSupportosQuery,
+  AllUpdatesQuery,
+  FooterQuery,
+  HeaderQuery,
 } from "@/graphql/generated";
-import Header from "@/src/components/header";
-import Footer from "@/src/components/footer";
+import {
+  getAllDatis,
+  getAllEnteBeneficiarios,
+  getAllEntePromotores,
+  getAllFaqs,
+  getAllGuidelines,
+  getAllMisuras,
+  getAllNews,
+  getAllPages,
+  getAllResources,
+  getAllSupportos,
+  getAllUpdates,
+  getFooter,
+  getHeader,
+} from "@/lib/datocms";
 import AgentforceMessaging from "@/src/components/AgentforceMessaging";
+import Footer from "@/src/components/footer";
+import Header from "@/src/components/header";
 import { PagesProvider } from "@/src/contexts/PagesContext";
 
 export const metadata: Metadata = {

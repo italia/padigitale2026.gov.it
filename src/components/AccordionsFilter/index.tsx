@@ -1,20 +1,20 @@
 "use client";
 
-import { AccordionsFilterRecord } from "@/graphql/generated";
-import { usePages } from "@/src/contexts/PagesContext";
-import { useState, useEffect, useCallback } from "react";
+import classNames from "classnames/bind";
 import {
-  Select,
   Accordion,
-  AccordionItem,
-  AccordionHeader,
   AccordionBody,
+  AccordionHeader,
+  AccordionItem,
+  Select,
 } from "design-react-kit";
+import { useCallback, useEffect, useState } from "react";
+import type { AccordionsFilterRecord } from "@/graphql/generated";
 
 import { CardResource } from "@/src/components/CardResource";
-
+import { usePages } from "@/src/contexts/PagesContext";
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
+
 const cn = classNames.bind(styles);
 
 export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {

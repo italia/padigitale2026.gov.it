@@ -1,6 +1,6 @@
-import type { AlertFragmentFragment } from "@/graphql/generated";
 import { Alert as AlertComponent } from "design-react-kit";
 import { StructuredText } from "react-datocms";
+import type { AlertFragmentFragment } from "@/graphql/generated";
 
 export function Alert({ props }: { props: AlertFragmentFragment }) {
   const { title, colore, testo } = props;

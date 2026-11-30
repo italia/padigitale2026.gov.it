@@ -83,7 +83,7 @@ export function compressText(text: string): string {
 
   const patterns = {
     urls: /https?:\/\/[^\s]+/g,
-    emails: /[\w\.-]+@[\w\.-]+\.\w+/g,
+    emails: /[\w.-]+@[\w.-]+\.\w+/g,
     numbers: /\d+/g,
     punctuation: /[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/g,
     extraSpaces: /\s+/g,

@@ -1,3 +1,5 @@
+import type { Algoliasearch } from "algoliasearch";
+import { render } from "datocms-structured-text-to-plain-text";
 import type {
   AlgoliaFaqQuery,
   AlgoliaNewsQuery,
@@ -5,17 +7,14 @@ import type {
   AlgoliaResourceQuery,
 } from "@/graphql/generated";
 import {
+  getAlgoliaFaq,
+  getAlgoliaNews,
   getAlgoliaPage,
   getAlgoliaResource,
-  getAlgoliaNews,
-  getAlgoliaFaq,
 } from "@/lib/datocms";
-import { AlgoliaDocument } from "./types";
-import { render } from "datocms-structured-text-to-plain-text";
+import { type Avviso, getAvvisi } from "@/lib/salesforce";
 import { compressText, splitStringToChunks } from "./lib";
-import { getAvvisi, type Avviso } from "@/lib/salesforce";
-import type { Algoliasearch } from "algoliasearch";
-import type { AlgoliaResponse, ContentType } from "./types";
+import type { AlgoliaDocument, AlgoliaResponse, ContentType } from "./types";
 
 const CHUNK_MAX_LENGTH = 200;
 

@@ -1,22 +1,21 @@
+import classNames from "classnames/bind";
 import {
+  Col,
+  GridItem,
+  GridItemText,
+  GridItemTextWrapper,
+  GridList,
+  GridRow,
+  Icon,
+  ResponsiveImage,
+  Row,
+} from "design-react-kit";
+import Link from "next/link";
+import type {
   CardImageFragmentFragment,
   CardsGridImagesFragmentFragment,
 } from "@/graphql/generated";
-
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
-import Link from "next/link";
-import {
-  Col,
-  GridList,
-  GridRow,
-  GridItem,
-  ResponsiveImage,
-  Row,
-  Icon,
-  GridItemTextWrapper,
-  GridItemText,
-} from "design-react-kit";
 
 const cn = classNames.bind(styles);
 

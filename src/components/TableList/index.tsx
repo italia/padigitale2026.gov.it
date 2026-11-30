@@ -1,11 +1,11 @@
-import { TableListRecord } from "@/graphql/generated";
-import Link from "next/link";
+import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
+import Link from "next/link";
+import type { TableListRecord } from "@/graphql/generated";
+import styles from "./index.module.scss";
 import { TableListItem } from "./TableListItem";
 import { TableListLinkItem } from "./TableListLinkItem";
 
-import styles from "./index.module.scss";
-import classNames from "classnames/bind";
 const cn = classNames.bind(styles);
 
 export function TableList({

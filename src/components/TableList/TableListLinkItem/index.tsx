@@ -1,9 +1,10 @@
-import { TableListLinkItemRecord } from "@/graphql/generated";
+import classNames from "classnames/bind";
 import { Badge, Icon } from "design-react-kit";
 import Link from "next/link";
-import classNames from "classnames/bind";
+import type { HTMLAttributeAnchorTarget } from "react";
+import type { TableListLinkItemRecord } from "@/graphql/generated";
 import styles from "@/src/components/CardBadge/index.module.scss";
-import { HTMLAttributeAnchorTarget } from "react";
+
 const cn = classNames.bind(styles);
 
 export function TableListLinkItem({

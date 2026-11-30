@@ -1,12 +1,12 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 import {
-  getPageData,
   generatePageStaticParams,
+  getPageData,
   getSupportoData,
 } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 
 // Gestione delle eccezioni per supporto
 const supportoFaqExceptions = [

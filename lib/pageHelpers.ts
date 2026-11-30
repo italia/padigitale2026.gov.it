@@ -1,23 +1,23 @@
-import {
-  getAllPages,
-  getAllFaqs,
-  getAllNews,
-  getAllResources,
-  getAllSupportos,
-  getAllDatis,
-  getAllNewsWithOption,
-  getAllSupportosWithOption,
-  getAllResourcesWithOption,
-  getAllFaqsSlug,
-} from "@/lib/datocms";
 import type {
-  AllPagesQuery,
+  AllDatisQuery,
   AllFaqsQuery,
   AllNewsQuery,
+  AllPagesQuery,
   AllResourcesQuery,
   AllSupportosQuery,
-  AllDatisQuery,
 } from "@/graphql/generated";
+import {
+  getAllDatis,
+  getAllFaqs,
+  getAllFaqsSlug,
+  getAllNews,
+  getAllNewsWithOption,
+  getAllPages,
+  getAllResources,
+  getAllResourcesWithOption,
+  getAllSupportos,
+  getAllSupportosWithOption,
+} from "@/lib/datocms";
 
 export type PageContentType =
   | "page"

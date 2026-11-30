@@ -1,6 +1,6 @@
-import { WebhookPayload } from "../../algolia/types";
+import type { WebhookPayload } from "../../algolia/types";
 import { cancellazioneLineeGuidaFaqAggiornamenti } from "../api";
-import { records } from "../types";
+import type { records } from "../types";
 
 export async function POST(request: Request) {
   const secret = request.headers.get("X-Webhook-Secret");

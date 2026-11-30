@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { Button } from "design-react-kit";
-import { Spinner } from "design-react-kit";
+import { Button, Spinner } from "design-react-kit";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 
 type Status = "confirm" | "loading" | "success" | "error";
 

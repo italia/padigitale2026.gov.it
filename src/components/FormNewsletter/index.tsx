@@ -1,14 +1,11 @@
-import { FormNewsletterRecord } from "@/graphql/generated";
-
+import classNames from "classnames/bind";
+import { Button, Col, Form, Input, Row, Select } from "design-react-kit";
 import Link from "next/link";
-import { Button, Input, Select, Form } from "design-react-kit";
-import { Row } from "design-react-kit";
-import { Col } from "design-react-kit";
 import { useState } from "react";
 import { z } from "zod";
-
-import classNames from "classnames/bind";
+import type { FormNewsletterRecord } from "@/graphql/generated";
 import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 type FormStatus = "idle" | "loading" | "success" | "error";

@@ -1,9 +1,9 @@
-import { ResourceRecord } from "@/graphql/generated";
-import Link from "next/link";
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
-import { ElementType } from "react";
+import Link from "next/link";
+import type { ElementType } from "react";
+import type { ResourceRecord } from "@/graphql/generated";
 import { CardBadge } from "@/src/components/CardBadge";
+import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 

@@ -1,79 +1,79 @@
 "use client";
 
 import type {
+  AccordionsFilterRecord,
   AllDatisQuery,
   AllNewsQuery,
   AllPagesQuery,
   AllResourcesQuery,
   AllSupportosQuery,
-  FaqQuery,
-  PageQuery,
-  HeroRecord,
-  SplitBannerRecord,
   BannerRecord,
-  RichTextSectionFragmentFragment,
-  VideoPlayerRecord,
-  CardsGridGenericRecord,
-  CardsGridAttachmentRecord,
-  CardsGridServiceRecord,
-  CardsGridResourceRecord,
-  CardsGridNewsRecord,
-  CardsGridGuidelineRecord,
-  LayoutSidebarFragmentFragment,
-  TableListRecord,
-  TableListFaqRecord,
-  CardsGridAnnouncementRecord,
-  CardsGridImagesFragmentFragment,
-  LayoutSidebarFilterFragmentFragment,
-  AccordionsFilterRecord,
-  TableListUpdateRecord,
-  CardsListFilterRecord,
-  HeroSearchRecord,
-  InstantSearchFaqRecord,
   BloccoGraficoRecord,
-  TabsWrapRecord,
-  FormToRecord,
-  FormNewsletterRecord,
+  CardsGridAnnouncementRecord,
+  CardsGridAttachmentRecord,
+  CardsGridGenericRecord,
+  CardsGridGuidelineRecord,
+  CardsGridImagesFragmentFragment,
+  CardsGridNewsRecord,
+  CardsGridResourceRecord,
+  CardsGridServiceRecord,
+  CardsListFilterRecord,
+  FaqQuery,
   FormAssistanceRecord,
+  FormNewsletterRecord,
+  FormToRecord,
+  HeroRecord,
+  HeroSearchRecord,
   ImageTextColumnRecord,
-  TextColumnRecord,
-  TextBicolumnRecord,
-  TimelineRecord,
   ImmagineRecord,
+  InstantSearchFaqRecord,
+  LayoutSidebarFilterFragmentFragment,
+  LayoutSidebarFragmentFragment,
+  PageQuery,
+  RichTextSectionFragmentFragment,
   SelectGraficoRecord,
+  SplitBannerRecord,
+  TableListFaqRecord,
+  TableListRecord,
+  TableListUpdateRecord,
+  TabsWrapRecord,
+  TextBicolumnRecord,
+  TextColumnRecord,
+  TimelineRecord,
+  VideoPlayerRecord,
 } from "@/graphql/generated";
-import { Hero } from "@/src/components/Hero";
-import { HeroWithData } from "@/src/components/HeroWithData";
-import { SplitBanner } from "@/src/components/SplitBanner";
+import { AccordionsFilter } from "@/src/components/AccordionsFilter";
 import { Banner } from "@/src/components/Banner";
-import { VideoPlayer } from "@/src/components/VideoPlayer";
+import { BloccoGrafico } from "@/src/components/BloccoGrafico";
 import { CardsGrid } from "@/src/components/CardsGrid";
 import { CardsGridImages } from "@/src/components/CardsGridImages";
-import { LayoutSidebar } from "@/src/components/LayoutSidebar";
-import { TableList } from "@/src/components/TableList";
-import { RichTextSection } from "@/src/components/RichTextSection";
-import { TableListFaq } from "@/src/components/TableListFaq";
-import { LayoutSidebarFilter } from "@/src/components/LayoutSidebarFilter";
-import { AccordionsFilter } from "@/src/components/AccordionsFilter";
-import { TableListUpdates } from "@/src/components/TableListUpdates";
 import { CardsListFilter } from "@/src/components/CardsListFilter";
-import { HeroSearch } from "@/src/components/HeroSearch";
-import { InstantSearchFaq } from "@/src/components/InstantSearchFaq";
-import { BloccoGrafico } from "@/src/components/BloccoGrafico";
-import { TabsWrap } from "@/src/components/TabsWrap";
 import { FormNewsletter } from "@/src/components/FormNewsletter";
 import { FormTo } from "@/src/components/FormTo";
-import { FormValutazione } from "./FormValutazione";
-import { FormAssistenza } from "./FormAssistenza";
-import { UpdateDate } from "@/src/components/UpdateDate";
+import { Hero } from "@/src/components/Hero";
+import { HeroSearch } from "@/src/components/HeroSearch";
+import { HeroWithData } from "@/src/components/HeroWithData";
 import { ImageTextColumn } from "@/src/components/ImageTextColumn";
-import { TextColumn } from "@/src/components/TextColumn";
-import { TextBicolumn } from "@/src/components/TextBicolumn";
-import { Timeline } from "@/src/components/Timeline";
 import { Immagine } from "@/src/components/Immagine";
+import { InstantSearchFaq } from "@/src/components/InstantSearchFaq";
+import { LayoutSidebar } from "@/src/components/LayoutSidebar";
+import { LayoutSidebarFilter } from "@/src/components/LayoutSidebarFilter";
+import { RichTextSection } from "@/src/components/RichTextSection";
 import { SelectGrafico } from "@/src/components/SelectGrafico";
-import FragmentRedirect from "./FragmentRedirect";
+import { SplitBanner } from "@/src/components/SplitBanner";
+import { TableList } from "@/src/components/TableList";
+import { TableListFaq } from "@/src/components/TableListFaq";
+import { TableListUpdates } from "@/src/components/TableListUpdates";
+import { TabsWrap } from "@/src/components/TabsWrap";
+import { TextBicolumn } from "@/src/components/TextBicolumn";
+import { TextColumn } from "@/src/components/TextColumn";
+import { Timeline } from "@/src/components/Timeline";
+import { UpdateDate } from "@/src/components/UpdateDate";
+import { VideoPlayer } from "@/src/components/VideoPlayer";
 import { PageContentTypeProvider } from "@/src/contexts/PageContentTypeContext";
+import { FormAssistenza } from "./FormAssistenza";
+import { FormValutazione } from "./FormValutazione";
+import FragmentRedirect from "./FragmentRedirect";
 
 type ModularContentProps =
   | {

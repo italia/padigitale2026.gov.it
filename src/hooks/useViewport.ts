@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 // Breakpoint variables (stessi valori definiti in src/styles/_mq.scss)
 const BREAKPOINTS = {

@@ -1,11 +1,11 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import classNames from "classnames/bind";
 import { Breadcrumb } from "design-react-kit";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePages } from "@/src/contexts/PagesContext";
-import classNames from "classnames/bind";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -47,49 +47,55 @@ export function Breadcrumbs({
         // Se è l'ultimo segmento (pagina foglia), usa la logica specifica per il tipo di contenuto
         if (segment === pathSegments[pathSegments.length - 1]) {
           switch (true) {
-            case currentPath.includes("domande-frequenti/"):
+            case currentPath.includes("domande-frequenti/"): {
               const faqPage = faqs.allFaqs.find(
                 (p) => p.slug === currentPath.slice(1),
               );
               pageTitle = faqPage?.title || undefined;
               break;
+            }
 
-            case currentPath.includes("notizie/"):
+            case currentPath.includes("notizie/"): {
               const newsPage = news.allNews.find(
                 (p) => p.slug === currentPath.slice(1),
               );
               pageTitle = newsPage?.title || undefined;
               break;
+            }
 
-            case currentPath.includes("guide-e-risorse/"):
+            case currentPath.includes("guide-e-risorse/"): {
               const resourcePage = resources.allResources.find(
                 (p) => p.slug === currentPath.slice(1),
               );
               pageTitle = resourcePage?.title || undefined;
               break;
+            }
 
-            case currentPath.includes("supporto/"):
+            case currentPath.includes("supporto/"): {
               // Qui puoi aggiungere eccezioni future se necessario
               const supportPage = supportos.allSupportos.find(
                 (p) => p.slug === currentPath.slice(1),
               );
               pageTitle = supportPage?.title || undefined;
               break;
+            }
 
             case currentPath.includes("open-data") ||
-              currentPath.includes("dati"):
+              currentPath.includes("dati"): {
               const datiPage = datis.allDatis.find(
                 (p) => p.slug === currentPath.slice(1),
               );
               pageTitle = datiPage?.title || undefined;
               break;
+            }
 
-            default:
+            default: {
               const normalPage = pages.allPages.find(
                 (p) => p.slug === currentPath.slice(1),
               );
               pageTitle = normalPage?.title || undefined;
               break;
+            }
           }
         } else {
           // Per le pagine intermedie, cerca in base al contesto del percorso

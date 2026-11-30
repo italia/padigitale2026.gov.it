@@ -1,12 +1,12 @@
 "use client";
 
-import type { VideoPlayerRecord } from "@/graphql/generated";
 import {
   AcceptOverlay,
   VideoPlayer as BootstrapVideoPlayer,
 } from "bootstrap-italia";
 import { Col, Container, Row, Section, Spinner } from "design-react-kit";
 import { useEffect, useRef, useState } from "react";
+import type { VideoPlayerRecord } from "@/graphql/generated";
 
 export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
   const { id, videoSources, poster, transcription, transcriptionLabel } = props;

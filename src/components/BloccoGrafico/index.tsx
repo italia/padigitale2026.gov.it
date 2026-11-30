@@ -1,20 +1,18 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
-import { BloccoGraficoRecord } from "@/graphql/generated";
-
 import {
-  type FieldDataType,
-  type KpiItemType,
   ChartWrapper,
+  type FieldDataType,
   KpiItem,
+  type KpiItemType,
 } from "dataviz-components";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { BloccoGraficoRecord } from "@/graphql/generated";
 import "dataviz-components/dist/style.css";
 
-import Link from "next/link";
-import { Icon } from "design-react-kit";
-import { Spinner } from "design-react-kit";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Icon, Spinner } from "design-react-kit";
+import Link from "next/link";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 // Tipo per la struttura del chartData

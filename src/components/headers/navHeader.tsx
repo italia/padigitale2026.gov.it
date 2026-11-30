@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { Collapse, Header, HeaderToggler, Icon, Nav } from "design-react-kit";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { NavItem, NavLink } from "reactstrap";
 import type { HeaderQuery } from "@/graphql/generated";
 import { useBreakpoint } from "@/src/hooks/useViewport";

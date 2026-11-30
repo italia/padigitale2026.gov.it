@@ -1,27 +1,39 @@
 "use client";
 
-import { HeroSearchRecord, SearchSuggestionRecord } from "@/graphql/generated";
+import { liteClient as algoliasearch } from "algoliasearch/lite";
 import {
   Button,
-  Icon,
-  Hero as HeroComponent,
-  HeroTitle,
   Form,
   FormGroup,
+  Hero as HeroComponent,
+  HeroTitle,
+  Icon,
   Input,
   Label,
   Pager,
 } from "design-react-kit";
+import { useRouter } from "next/navigation";
+import {
+  type HTMLAttributeAnchorTarget,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  Configure,
+  InstantSearch,
+  useHits,
+  useInstantSearch,
+  useSearchBox,
+} from "react-instantsearch";
+import { PaginationItem, PaginationLink } from "reactstrap";
+import type {
+  HeroSearchRecord,
+  SearchSuggestionRecord,
+} from "@/graphql/generated";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { SearchSuggestion } from "@/src/components/SearchSuggestion";
-import { HTMLAttributeAnchorTarget, useEffect, useRef, useState } from "react";
-import { useInstantSearch, useSearchBox, useHits } from "react-instantsearch";
-import { useRouter } from "next/navigation";
-import { PaginationItem, PaginationLink } from "reactstrap";
 import { useViewport } from "@/src/hooks/useViewport";
-
-import { liteClient as algoliasearch } from "algoliasearch/lite";
-import { InstantSearch, Configure } from "react-instantsearch";
 
 // Algolia configuration
 const algoliaAppId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID;
@@ -35,9 +47,10 @@ if (!algoliaAppId || !algoliaApiKey || !algoliaIndexName) {
 
 const searchClient = algoliasearch(algoliaAppId, algoliaApiKey);
 
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
 import Link from "next/link";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 interface HighlightResult {

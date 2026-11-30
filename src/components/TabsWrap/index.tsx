@@ -1,6 +1,3 @@
-import { TabsWrapRecord } from "@/graphql/generated";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
 import {
   TabContainer,
@@ -10,8 +7,11 @@ import {
   TabNavLink,
   TabPane,
 } from "design-react-kit";
+import type { TabsWrapRecord } from "@/graphql/generated";
 import { BloccoGrafico } from "@/src/components/BloccoGrafico";
 import { SelectGrafico } from "@/src/components/SelectGrafico";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function TabsWrap({ props }: { props: TabsWrapRecord }) {

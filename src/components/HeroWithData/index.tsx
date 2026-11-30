@@ -1,11 +1,11 @@
-import type { DataHeroRecord } from "@/graphql/generated";
+import classNames from "classnames/bind";
 import { Hero as HeroComponent, HeroTitle } from "design-react-kit";
+import { usePathname } from "next/navigation";
+import type { DataHeroRecord } from "@/graphql/generated";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { CopyLinkButton } from "@/src/components/CopyLinkButton";
-import { usePathname } from "next/navigation";
-
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
+
 const cn = classNames.bind(styles);
 
 type HeroWithDataProps = Pick<

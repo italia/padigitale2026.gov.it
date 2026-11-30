@@ -1,9 +1,9 @@
 "use client";
 import { Headers, SkiplinkItem } from "design-react-kit";
-import CenterHeader from "@/src/components/headers/centerHeader";
-import SlimHeader from "@/src/components/headers/slimHeader";
-import NavHeader from "@/src/components/headers/navHeader";
 import type { HeaderQuery } from "@/graphql/generated";
+import CenterHeader from "@/src/components/headers/centerHeader";
+import NavHeader from "@/src/components/headers/navHeader";
+import SlimHeader from "@/src/components/headers/slimHeader";
 
 export default function Header({ props }: { props: HeaderQuery }) {
   return (

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 // Questo è il file JSON che contiene tutti i redirect
 import redirects from "./faq_redirects.json";

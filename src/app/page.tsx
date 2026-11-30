@@ -1,8 +1,8 @@
+import type { Metadata } from "next";
+import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
+import type { PageQuery } from "@/graphql/generated";
 import { page } from "@/lib/datocms";
 import { ModularContent } from "@/src/components/ModularContent";
-import { PageQuery } from "@/graphql/generated";
-import type { Metadata } from "next";
-import { SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = (await page("homepage")) as PageQuery;

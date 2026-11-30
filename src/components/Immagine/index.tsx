@@ -1,5 +1,5 @@
-import { ImmagineRecord } from "@/graphql/generated";
-import { ResponsiveImageType, SRCImage } from "react-datocms";
+import { type ResponsiveImageType, SRCImage } from "react-datocms";
+import type { ImmagineRecord } from "@/graphql/generated";
 
 export function Immagine({ props }: { props: ImmagineRecord }) {
   const { immagine } = props;

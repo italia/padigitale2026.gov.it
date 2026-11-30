@@ -1,11 +1,11 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { type SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 import {
-  getResourceData,
   generateResourceStaticParams,
+  getResourceData,
 } from "@/lib/pageHelpers";
 import { ModularContent } from "@/src/components/ModularContent";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { SeoOrFaviconTag, toNextMetadata } from "react-datocms";
 
 export async function generateMetadata({
   params,

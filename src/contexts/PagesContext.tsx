@@ -1,18 +1,18 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import {
-  AllPagesQuery,
-  AllFaqsQuery,
-  AllNewsQuery,
-  AllResourcesQuery,
+import type {
+  AllDatisQuery,
   AllEnteBeneficiariosQuery,
   AllEntePromotoresQuery,
-  AllMisurasQuery,
-  AllUpdatesQuery,
-  AllSupportosQuery,
-  AllDatisQuery,
+  AllFaqsQuery,
   AllGuidelinesQuery,
+  AllMisurasQuery,
+  AllNewsQuery,
+  AllPagesQuery,
+  AllResourcesQuery,
+  AllSupportosQuery,
+  AllUpdatesQuery,
 } from "@/graphql/generated";
 
 interface PagesContextType {

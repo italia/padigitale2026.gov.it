@@ -1,7 +1,7 @@
-import { WebhookPayload } from "../../algolia/types";
-import { creazioneLineeGuida } from "../api";
-import { GuidelineQuery } from "@/graphql/generated";
+import type { GuidelineQuery } from "@/graphql/generated";
 import { guidelineWithOption } from "@/lib/datocms";
+import type { WebhookPayload } from "../../algolia/types";
+import { creazioneLineeGuida } from "../api";
 
 async function getFileBase64(url: string) {
   try {

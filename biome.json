@@ -19,6 +19,9 @@
   },
   "linter": {
     "rules": {
+      "style": {
+        "useImportType": "error"
+      },
       "suspicious": {
         "noExplicitAny": "error"
       }

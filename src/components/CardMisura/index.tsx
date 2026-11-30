@@ -1,9 +1,9 @@
-import { CardMisuraRecord } from "@/graphql/generated";
+import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
-
+import type { CardMisuraRecord } from "@/graphql/generated";
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
+
 const cn = classNames.bind(styles);
 
 // const getButtonHref = (button: CardMisuraRecord["button"]) => {

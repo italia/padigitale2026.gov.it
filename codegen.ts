@@ -1,5 +1,7 @@
 import dotenv from "dotenv";
+
 dotenv.config();
+
 import type { CodegenConfig } from "@graphql-codegen/cli";
 
 const token = process.env.DATOCMS_API_TOKEN;

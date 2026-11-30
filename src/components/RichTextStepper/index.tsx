@@ -1,28 +1,27 @@
 "use client";
 
+import classNames from "classnames/bind";
+import { Col, Container, Icon, Row, Section } from "design-react-kit";
 import Link from "next/link";
 import {
   type RenderBlockContext,
-  StructuredText,
   renderNodeRule,
+  StructuredText,
 } from "react-datocms";
 import type {
   AlertFragmentFragment,
-  StepperFragmentFragment,
   CardAttachmentRecord,
   ImagesGridRecord,
   ImmagineRecord,
+  StepperFragmentFragment,
   VideoPlayerRecord,
 } from "@/graphql/generated";
-import { Col, Container, Icon, Row, Section } from "design-react-kit";
-import { ImagesGrid } from "@/src/components/ImagesGrid";
 import { Alert } from "@/src/components/Alert";
-import { VideoPlayer } from "@/src/components/VideoPlayer";
-
-import styles from "./index.module.scss";
-import classNames from "classnames/bind";
 import { CardAttachment } from "@/src/components/CardAttachment";
+import { ImagesGrid } from "@/src/components/ImagesGrid";
+import { VideoPlayer } from "@/src/components/VideoPlayer";
 import { Immagine } from "../Immagine";
+import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 

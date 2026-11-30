@@ -1,11 +1,11 @@
-import { SRCImage } from "react-datocms";
-import { HeroRecord } from "@/graphql/generated";
+import classNames from "classnames/bind";
 import { Hero as HeroComponent, HeroTitle, Icon } from "design-react-kit";
 import Link from "next/link";
+import { SRCImage } from "react-datocms";
+import type { HeroRecord } from "@/graphql/generated";
 import { Breadcrumbs } from "../Breadcrumbs";
-
 import styles from "./index.module.scss";
-import classNames from "classnames/bind";
+
 const cn = classNames.bind(styles);
 
 const getButtonHref = (button: HeroRecord["button"]) => {

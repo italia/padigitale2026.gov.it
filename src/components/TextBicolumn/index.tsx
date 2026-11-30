@@ -1,8 +1,8 @@
-import { TextBicolumnRecord } from "@/graphql/generated";
-import { Section, Row, Col, Container } from "design-react-kit";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Col, Container, Row, Section } from "design-react-kit";
+import type { TextBicolumnRecord } from "@/graphql/generated";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function TextBicolumn({ props }: { props: TextBicolumnRecord }) {

@@ -1,19 +1,18 @@
 "use client";
 
-import {
+import classNames from "classnames/bind";
+import { Col, Icon, Pager, Row } from "design-react-kit";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { PaginationItem, PaginationLink } from "reactstrap";
+import type {
   ButtonRecord,
   TableListUpdateRecord,
   UpdateRecord,
 } from "@/graphql/generated";
-import Link from "next/link";
-import { Col, Icon, Pager, Row } from "design-react-kit";
-import { PaginationItem, PaginationLink } from "reactstrap";
-
-import styles from "./index.module.scss";
-import classNames from "classnames/bind";
 import { usePages } from "@/src/contexts/PagesContext";
-import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 

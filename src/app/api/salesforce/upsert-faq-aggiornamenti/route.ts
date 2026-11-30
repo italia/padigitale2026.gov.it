@@ -1,6 +1,6 @@
-import type { WebhookPayload, ContentType } from "../../algolia/types";
+import { faqWithOption, updateWithOption } from "@/lib/datocms";
+import type { ContentType, WebhookPayload } from "../../algolia/types";
 import { upsertFaqAggiornamenti } from "../api";
-import { updateWithOption, faqWithOption } from "@/lib/datocms";
 import type { records } from "../types";
 
 export async function POST(request: Request) {

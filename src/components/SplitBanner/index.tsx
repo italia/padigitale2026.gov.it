@@ -1,10 +1,10 @@
-import { SRCImage } from "react-datocms";
-import { SplitBannerRecord } from "@/graphql/generated";
-import { Hero as SplitBannerComponent, Icon } from "design-react-kit";
-import Link from "next/link";
-
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
+import { Icon, Hero as SplitBannerComponent } from "design-react-kit";
+import Link from "next/link";
+import { SRCImage } from "react-datocms";
+import type { SplitBannerRecord } from "@/graphql/generated";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 const getButtonHref = (button: SplitBannerRecord["button"]) => {

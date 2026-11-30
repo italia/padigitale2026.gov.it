@@ -87,7 +87,7 @@ export async function upsertFaqAggiornamenti(records: records[]) {
       error,
     );
     throw new Error(
-      `Errore nell\' aggiornamento dei record in Salesforce: ${error}`,
+      `Errore nell' aggiornamento dei record in Salesforce: ${error}`,
     );
   }
 }

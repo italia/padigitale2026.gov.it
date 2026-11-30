@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 if (!process.env.NEXT_PUBLIC_DOMAIN) {
   throw new Error("Domain is not defined");

@@ -1,11 +1,12 @@
 "use client";
 
-import type { StepperFragmentFragment } from "@/graphql/generated";
-import styles from "./index.module.scss";
 import classNames from "classnames/bind";
-import { Accordion, AccordionItem, AccordionBody } from "design-react-kit";
-import { useEffect, useState, useRef } from "react";
+import { Accordion, AccordionBody, AccordionItem } from "design-react-kit";
+import { useEffect, useRef, useState } from "react";
+import type { StepperFragmentFragment } from "@/graphql/generated";
 import { RichTextStepper } from "@/src/components/RichTextStepper";
+import styles from "./index.module.scss";
+
 const cn = classNames.bind(styles);
 
 export function StepperAccordion({
@@ -25,10 +26,7 @@ export function StepperAccordion({
   // Stato per annuncio aria-live
   const [liveMessage, setLiveMessage] = useState("");
 
-  const getFreshCollapsedArray = function (
-    elId: string,
-    arrayEl: Array<string>,
-  ) {
+  const getFreshCollapsedArray = (elId: string, arrayEl: Array<string>) => {
     if (arrayEl.includes(elId)) {
       return arrayEl.filter((id) => id !== elId);
     } else {

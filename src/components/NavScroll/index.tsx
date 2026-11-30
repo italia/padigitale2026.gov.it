@@ -1,9 +1,9 @@
 "use client";
 
-import type { NavScrollFragmentFragment } from "@/graphql/generated";
 import { NavScroll as BootstrapNavScroll, Sticky } from "bootstrap-italia";
 import { Icon } from "design-react-kit";
 import { useEffect, useRef } from "react";
+import type { NavScrollFragmentFragment } from "@/graphql/generated";
 
 type DASTNode = {
   type: string;

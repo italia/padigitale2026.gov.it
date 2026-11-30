@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ImagesGridRecord } from "@/graphql/generated";
+import type { ImagesGridRecord } from "@/graphql/generated";
 
 export function ImagesGrid({ props }: { props: ImagesGridRecord }) {
   const { images } = props;
