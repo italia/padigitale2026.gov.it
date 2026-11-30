@@ -23,6 +23,8 @@ const config: CodegenConfig = {
     "graphql/generated.ts": {
       plugins: ["typescript", "typescript-operations", "typed-document-node"],
       config: {
+        documentNodeImport: "@datocms/cda-client#TypedDocumentNode",
+        useTypeImports: true,
         strictScalars: true,
         scalars: {
           BooleanType: "boolean",
