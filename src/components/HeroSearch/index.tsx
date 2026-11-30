@@ -32,6 +32,7 @@ import type {
   SearchSuggestionRecord,
 } from "@/graphql/generated";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { SearchHighlight } from "@/src/components/SearchHighlight";
 import { SearchSuggestion } from "@/src/components/SearchSuggestion";
 import { useViewport } from "@/src/hooks/useViewport";
 
@@ -53,12 +54,14 @@ import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
-interface HighlightResult {
-  value: string;
-  matchLevel: string;
-  matchedWords: string[];
-  fullyHighlighted?: boolean;
-}
+type SiteSearchHit = {
+  title: string;
+  content?: string | string[];
+  content_type?: string;
+  slug?: string;
+  url?: string;
+  target?: HTMLAttributeAnchorTarget;
+};
 
 /**
  * SearchInput component that handles the search functionality
@@ -340,7 +343,7 @@ function Filters({
 }
 
 function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
-  const { results } = useHits();
+  const { items } = useHits<SiteSearchHit>();
   const { query } = useSearchBox();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
@@ -390,14 +393,14 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
 
   // Extract unique content types from results, exclude "page" and sort alphabetically
   const uniqueContentTypes = Array.from(
-    new Set(results?.hits?.map((hit) => hit.content_type)),
+    new Set(items.map((hit) => hit.content_type)),
   )
     .filter(Boolean)
     .filter((contentType) => contentType !== "page")
     .sort();
 
   // Filter results based on selected content types
-  const filteredHits = results?.hits?.filter((hit) => {
+  const filteredHits = items.filter((hit) => {
     // Show all results if no filters are selected or if all types are selected
     if (
       selectedFilters.length === 0 ||
@@ -406,14 +409,17 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
       return true;
     }
     // Otherwise show only results matching selected filters
-    return selectedFilters.includes(hit.content_type);
+    return (
+      hit.content_type !== undefined &&
+      selectedFilters.includes(hit.content_type)
+    );
   });
 
   // Calculate pagination
-  const totalPages = Math.ceil((filteredHits?.length || 0) / RESULTS_PER_PAGE);
+  const totalPages = Math.ceil(filteredHits.length / RESULTS_PER_PAGE);
   const startIndex = (currentPage - 1) * RESULTS_PER_PAGE;
   const endIndex = startIndex + RESULTS_PER_PAGE;
-  const currentHits = filteredHits?.slice(startIndex, endIndex);
+  const currentHits = filteredHits.slice(startIndex, endIndex);
 
   return (
     <div className={cn("container-xxl px-md-4")}>
@@ -424,18 +430,18 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
             role="status"
             aria-live="polite"
           >
-            {filteredHits?.length && filteredHits?.length > 0
-              ? `${filteredHits?.length} Risultati per "${query}"`
+            {filteredHits.length > 0
+              ? `${filteredHits.length} Risultati per "${query}"`
               : `Nessun risultato trovato per "${query}".`}
           </p>
-          {!filteredHits?.length && (
+          {filteredHits.length === 0 && (
             <p className={cn("mb-3")}>
               Prova a usare parole chiave diverse o a cambiare i filtri di
               ricerca.
             </p>
           )}
           <div role="list" aria-label="Risultati di ricerca">
-            {currentHits?.map((hit) => (
+            {currentHits.map((hit) => (
               <div
                 role="listitem"
                 className="row border-bottom m-0 p-0 py-2 w-100"
@@ -448,9 +454,7 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                     className="d-flex justify-content-between align-items-center text-decoration-none"
                     href={hit.slug ? hit.slug : hit.url ? hit.url : "#"}
                     title={hit.title}
-                    target={
-                      (hit?.target as HTMLAttributeAnchorTarget) || "_self"
-                    }
+                    target={hit.target || "_self"}
                     aria-label={`${hit.title}${
                       hit.content_type
                         ? `, tipo: ${getContentTypeDisplayName(
@@ -463,29 +467,13 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                       <h3
                         className="fw-bold text-decoration-underline mb-1 lh-base"
                         style={{ fontSize: "1.125rem" }}
-                        dangerouslySetInnerHTML={{
-                          __html: hit?._highlightResult.title.value
-                            ? hit?._highlightResult.title.value
-                            : hit.title,
-                        }}
-                      />
+                      >
+                        <SearchHighlight hit={hit} attribute="title" />
+                      </h3>
 
-                      <div
-                        className="text-muted"
-                        dangerouslySetInnerHTML={{
-                          __html: hit?._highlightResult.content
-                            ? Array.isArray(hit._highlightResult.content)
-                              ? hit._highlightResult.content
-                                  .filter(
-                                    (item: HighlightResult) =>
-                                      item.matchedWords.length > 0,
-                                  )
-                                  .map((item: HighlightResult) => item.value)
-                                  .join(" ")
-                              : hit._highlightResult.content.value
-                            : hit.content,
-                        }}
-                      />
+                      <div className="text-muted">
+                        <SearchHighlight hit={hit} attribute="content" />
+                      </div>
 
                       {hit.content_type && (
                         <div className="text-secondary fw-semibold text-uppercase">

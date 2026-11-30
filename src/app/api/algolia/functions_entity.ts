@@ -116,7 +116,7 @@ export async function indexEntity(
 
       case "LayoutSidebarFilterRecord":
         el.content.forEach((ls) => {
-          if (ls.__typename == "RichTextRecord") {
+          if (ls.__typename === "RichTextRecord") {
             content += `${render(ls.content)} `;
           }
         });

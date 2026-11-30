@@ -73,6 +73,7 @@ export function CardGeneric({
           {iconBeforeTitle && (
             <div
               className={cn("d-inline-block me-3", "title_icon")}
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: L'icona editoriale è fornita da DatoCMS come markup inline.
               dangerouslySetInnerHTML={{ __html: iconBeforeTitle }}
             />
           )}

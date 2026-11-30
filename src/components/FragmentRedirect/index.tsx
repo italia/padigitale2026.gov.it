@@ -6,11 +6,6 @@ import { useEffect } from "react";
 // Questo è il file JSON che contiene tutti i redirect
 import redirects from "./faq_redirects.json";
 
-type Redirect = {
-  source: string;
-  destination: string;
-};
-
 export default function FragmentRedirect() {
   const router = useRouter();
 
@@ -20,11 +15,11 @@ export default function FragmentRedirect() {
     if (hash) {
       const path = hash.substring(1);
 
-      redirects.map((element: Redirect) => {
-        if (element.source == path) {
-          router.push(element.destination);
+      for (const redirect of redirects) {
+        if (redirect.source === path) {
+          router.push(redirect.destination);
         }
-      });
+      }
     }
   }, [router]);
 

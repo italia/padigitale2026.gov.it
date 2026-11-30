@@ -783,7 +783,7 @@ export function CardsGrid({
                             className={cn(
                               "col-12 col-lg-4 d-flex flex-column pt-3 justify-content-stretch border-neutral-1-bg-a3",
                               {
-                                "border-end-lg": (idx + 1) % 3 != 0,
+                                "border-end-lg": (idx + 1) % 3 !== 0,
                               },
                             )}
                           >
@@ -801,6 +801,7 @@ export function CardsGrid({
                         </Fragment>
                       );
                     }
+                    return null;
                   })}
                 </div>
               );

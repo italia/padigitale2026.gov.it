@@ -31,7 +31,7 @@ async function getFileBase64(url: string) {
 export async function POST(request: Request) {
   const secret = request.headers.get("X-Webhook-Secret");
 
-  if (secret != process.env.WEBHOOK_SECRET) {
+  if (secret !== process.env.WEBHOOK_SECRET) {
     return Response.json(
       {
         message: "Unauthorized",
