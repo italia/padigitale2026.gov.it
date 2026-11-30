@@ -30,8 +30,12 @@ type RichTextStepperProps = NonNullable<
   StepperFragmentFragment["steps"][number]["stepBody"]
 >;
 type StepperContent = NonNullable<RichTextStepperProps["content"]>;
+type StepperBlockWithId = Extract<
+  StepperContent["blocks"][number],
+  { id: string }
+>;
 type RichTextBlock =
-  | Extract<StepperContent["blocks"][number], { id: string }>
+  | StepperBlockWithId
   | AlertFragmentFragment
   | (ImagesGridRecord & { __typename: "ImagesGridRecord" })
   | (ImmagineRecord & { __typename: "ImmagineRecord" })
@@ -161,7 +165,10 @@ export function RichTextStepper({ props }: { props: RichTextStepperProps }) {
                 data={{
                   ...content,
                   // La query può restituire blocchi senza ID, che il renderer non può associare al testo.
-                  blocks: content.blocks?.filter((block) => "id" in block),
+                  blocks: content.blocks?.filter(
+                    (block): block is StepperBlockWithId =>
+                      "id" in block && typeof block.id === "string",
+                  ),
                 }}
                 renderBlock={renderBlock}
                 customNodeRules={customNodeRules}
