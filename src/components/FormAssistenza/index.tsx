@@ -1,16 +1,18 @@
 "use client";
 
-import { FormAssistanceRecord } from "@/graphql/generated";
+import type { FormAssistanceRecord } from "@/graphql/generated";
+import {
+  GoogleReCaptchaProvider,
+  useGoogleReCaptcha,
+} from "@google-recaptcha/react";
 import { mapFormDataToSalesforce } from "./salesforce-field-mapping";
 
 import Link from "next/link";
 import { Button, Input, Select, TextArea, Form } from "design-react-kit";
 import { Row } from "design-react-kit";
 import { Col } from "design-react-kit";
-import { useState } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import { type SubmitEvent, useCallback, useRef, useState } from "react";
 import { z } from "zod";
-import useRecaptcha from "./utils";
 
 import classNames from "classnames/bind";
 import styles from "./index.module.scss";
@@ -20,6 +22,7 @@ type FormStatus = "idle" | "loading" | "success" | "error";
 
 const OBJECT_MAX_LENGTH = 150;
 const DESCRIPTION_MAX_LENGTH = 32000;
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_V2_SITE_KEY ?? "";
 const EMAIL_SCHEMA = z.string().email();
 const PHONE_SCHEMA = z
   .string()
@@ -36,7 +39,9 @@ const PHONE_SCHEMA = z
 
 function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
   const { id } = props;
-  const { captchaToken, recaptchaRef, handleRecaptcha } = useRecaptcha();
+  const { instance, siteKey } = useGoogleReCaptcha();
+  const recaptchaWidgetId = useRef<number | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [formState, setFormState] = useState({
     applicant: "",
     address: "",
@@ -55,6 +60,32 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
     formState.phone.length === 0 ||
     PHONE_SCHEMA.safeParse(formState.phone).success;
   const showPhoneError = formState.phone.length > 0 && !isPhoneValid;
+
+  const renderRecaptcha = useCallback(
+    (container: HTMLDivElement | null) => {
+      if (!container || !instance || !siteKey) return;
+
+      const widget = document.createElement("div");
+      container.appendChild(widget);
+      const updateToken = (token: string | null) => {
+        if (widget.isConnected) setCaptchaToken(token);
+      };
+      const widgetId = instance.render(widget, {
+        sitekey: siteKey,
+        size: "normal",
+        callback: updateToken,
+        "expired-callback": () => updateToken(null),
+      });
+      recaptchaWidgetId.current = widgetId;
+
+      return () => {
+        recaptchaWidgetId.current = null;
+        instance.reset(widgetId);
+        widget.remove();
+      };
+    },
+    [instance, siteKey],
+  );
 
   // Logica per abilitare il bottone
   const isFormValid = () => {
@@ -84,13 +115,13 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
       isEmailValid &&
       isPhoneValid &&
       descriptionValid &&
-      objectValid &&
-      captchaToken
+      objectValid
     );
   };
 
-  const handleSubmit = async () => {
-    if (!isFormValid() || !captchaToken) return;
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "loading" || !isFormValid() || !captchaToken) return;
 
     setStatus("loading");
     setMessage("");
@@ -151,9 +182,6 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
           description: "",
           notice: "",
         });
-
-        // Reset captcha after submission
-        recaptchaRef.current?.reset();
       } else {
         setStatus("error");
         setMessage("Errore durante l'invio del form");
@@ -162,13 +190,17 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
       setStatus("error");
       console.error(error);
       setMessage("Errore di connessione o reCAPTCHA. Riprova più tardi.");
+    } finally {
+      setCaptchaToken(null);
+      if (recaptchaWidgetId.current !== null) {
+        instance?.reset(recaptchaWidgetId.current);
+      }
     }
   };
 
   const resetForm = () => {
     setStatus("idle");
     setMessage("");
-    recaptchaRef.current?.reset();
   };
 
   const handleObjectChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -233,7 +265,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
               {message}
             </div>
           )}
-          <Form>
+          <Form onSubmit={handleSubmit}>
             <Row className="mt-5">
               <Col md="6">
                 <Select
@@ -455,10 +487,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
 
             <Row className="mt-5">
               <Col md="12">
-                <ReCAPTCHA
-                  sitekey="6LfW56weAAAAAIWHJnwlQ2lHNRCcd04QLYQyamww"
-                  onChange={handleRecaptcha}
-                />
+                <div ref={renderRecaptcha} />
               </Col>
             </Row>
 
@@ -479,8 +508,9 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
                 <Button
                   color="primary"
                   type="submit"
-                  disabled={!isFormValid() || status === "loading"}
-                  onClick={handleSubmit}
+                  disabled={
+                    status === "loading" || !isFormValid() || !captchaToken
+                  }
                 >
                   {status === "loading"
                     ? "Invio in corso..."
@@ -496,5 +526,9 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
 }
 
 export function FormAssistenza({ props }: { props: FormAssistanceRecord }) {
-  return <FormAssistenzaContent props={props} />;
+  return (
+    <GoogleReCaptchaProvider type="v2-checkbox" siteKey={RECAPTCHA_SITE_KEY}>
+      <FormAssistenzaContent props={props} />
+    </GoogleReCaptchaProvider>
+  );
 }
