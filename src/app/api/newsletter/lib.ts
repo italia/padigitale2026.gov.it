@@ -1,4 +1,4 @@
-import { jwtDecode } from "jwt-decode";
+import { errors, jwtVerify } from "jose";
 import { NextResponse } from "next/server";
 
 // Tipi e costanti
@@ -14,11 +14,6 @@ export const HTTP_STATUS = {
   BAD_REQUEST: 400,
   INTERNAL_SERVER_ERROR: 500,
 };
-
-interface JwtPayload {
-  readonly address: string;
-  readonly uuid: string;
-}
 
 export interface ApiResponse {
   message: string;
@@ -44,20 +39,37 @@ export function createErrorResponse(
   return NextResponse.json({ message: error.message }, { status });
 }
 
-export function validateJwt(token: string | null): {
-  payload: JwtPayload;
-  token: string;
-} {
+export async function verifyConfirmationToken(
+  token: string | null,
+): Promise<string> {
   if (!token) {
     throw new ApiError("Missing JWT token", HTTP_STATUS.BAD_REQUEST);
   }
 
+  const secret = process.env.JWT_KEY;
+  if (!secret) {
+    throw new Error("Missing JWT_KEY for newsletter confirmation");
+  }
+
   try {
-    const payload = jwtDecode<JwtPayload>(token);
-    return { payload, token };
+    const {
+      payload: { uuid },
+    } = await jwtVerify(token, new TextEncoder().encode(secret), {
+      algorithms: ["HS256"],
+      requiredClaims: ["exp"],
+    });
+    if (typeof uuid !== "string" || !uuid) {
+      throw new ApiError("Invalid JWT token", HTTP_STATUS.BAD_REQUEST);
+    }
+    return uuid;
   } catch (error) {
-    console.error("Invalid JWT token format", error);
-    throw new ApiError("Invalid JWT token format");
+    if (error instanceof errors.JOSEError) {
+      throw new ApiError(
+        "Invalid or expired JWT token",
+        HTTP_STATUS.BAD_REQUEST,
+      );
+    }
+    throw error;
   }
 }
 

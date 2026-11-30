@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
-import {
-  ApiResponse,
-  ApiError,
-  validateJwt,
-  createErrorResponse,
-} from "../lib";
+import { type NextRequest, NextResponse } from "next/server";
 import { salesforceClient } from "../../salesforce/auth";
+import {
+  ApiError,
+  type ApiResponse,
+  createErrorResponse,
+  verifyConfirmationToken,
+} from "../lib";
 
 // GET /api/newsletter/confirm?jwt=<...>
 
@@ -17,9 +17,7 @@ export async function GET(
 ): Promise<NextResponse<ApiResponse>> {
   try {
     const jwtToken = request.nextUrl.searchParams.get("jwt");
-    const {
-      payload: { uuid },
-    } = validateJwt(jwtToken);
+    const uuid = await verifyConfirmationToken(jwtToken);
 
     await salesforceClient.login(
       process.env.SF_WEBHOOK_USERNAME ?? "",
