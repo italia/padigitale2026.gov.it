@@ -57,8 +57,5 @@
     "classnames": "2.5.1",
     "sass": "1.108.2",
     "typescript": "7.0.2"
-  },
-  "volta": {
-    "node": "26.13.1"
   }
 }

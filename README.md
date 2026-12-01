@@ -27,8 +27,8 @@ Questo è il repository del progetto PA Digitale 2026, un'applicazione web svilu
 
 ## Prerequisiti
 
-- [🌐 Bun](https://bun.sh/) (raccomandato)
-- Node.js 24 (per eseguire gli script con Node.js e per Lighthouse CI)
+- [🌐 Bun](https://bun.sh/)
+- Node.js 26 (opzionale: se non è installato, `bun run` esegue tutti gli script con Bun)
 
 ## Installazione
 
@@ -57,7 +57,7 @@ Per avviare il server di sviluppo con Bun (consigliato):
 bun --bun run dev
 ```
 
-Per utilizzare Node.js invece di Bun:
+Per utilizzare Node.js invece di Bun (se installato):
 
 ```bash
 bun run dev

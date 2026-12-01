@@ -19,7 +19,6 @@
           packages = [
             pkgs.biome
             pkgs.bun
-            pkgs.nodejs_24
           ];
         };
         formatter = pkgs.alejandra;
