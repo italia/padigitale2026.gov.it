@@ -22,6 +22,7 @@
     "@socialgouv/matomo-next": "1.14.2",
     "algoliasearch": "5.65.0",
     "bootstrap-italia": "2.18.3",
+    "classnames": "2.5.1",
     "dataviz-components": "0.3.21",
     "datocms-structured-text-to-plain-text": "6.0.0",
     "design-react-kit": "5.11.0",
@@ -54,7 +55,6 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "classnames": "2.5.1",
     "sass": "1.108.2",
     "typescript": "7.0.2"
   }
