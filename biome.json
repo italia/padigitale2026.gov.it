@@ -7,12 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": [
-      "**",
-      "!dist",
-      "!graphql/generated.ts",
-      "!public/assets/matomo.js"
-    ]
+    "includes": ["**", "!dist", "!graphql/generated.ts"]
   },
   "formatter": {
     "indentStyle": "space"

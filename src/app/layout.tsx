@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Lora, Roboto_Mono, Titillium_Web } from "next/font/google";
-import Image from "next/image";
-import Script from "next/script";
 
 import "./globals.scss";
 
@@ -61,6 +59,7 @@ import {
 import AgentforceMessaging from "@/src/components/AgentforceMessaging";
 import Footer from "@/src/components/footer";
 import Header from "@/src/components/header";
+import WebAnalyticsItalia from "@/src/components/WebAnalyticsItalia";
 import { PagesProvider } from "@/src/contexts/PagesContext";
 
 export const metadata: Metadata = {
@@ -113,39 +112,7 @@ export default async function RootLayout({
           <Footer props={footerProps} />
         </PagesProvider>
         <AgentforceMessaging />
-
-        {/* Script Matomo */}
-        <Script
-          id="matomo-tracking"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              var _paq = window._paq = window._paq || [];
-              _paq.push(['trackPageView']);
-              _paq.push(['enableLinkTracking']);
-              (function() {
-                var u = 'https://ingestion.webanalytics.italia.it/';
-                _paq.push(['setTrackerUrl', u+'matomo.php']);
-                _paq.push(['setSiteId', ${process.env.NEXT_PUBLIC_MATOMO_SITE_ID || "2020"}]);
-                var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-                g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-              })();
-            `,
-          }}
-        />
-
-        {/* Noscript fallback */}
-        <noscript>
-          <Image
-            src={`https://ingestion.webanalytics.italia.it/matomo.php?idsite=${encodeURIComponent(process.env.NEXT_PUBLIC_MATOMO_SITE_ID || "R9pxNNv0Xm")}&rec=1&url=https://padigitale2026.gov.it/`}
-            width={1}
-            height={1}
-            unoptimized
-            loading="eager"
-            style={{ border: 0 }}
-            alt="tracker"
-          />
-        </noscript>
+        <WebAnalyticsItalia />
       </body>
     </html>
   );
