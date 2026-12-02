@@ -45,15 +45,19 @@ export function TableListFaq({
     return null;
   };
 
+  const rowClasses = {
+    "py-0": isNestedSupportSubsection,
+    "py-2": !isNestedSupportSubsection,
+    "m-0": noPadding,
+  };
+
   return (
-    <div
+    <section
       className={cn("container-xxl", {
         "my-5 px-md-4": !noPadding,
         "px-0": noPadding,
         "mt-4": isNestedSupportSubsection,
       })}
-      role="region"
-      // aria-labelledby={`${id}-title`}
     >
       {title && (
         <div className={cn("row", { "m-0": noPadding })}>
@@ -70,33 +74,27 @@ export function TableListFaq({
           </TitleTag>
         </div>
       )}
-      <div
-        role={hasQuestions ? "list" : undefined}
-        aria-label={hasQuestions ? "Lista domande frequenti" : undefined}
-        className={cn("row", {
-          "py-0": isNestedSupportSubsection,
-          "py-2": !isNestedSupportSubsection,
-          "m-0": noPadding,
-        })}
-      >
-        {!hasQuestions ? (
+      {!hasQuestions ? (
+        <div className={cn("row", rowClasses)}>
           <div
-            role="region"
             className={cn("col-12", {
               "text-center": alignment === "center",
               "px-0": noPadding,
             })}
-            aria-label="Nessuna domanda frequente disponibile"
           >
             <p>Non ci sono domande frequenti al momento.</p>
           </div>
-        ) : (
-          questionsRef.map((item, idx) => {
+        </div>
+      ) : (
+        <ul
+          aria-label="Lista domande frequenti"
+          className={cn("row list-unstyled list-inherit-type mb-0", rowClasses)}
+        >
+          {questionsRef.map((item, idx) => {
             if (!item) return null;
 
             return (
-              <div
-                role="listitem"
+              <li
                 className={cn("col-12", { "px-0": noPadding })}
                 key={`faq-item-${item.id || idx}`}
                 data-beneficiari={item.beneficiari
@@ -177,11 +175,11 @@ export function TableListFaq({
                     </Link>
                   </div>
                 </div>
-              </div>
+              </li>
             );
-          })
-        )}
-      </div>
-    </div>
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

@@ -48,7 +48,13 @@ interface FaqHit extends BaseHit {
   };
 }
 
-function SearchInput({ inputPlaceholder }: { inputPlaceholder: string }) {
+function SearchInput({
+  inputPlaceholder,
+  onFocus,
+}: {
+  inputPlaceholder: string;
+  onFocus: () => void;
+}) {
   const { query, refine } = useSearchBox();
   const { status } = useInstantSearch();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -67,6 +73,7 @@ function SearchInput({ inputPlaceholder }: { inputPlaceholder: string }) {
         innerRef={inputRef}
         value={query}
         onChange={(e) => refine(e.target.value)}
+        onFocus={onFocus}
       />
       {status === "loading" && (
         <div className={cn("position-absolute", "bottom-0", "end-0")}>
@@ -84,80 +91,84 @@ function SearchResults({ isFocused }: { isFocused: boolean }) {
   if (!isFocused || !query || query.length < 3) return null;
 
   return (
-    <div role="list" aria-label="Lista domande frequenti" className={cn("p-4")}>
+    <div className={cn("p-4")}>
       {!results.items.length && (
         <p className={cn("mb-3")}>
           <b>{`Nessun risultato trovato per "${query}".`}</b> <br />
           Prova a usare parole chiave diverse per la ricerca.
         </p>
       )}
-      {results.items.map((item, idx) => {
-        if (!item) return null;
+      <ul
+        aria-label="Lista domande frequenti"
+        className="list-unstyled list-inherit-type mb-0"
+      >
+        {results.items.map((item, idx) => {
+          if (!item) return null;
 
-        return (
-          <div
-            role="listitem"
-            className={cn("col-12 px-0")}
-            key={`faq-item-${item.id || idx}`}
-          >
-            <div className="row border-bottom m-0 p-0 py-2 w-100">
-              <div className="col ps-0">
-                <Link
-                  prefetch={false}
-                  className="d-flex justify-content-between align-items-center text-decoration-none"
-                  href={`/${item.slug}`}
-                  title={item.title || ""}
-                  key={`faq-link-${item.id || idx}`}
-                  aria-label={`Vai alla domanda: ${item.title}`}
-                >
-                  <div>
-                    <h3
-                      className="fw-bold text-decoration-underline mb-1 lh-base"
-                      style={{ fontSize: "1.125rem" }}
-                    >
-                      {item?._highlightResult?.title?.value ? (
-                        <Highlight hit={item} attribute="title" />
-                      ) : (
-                        item.title
-                      )}
-                    </h3>
+          return (
+            <li
+              className={cn("col-12 px-0")}
+              key={`faq-item-${item.id || idx}`}
+            >
+              <div className="row border-bottom m-0 p-0 py-2 w-100">
+                <div className="col ps-0">
+                  <Link
+                    prefetch={false}
+                    className="d-flex justify-content-between align-items-center text-decoration-none"
+                    href={`/${item.slug}`}
+                    title={item.title || ""}
+                    key={`faq-link-${item.id || idx}`}
+                    aria-label={`Vai alla domanda: ${item.title}`}
+                  >
+                    <div>
+                      <h3
+                        className="fw-bold text-decoration-underline mb-1 lh-base"
+                        style={{ fontSize: "1.125rem" }}
+                      >
+                        {item?._highlightResult?.title?.value ? (
+                          <Highlight hit={item} attribute="title" />
+                        ) : (
+                          item.title
+                        )}
+                      </h3>
 
-                    <div className="text-muted">
-                      {item?._highlightResult?.content ? (
-                        <Highlight
-                          hit={withMatchedValuesOnly(item, "content")}
-                          attribute="content"
-                          separator=" "
-                        />
-                      ) : (
-                        item.content
+                      <div className="text-muted">
+                        {item?._highlightResult?.content ? (
+                          <Highlight
+                            hit={withMatchedValuesOnly(item, "content")}
+                            attribute="content"
+                            separator=" "
+                          />
+                        ) : (
+                          item.content
+                        )}
+                      </div>
+
+                      {item.category && (
+                        <div className="text-secondary text-decoration-none text-transform-uppercase fw-semibold">
+                          <span className="visually-hidden">Categoria: </span>
+                          {item.category.label}
+                        </div>
                       )}
                     </div>
-
-                    {item.category && (
-                      <div className="text-secondary text-decoration-none text-transform-uppercase fw-semibold">
-                        <span className="visually-hidden">Categoria: </span>
-                        {item.category.label}
-                      </div>
-                    )}
-                  </div>
-                  <div className="d-flex align-items-center">
-                    <Icon
-                      className="my-0"
-                      color="primary"
-                      icon="it-chevron-right"
-                      size="sm"
-                      aria-hidden="true"
-                      title="Freccia a destra"
-                      padding
-                    />
-                  </div>
-                </Link>
+                    <div className="d-flex align-items-center">
+                      <Icon
+                        className="my-0"
+                        color="primary"
+                        icon="it-chevron-right"
+                        size="sm"
+                        aria-hidden="true"
+                        title="Freccia a destra"
+                        padding
+                      />
+                    </div>
+                  </Link>
+                </div>
               </div>
-            </div>
-          </div>
-        );
-      })}
+            </li>
+          );
+        })}
+      </ul>
       {results.items.length > 0 && (
         <div className="d-flex align-items-center mt-4">
           <Link
@@ -219,15 +230,12 @@ export function InstantSearchFaq({ props }: { props: InstantSearchFaqRecord }) {
               indexName={algoliaIndexName}
             >
               <Configure filters="content_type:faq" />
-              <div
-                ref={containerRef}
-                className={"container-xxl px-md-4 my-5"}
-                onFocus={() => setIsFocused(true)}
-              >
+              <div ref={containerRef} className={"container-xxl px-md-4 my-5"}>
                 <div className={"row"}>
                   <div className={cn("col-12 col-md-7 p-0")}>
                     <SearchInput
                       inputPlaceholder={inputPlaceholder || "Cerca..."}
+                      onFocus={() => setIsFocused(true)}
                     />
                   </div>
                 </div>

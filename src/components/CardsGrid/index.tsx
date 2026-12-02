@@ -406,7 +406,7 @@ export function CardsGrid({
                 colClasses = "col-12 col-lg-3";
               }
               return (
-                <div className={"row"} role="region" aria-label="Lista avvisi">
+                <section className={"row"} aria-label="Lista avvisi">
                   {announcements.map((announcement) => {
                     return (
                       <div
@@ -435,7 +435,7 @@ export function CardsGrid({
                       </div>
                     );
                   })}
-                </div>
+                </section>
               );
             })()) ||
             (__typename === "CardsGridAnnouncementRecord" &&
@@ -508,7 +508,7 @@ export function CardsGrid({
                 colClasses = "col-12 col-lg-3";
               }
               return (
-                <div className={"row"} role="region" aria-label="Lista risorse">
+                <section className={"row"} aria-label="Lista risorse">
                   {resources.map((resource) => {
                     return (
                       <div
@@ -522,7 +522,7 @@ export function CardsGrid({
                       </div>
                     );
                   })}
-                </div>
+                </section>
               );
             })()) ||
             ""}
@@ -542,15 +542,13 @@ export function CardsGrid({
               }
 
               return (
-                <div
-                  className={"row h-100"}
-                  role={"list"}
+                <ul
+                  className={"row h-100 list-unstyled list-inherit-type mb-0"}
                   aria-label="Lista notizie"
                 >
                   {news.map((record) => {
                     return (
-                      <div
-                        role={"listitem"}
+                      <li
                         key={record.id}
                         className={`${colClasses} pt-4 d-flex flex-column justify-content-stretch`}
                       >
@@ -565,10 +563,10 @@ export function CardsGrid({
                           props={record}
                           parentId={id}
                         />
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               );
             })()) ||
             ""}
@@ -592,12 +590,12 @@ export function CardsGrid({
 
               return (
                 <>
-                  <div
-                    role="region"
-                    aria-label="Lista notizie"
-                    aria-live="polite"
-                  >
-                    <Row role={"list"} className={"h-100"}>
+                  <section aria-label="Lista notizie" aria-live="polite">
+                    <ul
+                      className={
+                        "row h-100 list-unstyled list-inherit-type mb-0"
+                      }
+                    >
                       {news.map((newsRecord: NewsRecord, idx) => {
                         const startIndex = (currentPage - 1) * itemsPerPage;
                         const endIndex = currentPage * itemsPerPage;
@@ -607,8 +605,7 @@ export function CardsGrid({
                           return null;
 
                         return (
-                          <div
-                            role={"listitem"}
+                          <li
                             key={newsRecord.id}
                             className={`${colClasses} pt-4 d-flex flex-column justify-content-stretch`}
                           >
@@ -623,11 +620,11 @@ export function CardsGrid({
                               props={newsRecord}
                               parentId={id}
                             />
-                          </div>
+                          </li>
                         );
                       })}
-                    </Row>
-                  </div>
+                    </ul>
+                  </section>
 
                   {news.length > itemsPerPage && (
                     <Col
@@ -729,11 +726,7 @@ export function CardsGrid({
               }
 
               return (
-                <div
-                  className={"row h-100"}
-                  role="region"
-                  aria-label="Lista contenuti"
-                >
+                <section className={"row h-100"} aria-label="Lista contenuti">
                   {cards.map((card, idx) => {
                     if (card.__typename === "CardGenericRecord") {
                       return (
@@ -797,7 +790,7 @@ export function CardsGrid({
                     }
                     return null;
                   })}
-                </div>
+                </section>
               );
             })()) ||
             ""}
@@ -815,11 +808,7 @@ export function CardsGrid({
               }
 
               return (
-                <div
-                  className={"row h-100"}
-                  role="region"
-                  aria-label="Lista linee guida"
-                >
+                <section className={"row h-100"} aria-label="Lista linee guida">
                   {guidelines.map((card) => {
                     const props = {
                       __typename: "CardAttachmentRecord" as const,
@@ -844,7 +833,7 @@ export function CardsGrid({
                       </div>
                     );
                   })}
-                </div>
+                </section>
               );
             })()) ||
             ""}

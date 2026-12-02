@@ -69,6 +69,7 @@ export function StepperAccordion({
                 </h3>
                 {/* Bottone per espandere/collassare la sezione, con gestione tastiera */}
                 <button
+                  type="button"
                   ref={(el) => {
                     headerButtonRefs.current[idx] = el;
                   }}
@@ -154,6 +155,7 @@ export function StepperAccordion({
       </div>
       {(!layout || layout !== "exploded") && (
         <button
+          type="button"
           aria-expanded={collapseElementOpen.length > 0}
           aria-controls={allIndexes
             .map((itemid) => `content${itemid}`)

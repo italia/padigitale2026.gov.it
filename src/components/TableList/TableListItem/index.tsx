@@ -28,7 +28,7 @@ export function TableListItem({ props }: { props: TableListItemRecord }) {
   };
 
   return (
-    <div role="listitem" className="row border-bottom m-0 p-0 py-3 w-100">
+    <div className="row border-bottom m-0 p-0 py-3 w-100">
       {date && (
         <div className="col-12 col-sm-2 ps-0">
           <span className="visually-hidden">Data: </span>

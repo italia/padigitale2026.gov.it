@@ -135,3 +135,10 @@ body:has(.back-to-top.back-to-top-show) {
     }
   }
 }
+
+// Bootstrap Italia sets paragraph-like typography on every ul/ol. Use this on
+// semantic lists that replace generic containers to keep the inherited type.
+.list-inherit-type {
+  font-size: inherit;
+  line-height: inherit;
+}

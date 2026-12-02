@@ -107,7 +107,7 @@ export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
                 {transcriptionLabel}
               </button>
             </h2>
-            <div
+            <section
               id={`transcription-${id}`}
               className={`accordion-collapse collapse ${
                 isAccordionOpen ? "show" : ""
@@ -115,7 +115,7 @@ export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
               aria-labelledby={`transcription-head-${id}`}
             >
               <div className="accordion-body">{transcription}</div>
-            </div>
+            </section>
           </div>
         </div>
       )}
@@ -129,14 +129,14 @@ export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
         <div className="acceptoverlay acceptoverlay-primary fade show">
           <div className="acceptoverlay-inner">
             <div className="acceptoverlay-icon">
-              <svg className="icon icon-xl">
+              <svg className="icon icon-xl" aria-hidden="true">
                 <use href="/bootstrap-italia/dist/svg/sprites.svg#it-video"></use>
               </svg>
             </div>
             <p>
               Accetta i cookie di YouTube per vedere il video. Puoi gestire le
               preferenze nella{" "}
-              <a href="#" className="text-white">
+              <a href="/informativa-privacy" className="text-white">
                 cookie policy
               </a>
               .

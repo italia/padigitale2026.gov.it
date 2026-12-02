@@ -158,7 +158,6 @@ export function LayoutSidebarFilter({
         </div>
         <div
           className="col-12 col-lg-8 it-page-sections-container"
-          role="main"
           aria-live="polite"
         >
           {!hasVisibleContent && value !== "" && (

@@ -28,23 +28,6 @@
   },
   "overrides": [
     {
-      "includes": ["src/**"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "noNoninteractiveElementToInteractiveRole": "warn",
-            "noRedundantRoles": "warn",
-            "noStaticElementInteractions": "warn",
-            "noSvgWithoutTitle": "warn",
-            "useAriaPropsSupportedByRole": "warn",
-            "useButtonType": "warn",
-            "useSemanticElements": "warn",
-            "useValidAnchor": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/components/StepperAccordion/index.module.scss"],
       "linter": {
         "rules": {

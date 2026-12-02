@@ -254,7 +254,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
   }
 
   return (
-    <div
+    <section
       className={cn("wrapper", "container-xxl px-md-4 py-5 my-5 mx-auto")}
       aria-labelledby={id}
     >
@@ -526,7 +526,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
           </Form>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

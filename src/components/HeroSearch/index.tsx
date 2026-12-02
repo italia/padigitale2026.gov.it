@@ -232,11 +232,10 @@ function SearchInput({
         </div>
       )}
       {suggestion && showSuggestions && (
-        <div
+        <section
           id="search-suggestions"
           className={cn("position-relative w-100")}
           style={{ zIndex: 1 }}
-          role="region"
           aria-label="Suggerimenti di ricerca"
         >
           <div className={cn("position-absolute top-0 start-0 w-100 bg-white")}>
@@ -245,7 +244,7 @@ function SearchInput({
               onSuggestionClick={handleSuggestionClick}
             />
           </div>
-        </div>
+        </section>
       )}
       {query && (
         <Button
@@ -429,10 +428,12 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
               ricerca.
             </p>
           )}
-          <div role="list" aria-label="Risultati di ricerca">
+          <ul
+            aria-label="Risultati di ricerca"
+            className="list-unstyled list-inherit-type mb-0"
+          >
             {currentHits?.map((hit) => (
-              <div
-                role="listitem"
+              <li
                 className="row border-bottom m-0 p-0 py-2 w-100"
                 key={hit.objectID}
                 data-content-type={hit.content_type}
@@ -500,9 +501,9 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                     </div>
                   </Link>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
           {totalPages > 1 && (
             <div className="d-flex justify-content-center mt-4">
               <Pager aria-label="Naviga tra le pagine dei risultati">

@@ -14,24 +14,8 @@ export function SearchSuggestion({
 }) {
   const { title, items, id } = props;
 
-  const handleClick = (e: React.MouseEvent, term: string) => {
-    e.preventDefault();
-    onSuggestionClick(term);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent, term: string) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      onSuggestionClick(term);
-    }
-  };
-
   return (
-    <div
-      className={cn("wrapper", "container-xxl px-md-4 py-4 px-3")}
-      role="region"
-      // aria-labelledby={title ? `${id}-title` : undefined}
-    >
+    <div className={cn("wrapper", "container-xxl px-md-4 py-4 px-3")}>
       {title && (
         <p id={`${id}-title`} className={cn("fw-bold")}>
           {title}
@@ -39,7 +23,6 @@ export function SearchSuggestion({
       )}
 
       <ul
-        role="listbox"
         aria-label={
           title
             ? `Suggerimenti di ricerca: ${title}`
@@ -48,37 +31,29 @@ export function SearchSuggestion({
         className={cn("list-unstyled", "p-0 m-0")}
       >
         {items.map((item) => (
-          <li
-            key={item.id}
-            role="option"
-            aria-selected="false"
-            className={cn(
-              "d-flex align-items-center gap-3 px-2 py-3 border-bottom",
-              "focus-within:bg-light focus-within:outline-none",
-            )}
-            tabIndex={0}
-            onClick={(e) => handleClick(e, item.keyword || "")}
-            onKeyDown={(e) => handleKeyDown(e, item.keyword || "")}
-            onFocus={(e) => {
-              e.currentTarget.setAttribute("aria-selected", "true");
-            }}
-            onBlur={(e) => {
-              e.currentTarget.setAttribute("aria-selected", "false");
-            }}
-          >
-            <Icon
-              icon="it-search"
-              color="primary"
-              size="sm"
-              aria-hidden="true"
-            />
-            <span
+          <li key={item.id} className={cn("border-bottom")}>
+            <button
+              type="button"
               className={cn(
-                "fw-semibold text-primary text-decoration-underline",
+                "suggestion",
+                "d-flex align-items-center gap-3 w-100 px-2 py-3 border-0 bg-transparent text-start",
               )}
+              onClick={() => onSuggestionClick(item.keyword || "")}
             >
-              {item.keyword}
-            </span>
+              <Icon
+                icon="it-search"
+                color="primary"
+                size="sm"
+                aria-hidden="true"
+              />
+              <span
+                className={cn(
+                  "fw-semibold text-primary text-decoration-underline",
+                )}
+              >
+                {item.keyword}
+              </span>
+            </button>
           </li>
         ))}
       </ul>

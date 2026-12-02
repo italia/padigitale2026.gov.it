@@ -142,7 +142,6 @@ export function NavScroll({
     <nav
       className="navbar it-navscroll-wrapper navbar-expand-lg it-bottom-navscroll it-right-side"
       ref={navRef}
-      role="navigation"
       aria-label="Navigazione contenuti"
     >
       <button
@@ -173,7 +172,10 @@ export function NavScroll({
       </div>
       <div className="navbar-collapsable" id="navbarNav">
         <div className="overlay fade"></div>
-        <a className="it-back-button" href="#" role="button">
+        <button
+          type="button"
+          className="it-back-button w-100 border-0 text-start text-primary"
+        >
           <Icon
             className="icon icon-sm icon-primary align-top"
             color="primary"
@@ -182,7 +184,7 @@ export function NavScroll({
             title="Indietro"
           />
           <span>Indietro</span>
-        </a>
+        </button>
         <div className="menu-wrapper">
           <div className="link-list-wrapper">
             {title && <h3>{title}</h3>}
@@ -196,9 +198,7 @@ export function NavScroll({
                 style={{ width: "0%" }}
               ></div>
             </div>
-            <div role={"navigation"} aria-label={"Navigazione contenuti"}>
-              {renderNavList(navItems, subsections)}
-            </div>
+            <div>{renderNavList(navItems, subsections)}</div>
           </div>
         </div>
       </div>

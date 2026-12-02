@@ -51,30 +51,24 @@ export function LayoutSidebar({
             )}
           </div>
         </div>
-        <div
-          className="col-12 col-lg-8 it-page-sections-container"
-          role="main"
-          aria-label="Contenuto principale"
-        >
+        <div className="col-12 col-lg-8 it-page-sections-container">
           {content.map((item) => (
             <Fragment key={item.id}>
               {item.__typename === "RichTextRecord" && (
-                <div
+                <section
                   className="row it-page-section pb-4"
                   id={item.anchorId || undefined}
-                  role="region"
                   aria-label={
                     item.anchorId ? `Sezione ${item.anchorId}` : undefined
                   }
                 >
                   <RichText props={item} />
-                </div>
+                </section>
               )}
               {item.__typename === "StepperRecord" && (
-                <div
+                <section
                   className="row it-page-section"
                   id={item?.anchorId || undefined}
-                  role="region"
                   aria-label={
                     item?.anchorId ? `Sezione ${item.anchorId}` : undefined
                   }
@@ -82,7 +76,7 @@ export function LayoutSidebar({
                   <Col>
                     <StepperAccordion props={item} />
                   </Col>
-                </div>
+                </section>
               )}
             </Fragment>
           ))}

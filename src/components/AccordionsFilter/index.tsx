@@ -349,57 +349,65 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                     }
                   >
                     {item.resources && (
-                      <div className={"row"} role="list">
-                        {item.resources.map((resource) => {
-                          // Mostra solo le risorse che corrispondono al beneficiario selezionato (se presente)
-                          if (
-                            selectedBeneficiario !== "" &&
-                            selectedMisura === "" &&
-                            !resource.entiBeneficiari?.some(
-                              (b) =>
-                                createSlug(b.label || "") ===
-                                selectedBeneficiario,
-                            )
-                          ) {
-                            return null;
-                          }
-                          return (
-                            <div
-                              key={resource.id}
-                              className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
-                              data-beneficiari={resource.entiBeneficiari
-                                ?.map((b) =>
-                                  b.label
-                                    ?.toLowerCase()
-                                    .replace(/à/g, "a")
-                                    .replace(/è/g, "e")
-                                    .replace(/ì/g, "i")
-                                    .replace(/ò/g, "o")
-                                    .replace(/ù/g, "u")
-                                    .replace(/[^a-z0-9]+/g, "-")
-                                    .replace(/(^-|-$)/g, ""),
-                                )
-                                .join(" ")}
-                              role="listitem"
-                            >
-                              <CardResource TitleTag={"h3"} props={resource} />
-                            </div>
-                          );
-                        })}
+                      <>
+                        <ul
+                          className={"row list-unstyled list-inherit-type mb-0"}
+                        >
+                          {item.resources.map((resource) => {
+                            // Mostra solo le risorse che corrispondono al beneficiario selezionato (se presente)
+                            if (
+                              selectedBeneficiario !== "" &&
+                              selectedMisura === "" &&
+                              !resource.entiBeneficiari?.some(
+                                (b) =>
+                                  createSlug(b.label || "") ===
+                                  selectedBeneficiario,
+                              )
+                            ) {
+                              return null;
+                            }
+                            return (
+                              <li
+                                key={resource.id}
+                                className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
+                                data-beneficiari={resource.entiBeneficiari
+                                  ?.map((b) =>
+                                    b.label
+                                      ?.toLowerCase()
+                                      .replace(/à/g, "a")
+                                      .replace(/è/g, "e")
+                                      .replace(/ì/g, "i")
+                                      .replace(/ò/g, "o")
+                                      .replace(/ù/g, "u")
+                                      .replace(/[^a-z0-9]+/g, "-")
+                                      .replace(/(^-|-$)/g, ""),
+                                  )
+                                  .join(" ")}
+                              >
+                                <CardResource
+                                  TitleTag={"h3"}
+                                  props={resource}
+                                />
+                              </li>
+                            );
+                          })}
+                        </ul>
                         {!visibleCards[
                           createSlug(item.titleMisura?.slug ?? index.toString())
                         ] && (
-                          <div
-                            className="col-12 py-1"
-                            role="status"
-                            aria-live="polite"
-                          >
-                            <p className="h5 text-muted">
-                              Nessun risultato trovato con i filtri attuali
-                            </p>
+                          <div className="row">
+                            <div
+                              className="col-12 py-1"
+                              role="status"
+                              aria-live="polite"
+                            >
+                              <p className="h5 text-muted">
+                                Nessun risultato trovato con i filtri attuali
+                              </p>
+                            </div>
                           </div>
                         )}
-                      </div>
+                      </>
                     )}
                   </AccordionBody>
                 </AccordionItem>

@@ -40,11 +40,7 @@ export function TableList({
   };
 
   return (
-    <div
-      className={cn("container-xxl px-md-4", { "my-5": !noPadding })}
-      role="region"
-      // aria-labelledby={title ? `${id}-title` : undefined}
-    >
+    <section className={cn("container-xxl px-md-4", { "my-5": !noPadding })}>
       <div className={cn("row py-4")}>
         {title && (
           <h2
@@ -58,11 +54,7 @@ export function TableList({
         )}
 
         {showTableHead && items[0].__typename !== "TableListLinkItemRecord" && (
-          <div
-            className="row mx-0 d-none d-sm-flex"
-            role="rowgroup"
-            aria-hidden="true"
-          >
+          <div className="row mx-0 d-none d-sm-flex" aria-hidden="true">
             <div className="col-12 col-sm-2 ps-0 border-bottom-sm border-2 py-4">
               <span className="h6 text-secondary">Data</span>
             </div>
@@ -72,30 +64,31 @@ export function TableList({
           </div>
         )}
 
-        <div
-          role="list"
-          aria-label={title ? `Lista ${title}` : "Lista elementi"}
-          className={cn("col-12", { "px-0": noPadding })}
-        >
-          {items.map((item) => (
-            <div
-              // TableListLinkItemFragment intentionally omits `id`: querying it
-              // pushes AllFaqs over DatoCMS's max query complexity (10M).
-              // Use the nested LinkRecord id as the stable key instead.
-              key={
-                item.__typename === "TableListItemRecord"
-                  ? item.id
-                  : item.link?.id
-              }
-            >
-              {item.__typename === "TableListItemRecord" && (
-                <TableListItem props={item} />
-              )}
-              {item.__typename === "TableListLinkItemRecord" && (
-                <TableListLinkItem props={item} />
-              )}
-            </div>
-          ))}
+        <div className={cn("col-12", { "px-0": noPadding })}>
+          <ul
+            aria-label={title ? `Lista ${title}` : "Lista elementi"}
+            className="list-unstyled list-inherit-type mb-0"
+          >
+            {items.map((item) => (
+              <li
+                // TableListLinkItemFragment intentionally omits `id`: querying it
+                // pushes AllFaqs over DatoCMS's max query complexity (10M).
+                // Use the nested LinkRecord id as the stable key instead.
+                key={
+                  item.__typename === "TableListItemRecord"
+                    ? item.id
+                    : item.link?.id
+                }
+              >
+                {item.__typename === "TableListItemRecord" && (
+                  <TableListItem props={item} />
+                )}
+                {item.__typename === "TableListLinkItemRecord" && (
+                  <TableListLinkItem props={item} />
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {button && (
@@ -128,6 +121,6 @@ export function TableList({
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }

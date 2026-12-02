@@ -117,12 +117,11 @@ export function TableListUpdates({
   };
 
   return (
-    <div
+    <section
       id={id}
       className={cn("pb-5", {
         "container-xxl px-md-4 container-fluid": !hasSidebar,
       })}
-      role="region"
       aria-labelledby={`${id}-title`}
     >
       <Row className="pt-4">
@@ -155,12 +154,8 @@ export function TableListUpdates({
                   </Col>
                 </Row>
               )}
-              <div
-                role="region"
-                aria-label="Lista aggiornamenti"
-                aria-live="polite"
-              >
-                <div role="list">
+              <section aria-label="Lista aggiornamenti" aria-live="polite">
+                <ul className="list-unstyled list-inherit-type mb-0">
                   {(updates as UpdateRecord[]).map(
                     (update: UpdateRecord, itemIndex) => {
                       const {
@@ -181,9 +176,8 @@ export function TableListUpdates({
                       if (shouldHide) return null;
 
                       return (
-                        <div
+                        <li
                           key={updateId}
-                          role="listitem"
                           className="row border-bottom m-0 p-0 py-3 w-100 flex-nowrap"
                         >
                           {customUpdateDate && (
@@ -242,12 +236,12 @@ export function TableListUpdates({
                               })()}
                             </div>
                           </div>
-                        </div>
+                        </li>
                       );
                     },
                   )}
-                </div>
-              </div>
+                </ul>
+              </section>
             </div>
           </div>
           {!showLastItems && updates?.length > itemsPerPage && (
@@ -338,6 +332,6 @@ export function TableListUpdates({
           </Col>
         </Row>
       )}
-    </div>
+    </section>
   );
 }

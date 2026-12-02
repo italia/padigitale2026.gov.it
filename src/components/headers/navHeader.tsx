@@ -72,13 +72,7 @@ export default function NavHeader({
           width: 100%;
         }
       `}</style>
-      <Header
-        theme={openNav ? "light" : theme}
-        type="navbar"
-        className="px-0"
-        role="navigation"
-        aria-label="Navigazione principale"
-      >
+      <Header theme={openNav ? "light" : theme} type="navbar" className="px-0">
         <div className="it-header-navbar-wrapper theme-light-desk">
           <div className="container-xxl px-md-4">
             <div className="row">
@@ -103,11 +97,7 @@ export default function NavHeader({
                     navbar
                     onOverlayClick={() => setOpenNav(false)}
                   >
-                    <div
-                      className="menu-wrapper"
-                      role="navigation"
-                      aria-label="Menu principale"
-                    >
+                    <div className="menu-wrapper">
                       <Nav
                         navbar
                         aria-label="Menu principale"
