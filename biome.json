@@ -45,16 +45,6 @@
       }
     },
     {
-      "includes": ["public/**/*.svg"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "noSvgWithoutTitle": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/components/StepperAccordion/index.module.scss"],
       "linter": {
         "rules": {
