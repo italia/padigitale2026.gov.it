@@ -152,7 +152,7 @@ export function CardsGrid({
     }
 
     const page = parseInt(params.get(`${id}-page`) || "1");
-    return isNaN(page) ? 1 : page;
+    return Number.isNaN(page) ? 1 : page;
   }, [id]);
 
   // Effect: Update current page from hash after mount
@@ -301,7 +301,7 @@ export function CardsGrid({
   }
 
   if (__typename === "CardsGridNewsRecord") {
-    if (typeof props.news !== "undefined" && props.news.length) {
+    if (props.news?.length) {
       news = props.news as NewsRecord[];
     }
 
@@ -326,7 +326,7 @@ export function CardsGrid({
   }
 
   if (__typename === "CardsGridGuidelineRecord") {
-    if (typeof props.guidelines !== "undefined" && props.guidelines.length) {
+    if (props.guidelines?.length) {
       guidelines = props.guidelines as GuidelineRecord[];
     }
 
@@ -527,8 +527,7 @@ export function CardsGrid({
             })()) ||
             ""}
 
-          {(news &&
-            news.length &&
+          {(news?.length &&
             (!newsSelection || newsSelection !== "paginated") &&
             (() => {
               if (columns === 1) {
@@ -571,8 +570,7 @@ export function CardsGrid({
             })()) ||
             ""}
 
-          {(news &&
-            news.length &&
+          {(news?.length &&
             newsSelection &&
             newsSelection === "paginated" &&
             (() => {

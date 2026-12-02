@@ -45,9 +45,14 @@ export async function POST(request: Request) {
   try {
     let record = {};
     const data: WebhookPayload = await request.json();
+    const entityId = data.entity.id;
+
+    if (!entityId) {
+      throw Error("Payload del webhook privo dell'id dell'entità");
+    }
 
     const entity = (await guidelineWithOption(
-      data.entity.id!,
+      entityId,
       false,
     )) as GuidelineQuery;
     const entity_content = entity.guideline;

@@ -47,7 +47,7 @@ export async function POST(
 
     const secret = new TextEncoder().encode(process.env.JWT_KEY ?? "");
 
-    const iat = Math.floor(new Date().getTime() / 1000);
+    const iat = Math.floor(Date.now() / 1000);
 
     const jwt = await new SignJWT({
       exp: iat + 7 * 24 * 60 * 60,

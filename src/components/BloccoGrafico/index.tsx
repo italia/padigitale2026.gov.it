@@ -179,7 +179,7 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
           )}
           {subtitle && <p className={"col-12"}>{subtitle}</p>}
 
-          {chartData && chartData.data && chartData.data.length > 0 && (
+          {chartData?.data && chartData.data.length > 0 && (
             <div className="mx-auto position-relative">
               {isClient ? (
                 <>

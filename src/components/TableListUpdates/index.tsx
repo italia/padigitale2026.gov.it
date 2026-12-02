@@ -36,7 +36,7 @@ export function TableListUpdates({
     const hash = window?.location.hash?.substring(1);
     const params = new URLSearchParams(hash);
     const page = parseInt(params.get(`${id}-page`) || "1");
-    return isNaN(page) ? 1 : page;
+    return Number.isNaN(page) ? 1 : page;
   }, [id]);
 
   // Effect: Update current page from hash after mount
@@ -85,14 +85,13 @@ export function TableListUpdates({
     }
   }
 
-  const filtersIds: string[] =
-    filterByInstitute && filterByInstitute.length
-      ? filterByInstitute.map((i) => i.id)
-      : [];
+  const filtersIds: string[] = filterByInstitute?.length
+    ? filterByInstitute.map((i) => i.id)
+    : [];
   if (filtersIds.length) {
     updates = updates.filter((update) => {
       let found = false;
-      if (update.beneficiari && update.beneficiari.length) {
+      if (update.beneficiari?.length) {
         update.beneficiari.forEach((b) => {
           if (filtersIds.includes(b.id)) {
             found = true;

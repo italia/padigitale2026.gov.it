@@ -25,8 +25,14 @@ export async function POST(request: Request) {
 
     switch (content_type) {
       case "update": {
+        const entityId = data.entity.id;
+
+        if (!entityId) {
+          throw Error("Payload del webhook privo dell'id dell'entità");
+        }
+
         const { update: entity_content } = await updateWithOption(
-          data.entity.id!,
+          entityId,
           false,
         );
 

@@ -115,15 +115,13 @@ export async function getAvvisi(
 
     // Filtra per beneficiari se specificati
     if (beneficiari && beneficiari.length > 0) {
-      avvisi = avvisi.filter(
-        (avviso) =>
-          avviso.beneficiari &&
-          avviso.beneficiari.some((b: string) =>
-            beneficiari.some(
-              (beneficiario) =>
-                b.trim().toLowerCase() === beneficiario.trim().toLowerCase(),
-            ),
+      avvisi = avvisi.filter((avviso) =>
+        avviso.beneficiari?.some((b: string) =>
+          beneficiari.some(
+            (beneficiario) =>
+              b.trim().toLowerCase() === beneficiario.trim().toLowerCase(),
           ),
+        ),
       );
     }
 
