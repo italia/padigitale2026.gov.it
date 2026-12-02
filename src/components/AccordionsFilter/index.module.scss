@@ -1,24 +1,31 @@
 // .wrapper {}
+
+// Bootstrap Italia styles the button through `.accordion-header
+// .accordion-button` selectors, including :hover and :not(.collapsed) variants,
+// whose specificity is higher than this module class.
 .custom-accordion-header {
+  // biome-ignore-start lint/complexity/noImportantStyles: must win over Bootstrap Italia's more specific accordion selectors
   border: none !important;
   font-size: 32px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
   padding-inline: 0 !important;
-  margin-block: 16px !important;
   color: var(--color-text-secondary, #2f475e) !important;
+  // biome-ignore-end lint/complexity/noImportantStyles: must win over Bootstrap Italia's more specific accordion selectors
+  margin-block: 16px;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 
   &:hover {
-    text-decoration: underline !important;
+    // Bootstrap Italia's `text-decoration: underline` shorthand on :hover
+    // would reset the thickness to auto.
+    // biome-ignore lint/complexity/noImportantStyles: must win over Bootstrap Italia's more specific :hover selector
     text-decoration-thickness: 1px !important;
-    text-underline-offset: 4px !important;
   }
 
   &::before {
-    color: #06c !important;
+    color: #06c;
   }
 }
 

@@ -8,6 +8,14 @@ import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
+// SRCImage sets width, height and max-width inline; unset them so that the
+// CSS module controls the image size without !important.
+const heroImageStyle = {
+  width: undefined,
+  height: undefined,
+  maxWidth: undefined,
+};
+
 const getButtonHref = (button: HeroRecord["button"]) => {
   // href link > cms page
   if (button?.href) {
@@ -148,6 +156,7 @@ export function Hero({ props }: { props: HeroRecord }) {
               <SRCImage
                 data={image?.responsiveImage}
                 imgClassName={cn("hero-image")}
+                imgStyle={heroImageStyle}
                 priority
                 usePlaceholder
                 sizes="(max-width: 384px) 100vw, (max-width: 496px) 50vw, 50vw"

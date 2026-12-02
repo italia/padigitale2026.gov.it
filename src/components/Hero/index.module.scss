@@ -29,11 +29,12 @@
 
   .hero-image {
     width: 100%;
-    max-width: none !important;
+    height: auto;
+    max-width: none;
 
     @include mb(lg) {
-      height: 100% !important;
-      width: auto !important;
+      height: 100%;
+      width: auto;
       object-fit: cover;
       object-position: center right;
       position: absolute;

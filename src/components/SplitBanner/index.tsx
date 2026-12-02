@@ -7,6 +7,14 @@ import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
+// SRCImage sets width, height and max-width inline; unset them so that the
+// CSS module controls the image size without !important.
+const heroImageStyle = {
+  width: undefined,
+  height: undefined,
+  maxWidth: undefined,
+};
+
 const getButtonHref = (button: SplitBannerRecord["button"]) => {
   // href link > cms page
   if (button?.href) {
@@ -112,6 +120,7 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
               <SRCImage
                 data={image?.responsiveImage}
                 imgClassName={cn("hero-image")}
+                imgStyle={heroImageStyle}
                 usePlaceholder
                 sizes="(max-width: 384px) 100vw, (max-width: 496px) 50vw, 50vw"
               />

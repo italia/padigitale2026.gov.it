@@ -74,14 +74,17 @@ $utilities: (
         responsive: true,
       )
     ),
+  // Preserve the existing secondary text color for labels and chart captions.
+  "color": (
+    property: color,
+    class: text,
+    values: (
+      "secondary": $secondary,
+    ),
+  ),
 );
 
 @import "bootstrap-italia/src/scss/base/utilities/api";
-
-// Preserve the existing secondary text color for labels and chart captions.
-.text-secondary {
-  color: $secondary !important;
-}
 
 // Preserve the timeline heading spacing when the legacy card variable is unset.
 .it-timeline-wrapper .card-title {
@@ -106,12 +109,12 @@ $utilities: (
 
 // accessibility custom rules
 .skiplinks a.visually-hidden-focusable > span {
-  border-color: #000 !important;
+  border-color: #000;
   box-shadow:
     0 0 0 2px #fff,
-    0 0 0 5px #000 !important;
-  outline: 3px solid rgba(0, 0, 0, 0) !important;
-  outline-offset: 3px !important;
+    0 0 0 5px #000;
+  outline: 3px solid rgba(0, 0, 0, 0);
+  outline-offset: 3px;
 }
 
 // fix input group z-index issue with label text
