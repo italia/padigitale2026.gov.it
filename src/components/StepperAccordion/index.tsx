@@ -117,11 +117,7 @@ export function StepperAccordion({
                 )}
               </button>
             </div>
-            {(!layout || layout !== "exploded") && (
-              <>
-                <br />
-              </>
-            )}
+            {(!layout || layout !== "exploded") && <br />}
             <AccordionBody
               role="region"
               id={`content${stepperStepRecord.id}`}

@@ -124,6 +124,7 @@ export function LayoutSidebarFilter({
             aria-label="Seleziona un beneficiario per filtrare i contenuti"
             aria-describedby="filter-description"
           >
+            {/* biome-ignore lint/complexity/noUselessFragments: design-react-kit Select accepts a single ReactElement child */}
             <>
               <option value="">Tutti i beneficiari</option>
               {enteBeneficiarios.allEnteBeneficiarios.map((ente) => (

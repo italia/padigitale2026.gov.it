@@ -172,11 +172,9 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
         })}
       >
         <div className={cn("", { "py-4": title || subtitle })}>
-          {titleBig ? (
-            <>{title && <h2 className={"col-12 mb-3 h2"}>{title}</h2>}</>
-          ) : (
-            <>{title && <h3 className={"col-12 mb-3 h3"}>{title}</h3>}</>
-          )}
+          {titleBig
+            ? title && <h2 className={"col-12 mb-3 h2"}>{title}</h2>
+            : title && <h3 className={"col-12 mb-3 h3"}>{title}</h3>}
           {subtitle && <p className={"col-12"}>{subtitle}</p>}
 
           {chartData?.data && chartData.data.length > 0 && (
@@ -205,42 +203,40 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
             </div>
           )}
 
-          {kpi && kpi.length > 0 && (
-            <>
-              {isClient ? (
-                <div className="container px-0">
-                  <div className="row">
-                    {kpi.map((item) => {
-                      // Mappatura manuale camelCase -> snake_case
-                      const mappedItem = {
-                        ...item,
-                        value_prefix: item.valuePrefix,
-                        value_suffix: item.valueSuffix,
-                        show_flow: item.showFlow,
-                        flow_value: item.flowValue,
-                        flow_direction: item.flowDirection,
-                        flow_detail: item.flowDetail,
-                        footer_text: item.footerText,
-                      };
-                      return (
-                        <div className="col" key={item.id}>
-                          <KpiItem data={mappedItem as KpiItemType} />
-                        </div>
-                      );
-                    })}
-                  </div>
+          {kpi &&
+            kpi.length > 0 &&
+            (isClient ? (
+              <div className="container px-0">
+                <div className="row">
+                  {kpi.map((item) => {
+                    // Mappatura manuale camelCase -> snake_case
+                    const mappedItem = {
+                      ...item,
+                      value_prefix: item.valuePrefix,
+                      value_suffix: item.valueSuffix,
+                      show_flow: item.showFlow,
+                      flow_value: item.flowValue,
+                      flow_direction: item.flowDirection,
+                      flow_detail: item.flowDetail,
+                      footer_text: item.footerText,
+                    };
+                    return (
+                      <div className="col" key={item.id}>
+                        <KpiItem data={mappedItem as KpiItemType} />
+                      </div>
+                    );
+                  })}
                 </div>
-              ) : (
-                <div
-                  style={{ height: "300px" }}
-                  className="d-flex align-items-center justify-content-center"
-                >
-                  <Spinner active small />
-                  <span className="visually-hidden">Caricamento...</span>
-                </div>
-              )}
-            </>
-          )}
+              </div>
+            ) : (
+              <div
+                style={{ height: "300px" }}
+                className="d-flex align-items-center justify-content-center"
+              >
+                <Spinner active small />
+                <span className="visually-hidden">Caricamento...</span>
+              </div>
+            ))}
 
           {button && (
             <div className="text-center">

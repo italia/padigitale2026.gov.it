@@ -26,7 +26,7 @@ const ERROR_RESPONSE = Response.json(
 export async function POST(request: Request) {
   try {
     const data = await request.json();
-    const slug = data["item"]["attributes"]["slug"];
+    const slug = data.item.attributes.slug;
 
     if (!slug) {
       return ERROR_RESPONSE;

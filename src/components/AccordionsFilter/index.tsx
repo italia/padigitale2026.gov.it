@@ -224,6 +224,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
             aria-label="Seleziona una misura per filtrare i contenuti"
             aria-describedby="misura-description"
           >
+            {/* biome-ignore lint/complexity/noUselessFragments: design-react-kit Select accepts a single ReactElement child */}
             <>
               <option value="">Tutte le misure</option>
               {misuras.allMisuras
@@ -267,6 +268,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
             aria-label="Seleziona un beneficiario per filtrare i contenuti"
             aria-describedby="beneficiario-description"
           >
+            {/* biome-ignore lint/complexity/noUselessFragments: design-react-kit Select accepts a single ReactElement child */}
             <>
               <option value="">Tutti i beneficiari</option>
               {enteBeneficiarios.allEnteBeneficiarios.map((ente) => (

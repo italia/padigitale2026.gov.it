@@ -35,7 +35,7 @@ export function TableListUpdates({
   const getPageFromHash = useCallback(() => {
     const hash = window?.location.hash?.substring(1);
     const params = new URLSearchParams(hash);
-    const page = parseInt(params.get(`${id}-page`) || "1");
+    const page = parseInt(params.get(`${id}-page`) || "1", 10);
     return Number.isNaN(page) ? 1 : page;
   }, [id]);
 

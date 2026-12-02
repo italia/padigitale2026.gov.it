@@ -78,8 +78,8 @@ export async function indexEntity(
   // Accumulatore che conterrà tutto il contenuto testuale da indicizzare
   let content: string = "";
 
-  algoliaDocument["title"] = entity_content?.title || "";
-  algoliaDocument["slug"] = entity_content?.slug || "";
+  algoliaDocument.title = entity_content?.title || "";
+  algoliaDocument.slug = entity_content?.slug || "";
 
   // Loop che scorre tutti i componenti e ne estrae solo le parti da indicizzare
   entity_content?.body.forEach((el) => {
@@ -139,7 +139,7 @@ export async function indexEntity(
   });
 
   // Il contenuto testuale viene compresso e spezzettato in chunk.
-  algoliaDocument["content"] = splitStringToChunks(
+  algoliaDocument.content = splitStringToChunks(
     compressText(content),
     CHUNK_MAX_LENGTH,
   );

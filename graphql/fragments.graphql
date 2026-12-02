@@ -37,7 +37,6 @@ fragment ButtonFragment on ButtonRecord {
       _updatedAt
       title
       slug
-      id
     }
     ... on ResourceRecord {
       __typename
@@ -130,7 +129,6 @@ fragment LinkFragment on LinkRecord {
       _updatedAt
       title
       slug
-      id
     }
     ... on ResourceRecord {
       __typename

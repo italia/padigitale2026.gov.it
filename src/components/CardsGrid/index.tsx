@@ -114,7 +114,7 @@ export function CardsGrid({
     sectionFields &&
     typeof sectionFields.columns !== "undefined"
   ) {
-    columns = parseInt(sectionFields.columns as string);
+    columns = parseInt(sectionFields.columns as string, 10);
   }
 
   let backgroundColor = null;
@@ -151,7 +151,7 @@ export function CardsGrid({
       return null;
     }
 
-    const page = parseInt(params.get(`${id}-page`) || "1");
+    const page = parseInt(params.get(`${id}-page`) || "1", 10);
     return Number.isNaN(page) ? 1 : page;
   }, [id]);
 

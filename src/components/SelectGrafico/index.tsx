@@ -45,11 +45,9 @@ export function SelectGrafico({ props }: { props: SelectGraficoRecord }) {
     >
       <div className={cn("container-xxl px-md-4 py-4")}>
         <div className="py-4">
-          {titleBig ? (
-            <>{title && <h2 className={"col-12 mb-3 h2"}>{title}</h2>}</>
-          ) : (
-            <>{title && <h3 className={"col-12 mb-3 h3"}>{title}</h3>}</>
-          )}
+          {titleBig
+            ? title && <h2 className={"col-12 mb-3 h2"}>{title}</h2>
+            : title && <h3 className={"col-12 mb-3 h3"}>{title}</h3>}
           {subtitle && <p className={"col-12"}>{subtitle}</p>}
         </div>
 

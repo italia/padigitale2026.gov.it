@@ -108,6 +108,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
             aria-label="Seleziona un beneficiario per filtrare i contenuti"
             aria-describedby="beneficiario-description"
           >
+            {/* biome-ignore lint/complexity/noUselessFragments: design-react-kit Select accepts a single ReactElement child */}
             <>
               <option value="">Tutti i beneficiari</option>
               {enteBeneficiarios.allEnteBeneficiarios.map((ente) => (
@@ -141,6 +142,7 @@ export function CardsListFilter({ props }: { props: CardsListFilterRecord }) {
             aria-label="Seleziona un promotore per filtrare i contenuti"
             aria-describedby="promotore-description"
           >
+            {/* biome-ignore lint/complexity/noUselessFragments: design-react-kit Select accepts a single ReactElement child */}
             <>
               <option value="">Tutti gli enti promotori</option>
               {entePromotores.allEntePromotores.map((ente) => (
