@@ -211,10 +211,9 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
                 <div className="container px-0">
                   <div className="row">
                     {kpi.map((item) => {
-                      // Mappatura manuale camelCase -> snake_case per backgroundColor
+                      // Mappatura manuale camelCase -> snake_case
                       const mappedItem = {
                         ...item,
-                        background_color: item.backgroundColor,
                         value_prefix: item.valuePrefix,
                         value_suffix: item.valueSuffix,
                         show_flow: item.showFlow,
@@ -224,10 +223,7 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
                         footer_text: item.footerText,
                       };
                       return (
-                        <div
-                          className={cn("kpi-item-style", "col")}
-                          key={item.id}
-                        >
+                        <div className="col" key={item.id}>
                           <KpiItem data={mappedItem as KpiItemType} />
                         </div>
                       );
