@@ -21,6 +21,7 @@ import {
 } from "react";
 import {
   Configure,
+  Highlight,
   InstantSearch,
   useHits,
   useInstantSearch,
@@ -34,6 +35,7 @@ import type {
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { SearchSuggestion } from "@/src/components/SearchSuggestion";
 import { useViewport } from "@/src/hooks/useViewport";
+import { withMatchedValuesOnly } from "@/src/lib/algolia";
 
 // Algolia configuration
 const algoliaAppId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID;
@@ -52,13 +54,6 @@ import Link from "next/link";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
-
-interface HighlightResult {
-  value: string;
-  matchLevel: string;
-  matchedWords: string[];
-  fullyHighlighted?: boolean;
-}
 
 /**
  * SearchInput component that handles the search functionality
@@ -463,29 +458,25 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                       <h3
                         className="fw-bold text-decoration-underline mb-1 lh-base"
                         style={{ fontSize: "1.125rem" }}
-                        dangerouslySetInnerHTML={{
-                          __html: hit?._highlightResult.title.value
-                            ? hit?._highlightResult.title.value
-                            : hit.title,
-                        }}
-                      />
+                      >
+                        {hit?._highlightResult.title.value ? (
+                          <Highlight hit={hit} attribute="title" />
+                        ) : (
+                          hit.title
+                        )}
+                      </h3>
 
-                      <div
-                        className="text-muted"
-                        dangerouslySetInnerHTML={{
-                          __html: hit?._highlightResult.content
-                            ? Array.isArray(hit._highlightResult.content)
-                              ? hit._highlightResult.content
-                                  .filter(
-                                    (item: HighlightResult) =>
-                                      item.matchedWords.length > 0,
-                                  )
-                                  .map((item: HighlightResult) => item.value)
-                                  .join(" ")
-                              : hit._highlightResult.content.value
-                            : hit.content,
-                        }}
-                      />
+                      <div className="text-muted">
+                        {hit?._highlightResult.content ? (
+                          <Highlight
+                            hit={withMatchedValuesOnly(hit, "content")}
+                            attribute="content"
+                            separator=" "
+                          />
+                        ) : (
+                          hit.content
+                        )}
+                      </div>
 
                       {hit.content_type && (
                         <div className="text-secondary fw-semibold text-uppercase">

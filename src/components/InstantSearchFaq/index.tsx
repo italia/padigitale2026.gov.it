@@ -2,16 +2,18 @@
 
 import { liteClient as algoliasearch } from "algoliasearch/lite";
 import { Col, Container, Icon, Input, Row, Section } from "design-react-kit";
-import type { BaseHit } from "instantsearch.js";
+import type { BaseHit, HitAttributeHighlightResult } from "instantsearch.js";
 import Link from "next/link";
 import {
   Configure,
+  Highlight,
   InstantSearch,
   useHits,
   useInstantSearch,
   useSearchBox,
 } from "react-instantsearch";
 import type { InstantSearchFaqRecord } from "@/graphql/generated";
+import { withMatchedValuesOnly } from "@/src/lib/algolia";
 
 // Algolia configuration
 const algoliaAppId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID;
@@ -30,13 +32,6 @@ import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
 
-interface HighlightResult {
-  value: string;
-  matchLevel: string;
-  matchedWords: string[];
-  fullyHighlighted?: boolean;
-}
-
 interface FaqHit extends BaseHit {
   id?: string;
   title: string;
@@ -49,7 +44,7 @@ interface FaqHit extends BaseHit {
     title?: {
       value: string;
     };
-    content?: HighlightResult | HighlightResult[];
+    content?: HitAttributeHighlightResult | HitAttributeHighlightResult[];
   };
 }
 
@@ -119,28 +114,25 @@ function SearchResults({ isFocused }: { isFocused: boolean }) {
                     <h3
                       className="fw-bold text-decoration-underline mb-1 lh-base"
                       style={{ fontSize: "1.125rem" }}
-                      dangerouslySetInnerHTML={{
-                        __html:
-                          item?._highlightResult?.title?.value || item.title,
-                      }}
-                    />
+                    >
+                      {item?._highlightResult?.title?.value ? (
+                        <Highlight hit={item} attribute="title" />
+                      ) : (
+                        item.title
+                      )}
+                    </h3>
 
-                    <div
-                      className="text-muted"
-                      dangerouslySetInnerHTML={{
-                        __html: item?._highlightResult?.content
-                          ? Array.isArray(item._highlightResult.content)
-                            ? item._highlightResult.content
-                                .filter(
-                                  (item: HighlightResult) =>
-                                    item.matchedWords.length > 0,
-                                )
-                                .map((item: HighlightResult) => item.value)
-                                .join(" ")
-                            : item._highlightResult.content.value
-                          : item.content || "",
-                      }}
-                    />
+                    <div className="text-muted">
+                      {item?._highlightResult?.content ? (
+                        <Highlight
+                          hit={withMatchedValuesOnly(item, "content")}
+                          attribute="content"
+                          separator=" "
+                        />
+                      ) : (
+                        item.content
+                      )}
+                    </div>
 
                     {item.category && (
                       <div className="text-secondary text-decoration-none text-transform-uppercase fw-semibold">

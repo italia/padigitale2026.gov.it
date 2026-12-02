@@ -1,5 +1,6 @@
 import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
+import Image from "next/image";
 import Link from "next/link";
 import type { ElementType } from "react";
 import type { CardGenericRecord } from "@/graphql/generated";
@@ -71,10 +72,16 @@ export function CardGeneric({
           )}
         >
           {iconBeforeTitle && (
-            <div
-              className={cn("d-inline-block me-3", "title_icon")}
-              dangerouslySetInnerHTML={{ __html: iconBeforeTitle }}
-            />
+            <div className={cn("d-inline-block me-3", "title_icon")}>
+              {/* Rendered as an image so that CMS-provided SVG markup cannot run scripts */}
+              <Image
+                src={`data:image/svg+xml,${encodeURIComponent(iconBeforeTitle)}`}
+                alt=""
+                width={40}
+                height={40}
+                unoptimized
+              />
+            </div>
           )}
           {(href || cmsPage?.slug) && (
             <Link
