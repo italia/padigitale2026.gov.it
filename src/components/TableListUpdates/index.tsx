@@ -264,18 +264,17 @@ export function TableListUpdates({
                       <Icon aria-hidden icon="it-chevron-left" />
                     </PaginationLink>
                   </PaginationItem>
-                  {Array.from({
-                    length: Math.ceil(updates.length / itemsPerPage),
-                  }).map((_, pageIndex) => (
-                    <PaginationItem key={pageIndex}>
+                  {Array.from(
+                    { length: Math.ceil(updates.length / itemsPerPage) },
+                    (_, i) => i + 1,
+                  ).map((page) => (
+                    <PaginationItem key={page}>
                       <PaginationLink
-                        aria-current={
-                          currentPage === pageIndex + 1 ? "page" : undefined
-                        }
-                        aria-label={`Vai alla pagina ${pageIndex + 1}`}
-                        href={createPageURL(pageIndex + 1)}
+                        aria-current={currentPage === page ? "page" : undefined}
+                        aria-label={`Vai alla pagina ${page}`}
+                        href={createPageURL(page)}
                       >
-                        {pageIndex + 1}
+                        {page}
                       </PaginationLink>
                     </PaginationItem>
                   ))}

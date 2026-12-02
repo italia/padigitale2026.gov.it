@@ -108,12 +108,7 @@ export function HeroWithData({ props }: { props: HeroWithDataProps }) {
                 <div className={cn("text-secondary h6")}>
                   <div className="fw-normal h6">Beneficiari</div>
                   <p className="fw-semibold h6 mb-0">
-                    {beneficiari.map((ente, idx) => (
-                      <span key={idx}>
-                        {ente.label}
-                        {idx < beneficiari.length - 1 && ", "}
-                      </span>
-                    ))}
+                    {beneficiari.map((ente) => ente.label).join(", ")}
                   </p>
                 </div>
               )}

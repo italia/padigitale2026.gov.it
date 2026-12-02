@@ -33,7 +33,7 @@ type NavSubsections = Record<string, NavSubsection[]>;
 const renderNavList = (items: DASTNode[], subsections: NavSubsections) => {
   return (
     <ul className="link-list">
-      {items.map((item, index) => {
+      {items.map((item) => {
         if (item.type === "listItem") {
           const linkItem = item.children?.find(
             (child) =>
@@ -52,7 +52,7 @@ const renderNavList = (items: DASTNode[], subsections: NavSubsections) => {
 
             if (text && url) {
               return (
-                <li key={index} className="nav-item">
+                <li key={url} className="nav-item">
                   <a className="nav-link" href={url}>
                     <span>{text}</span>
                   </a>

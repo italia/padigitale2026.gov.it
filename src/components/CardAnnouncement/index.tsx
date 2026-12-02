@@ -22,6 +22,7 @@ export enum CardAnnouncementLayout {
 
 export type CardAnnouncementRecord = {
   __typename?: "CardAnnouncementRecord";
+  id: string;
   badge?: string;
   istituto?: string;
   beneficiari?: string;

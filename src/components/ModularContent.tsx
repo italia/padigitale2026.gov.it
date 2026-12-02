@@ -131,126 +131,146 @@ export function ModularContent({
           }}
         />
       )}
-      {page?.body.map((el, idx) => {
+      {page?.body.map((el) => {
         switch (el.__typename) {
           case "HeroRecord":
-            return <Hero key={idx} props={el as HeroRecord} />;
+            return <Hero key={el.id} props={el as HeroRecord} />;
           case "SplitBannerRecord":
-            return <SplitBanner key={idx} props={el as SplitBannerRecord} />;
+            return <SplitBanner key={el.id} props={el as SplitBannerRecord} />;
           case "BannerRecord":
-            return <Banner key={idx} props={el as BannerRecord} />;
+            return <Banner key={el.id} props={el as BannerRecord} />;
           case "RichTextSectionRecord":
             return (
               <RichTextSection
-                key={idx}
+                key={el.id}
                 props={el as RichTextSectionFragmentFragment}
               />
             );
           case "VideoPlayerRecord":
-            return <VideoPlayer key={idx} props={el as VideoPlayerRecord} />;
+            return <VideoPlayer key={el.id} props={el as VideoPlayerRecord} />;
           case "CardsGridGenericRecord":
-            return <CardsGrid key={idx} props={el as CardsGridGenericRecord} />;
+            return (
+              <CardsGrid key={el.id} props={el as CardsGridGenericRecord} />
+            );
           case "CardsGridAttachmentRecord":
             return (
-              <CardsGrid key={idx} props={el as CardsGridAttachmentRecord} />
+              <CardsGrid key={el.id} props={el as CardsGridAttachmentRecord} />
             );
           case "CardsGridServiceRecord":
-            return <CardsGrid key={idx} props={el as CardsGridServiceRecord} />;
+            return (
+              <CardsGrid key={el.id} props={el as CardsGridServiceRecord} />
+            );
           case "CardsGridResourceRecord":
             return (
-              <CardsGrid key={idx} props={el as CardsGridResourceRecord} />
+              <CardsGrid key={el.id} props={el as CardsGridResourceRecord} />
             );
           case "CardsGridAnnouncementRecord":
             return (
-              <CardsGrid key={idx} props={el as CardsGridAnnouncementRecord} />
+              <CardsGrid
+                key={el.id}
+                props={el as CardsGridAnnouncementRecord}
+              />
             );
           case "CardsGridNewsRecord":
-            return <CardsGrid key={idx} props={el as CardsGridNewsRecord} />;
+            return <CardsGrid key={el.id} props={el as CardsGridNewsRecord} />;
           case "CardsGridGuidelineRecord":
             return (
-              <CardsGrid key={idx} props={el as CardsGridGuidelineRecord} />
+              <CardsGrid key={el.id} props={el as CardsGridGuidelineRecord} />
             );
           case "CardsGridImageRecord":
             return (
               <CardsGridImages
-                key={idx}
+                key={el.id}
                 props={el as CardsGridImagesFragmentFragment}
               />
             );
           case "LayoutSidebarRecord":
             return (
               <LayoutSidebar
-                key={idx}
+                key={el.id}
                 props={el as LayoutSidebarFragmentFragment}
               />
             );
           case "LayoutSidebarFilterRecord":
             return (
               <LayoutSidebarFilter
-                key={idx}
+                key={el.id}
                 props={el as LayoutSidebarFilterFragmentFragment}
               />
             );
           case "TableListRecord":
-            return <TableList key={idx} props={el as TableListRecord} />;
+            return <TableList key={el.id} props={el as TableListRecord} />;
           case "TableListFaqRecord":
-            return <TableListFaq key={idx} props={el as TableListFaqRecord} />;
+            return (
+              <TableListFaq key={el.id} props={el as TableListFaqRecord} />
+            );
           case "AccordionsFilterRecord":
             return (
               <AccordionsFilter
-                key={idx}
+                key={el.id}
                 props={el as AccordionsFilterRecord}
               />
             );
           case "TableListUpdateRecord":
             return (
-              <TableListUpdates key={idx} props={el as TableListUpdateRecord} />
+              <TableListUpdates
+                key={el.id}
+                props={el as TableListUpdateRecord}
+              />
             );
           case "CardsListFilterRecord":
             return (
-              <CardsListFilter key={idx} props={el as CardsListFilterRecord} />
+              <CardsListFilter
+                key={el.id}
+                props={el as CardsListFilterRecord}
+              />
             );
           case "HeroSearchRecord":
-            return <HeroSearch key={idx} props={el as HeroSearchRecord} />;
+            return <HeroSearch key={el.id} props={el as HeroSearchRecord} />;
           case "InstantSearchFaqRecord":
             return (
               <InstantSearchFaq
-                key={idx}
+                key={el.id}
                 props={el as InstantSearchFaqRecord}
               />
             );
           case "BloccoGraficoRecord":
             return (
-              <BloccoGrafico key={idx} props={el as BloccoGraficoRecord} />
+              <BloccoGrafico key={el.id} props={el as BloccoGraficoRecord} />
             );
           case "SelectGraficoRecord":
             return (
-              <SelectGrafico key={idx} props={el as SelectGraficoRecord} />
+              <SelectGrafico key={el.id} props={el as SelectGraficoRecord} />
             );
           case "TabsWrapRecord":
-            return <TabsWrap key={idx} props={el as TabsWrapRecord} />;
+            return <TabsWrap key={el.id} props={el as TabsWrapRecord} />;
           case "FormNewsletterRecord":
             return (
-              <FormNewsletter key={idx} props={el as FormNewsletterRecord} />
+              <FormNewsletter key={el.id} props={el as FormNewsletterRecord} />
             );
           case "FormToRecord":
-            return <FormTo key={idx} props={el as FormToRecord} />;
+            return <FormTo key={el.id} props={el as FormToRecord} />;
           case "FormAssistanceRecord":
             return (
-              <FormAssistenza key={idx} props={el as FormAssistanceRecord} />
+              <FormAssistenza key={el.id} props={el as FormAssistanceRecord} />
             );
           case "ImageTextColumnRecord":
             return (
-              <ImageTextColumn key={idx} props={el as ImageTextColumnRecord} />
+              <ImageTextColumn
+                key={el.id}
+                props={el as ImageTextColumnRecord}
+              />
             );
           case "TextColumnRecord":
-            return <TextColumn key={idx} props={el as TextColumnRecord} />;
+            return <TextColumn key={el.id} props={el as TextColumnRecord} />;
           case "TextBicolumnRecord":
-            return <TextBicolumn key={idx} props={el as TextBicolumnRecord} />;
+            return (
+              <TextBicolumn key={el.id} props={el as TextBicolumnRecord} />
+            );
           case "TimelineRecord":
-            return <Timeline key={idx} props={el as TimelineRecord} />;
+            return <Timeline key={el.id} props={el as TimelineRecord} />;
           case "ImmagineRecord":
-            return <Immagine key={idx} props={el as ImmagineRecord} />;
+            return <Immagine key={el.id} props={el as ImmagineRecord} />;
           default:
             return null;
         }

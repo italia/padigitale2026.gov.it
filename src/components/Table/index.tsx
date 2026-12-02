@@ -34,8 +34,8 @@ export function Table({ props }: { props: TableRecord }) {
             <DTable id={id} responsive>
               <thead>
                 <tr>
-                  {tableData.columns.map((column: string, index: number) => (
-                    <th key={index} scope="col">
+                  {tableData.columns.map((column: string) => (
+                    <th key={column} scope="col">
                       {column}
                     </th>
                   ))}
@@ -44,15 +44,16 @@ export function Table({ props }: { props: TableRecord }) {
               <tbody>
                 {tableData.data.map(
                   (row: Record<string, string>, rowIndex: number) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: static CMS rows have no stable id and are never reordered
                     <tr key={rowIndex}>
                       {tableData.columns.map(
                         (column: string, colIndex: number) =>
                           colIndex === 0 ? (
-                            <th key={colIndex} scope="row">
+                            <th key={column} scope="row">
                               {row[column] || ""}
                             </th>
                           ) : (
-                            <td key={colIndex}>{row[column] || ""}</td>
+                            <td key={column}>{row[column] || ""}</td>
                           ),
                       )}
                     </tr>

@@ -56,8 +56,8 @@ export function LayoutSidebar({
           role="main"
           aria-label="Contenuto principale"
         >
-          {content.map((item, index) => (
-            <Fragment key={index}>
+          {content.map((item) => (
+            <Fragment key={item.id}>
               {item.__typename === "RichTextRecord" && (
                 <div
                   className="row it-page-section pb-4"

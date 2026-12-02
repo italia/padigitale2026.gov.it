@@ -47,9 +47,9 @@ export function SearchSuggestion({
         }
         className={cn("list-unstyled", "p-0 m-0")}
       >
-        {items.map((item, idx) => (
+        {items.map((item) => (
           <li
-            key={idx}
+            key={item.id}
             role="option"
             aria-selected="false"
             className={cn(

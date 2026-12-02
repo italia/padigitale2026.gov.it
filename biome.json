@@ -45,7 +45,6 @@
             "noSwitchDeclarations": "warn"
           },
           "suspicious": {
-            "noArrayIndexKey": "warn",
             "noDoubleEquals": "warn",
             "useIterableCallbackReturn": "warn"
           }

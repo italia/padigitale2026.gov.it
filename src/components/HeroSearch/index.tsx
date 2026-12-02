@@ -515,17 +515,19 @@ function SearchResults({ selectedFilters }: { selectedFilters: string[] }) {
                     <Icon aria-hidden icon="it-chevron-left" />
                   </PaginationLink>
                 </PaginationItem>
-                {Array.from({ length: totalPages }, (_, i) => (
-                  <PaginationItem key={i}>
-                    <PaginationLink
-                      aria-current={currentPage === i + 1 ? "page" : undefined}
-                      aria-label={`Vai alla pagina ${i + 1}`}
-                      onClick={() => setCurrentPage(i + 1)}
-                    >
-                      {i + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <PaginationItem key={page}>
+                      <PaginationLink
+                        aria-current={currentPage === page ? "page" : undefined}
+                        aria-label={`Vai alla pagina ${page}`}
+                        onClick={() => setCurrentPage(page)}
+                      >
+                        {page}
+                      </PaginationLink>
+                    </PaginationItem>
+                  ),
+                )}
                 <PaginationItem disabled={currentPage >= totalPages}>
                   <PaginationLink
                     onClick={() => setCurrentPage(currentPage + 1)}

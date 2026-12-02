@@ -229,6 +229,7 @@ fragment RichTextContentFragment on RichTextModelContentBlocksField {
 
 fragment RichTextSectionFragment on RichTextSectionRecord {
   __typename
+  id
   alignment
   richTextContent: content {
     value
@@ -243,6 +244,7 @@ fragment RichTextSectionFragment on RichTextSectionRecord {
 
 fragment LayoutSidebarFragment on LayoutSidebarRecord {
   __typename
+  id
   sidebar {
     ...NavScrollFragment
   }
@@ -267,6 +269,7 @@ fragment LayoutSidebarFragment on LayoutSidebarRecord {
 
 fragment LayoutSidebarFilterFragment on LayoutSidebarFilterRecord {
   __typename
+  id
   sidebar {
     ...NavScrollFragment
   }
@@ -319,6 +322,7 @@ fragment NavScrollFragment on NavScrollRecord {
 
 fragment HeroFragment on HeroRecord {
   __typename
+  id
   lightTheme
   hideBreadcrumbs
   title
@@ -410,6 +414,7 @@ fragment BannerFragment on BannerRecord {
 
 fragment TableListItemFragment on TableListItemRecord {
   __typename
+  id
   date
   title
   link {
@@ -812,6 +817,7 @@ fragment CardsListFilterFragment on CardsListFilterRecord {
 
 fragment HeroSearchFragment on HeroSearchRecord {
   __typename
+  id
   hideBreadcrumbs
   title
   description

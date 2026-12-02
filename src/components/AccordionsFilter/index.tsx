@@ -317,7 +317,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
               <Accordion
                 id={createSlug(item.titleMisura?.slug ?? index.toString())}
                 iconLeft
-                key={index}
+                key={item.id}
                 className={cn("border-0")}
               >
                 <AccordionItem>
@@ -350,7 +350,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                   >
                     {item.resources && (
                       <div className={"row"} role="list">
-                        {item.resources.map((resource, idx) => {
+                        {item.resources.map((resource) => {
                           // Mostra solo le risorse che corrispondono al beneficiario selezionato (se presente)
                           if (
                             selectedBeneficiario !== "" &&
@@ -365,7 +365,7 @@ export function AccordionsFilter({ props }: { props: AccordionsFilterRecord }) {
                           }
                           return (
                             <div
-                              key={idx}
+                              key={resource.id}
                               className={`col-12 col-md-6 pt-4 d-flex flex-column justify-content-stretch`}
                               data-beneficiari={resource.entiBeneficiari
                                 ?.map((b) =>

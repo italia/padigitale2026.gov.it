@@ -77,8 +77,17 @@ export function TableList({
           aria-label={title ? `Lista ${title}` : "Lista elementi"}
           className={cn("col-12", { "px-0": noPadding })}
         >
-          {items.map((item, idx) => (
-            <div key={idx}>
+          {items.map((item) => (
+            <div
+              // TableListLinkItemFragment intentionally omits `id`: querying it
+              // pushes AllFaqs over DatoCMS's max query complexity (10M).
+              // Use the nested LinkRecord id as the stable key instead.
+              key={
+                item.__typename === "TableListItemRecord"
+                  ? item.id
+                  : item.link?.id
+              }
+            >
               {item.__typename === "TableListItemRecord" && (
                 <TableListItem props={item} />
               )}

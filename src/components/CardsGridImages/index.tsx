@@ -91,11 +91,11 @@ export function CardsGridImages({
               <Col className={"pt-3"}>
                 <GridList>
                   <GridRow>
-                    {imageBlocks.map((record, idx) => {
+                    {imageBlocks.map((record) => {
                       const cardFragment: CardImageFragmentFragment =
                         record as CardImageFragmentFragment;
                       return (
-                        <Col lg={4} xs={6} key={idx}>
+                        <Col lg={4} xs={6} key={record.id}>
                           <GridItem>
                             {((cardFragment?.href ||
                               cardFragment?.cmsPage?.slug) && (
