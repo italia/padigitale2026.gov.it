@@ -40,10 +40,6 @@
             "useButtonType": "warn",
             "useSemanticElements": "warn",
             "useValidAnchor": "warn"
-          },
-          "suspicious": {
-            "noDoubleEquals": "warn",
-            "useIterableCallbackReturn": "warn"
           }
         }
       }
