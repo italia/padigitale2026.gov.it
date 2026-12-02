@@ -3,29 +3,34 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-// Questo è il file JSON che contiene tutti i redirect
-import redirects from "./faq_redirects.json";
-
-type Redirect = {
-  source: string;
-  destination: string;
-};
+// Every key in faq_redirects.json starts with a section prefix such as "05_".
+// Checking it first avoids loading the map for ordinary in-page anchors.
+const FAQ_FRAGMENT_PATTERN = /^0\d_/;
 
 export default function FragmentRedirect() {
   const router = useRouter();
 
   useEffect(() => {
-    const hash = window.location.hash;
+    const path = window.location.hash.substring(1);
 
-    if (hash) {
-      const path = hash.substring(1);
-
-      redirects.map((element: Redirect) => {
-        if (element.source == path) {
-          router.push(element.destination);
-        }
-      });
+    if (!FAQ_FRAGMENT_PATTERN.test(path)) {
+      return;
     }
+
+    let cancelled = false;
+
+    // Loaded on demand so the map is not part of every page bundle
+    import("./faq_redirects.json").then(({ default: redirects }) => {
+      const redirectMap: Record<string, string> = redirects;
+
+      if (!cancelled && Object.hasOwn(redirectMap, path)) {
+        router.push(redirectMap[path]);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
 
   return null;

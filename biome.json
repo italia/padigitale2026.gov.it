@@ -41,9 +41,6 @@
             "useSemanticElements": "warn",
             "useValidAnchor": "warn"
           },
-          "correctness": {
-            "noSwitchDeclarations": "warn"
-          },
           "suspicious": {
             "noDoubleEquals": "warn",
             "useIterableCallbackReturn": "warn"

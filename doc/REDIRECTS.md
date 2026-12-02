@@ -29,18 +29,17 @@ Link alla [🌐 documentazione ufficiale](https://nextjs.org/docs/app/api-refere
 
 Questo tipo di redirect è basato sui [🌐 fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments) e rende possibile effettuare dei redirect via JavaScript. Questa funzionalità è legata esclusivamente alle FAQ.
 
-I redirect sono definiti nel file `src/components/FragmentRedirect/faq_redirects.json`.
+I redirect sono definiti nel file `src/components/FragmentRedirect/faq_redirects.json`, un oggetto JSON che mappa ogni fragment sul path di destinazione.
 
 Esempio:
 
 ```json
-  {
-    "source": "03_classification-data-services/006_Cosasiintendeperallegareladocumentazioneasupp",
-    "destination": "/supporto/domande-frequenti/classificazione-dati-e-servizi/cosa-intende-allegare-documentazione-supporto-giustifichi"
-  },
+{
+  "03_classification-data-services/006_Cosasiintendeperallegareladocumentazioneasupp": "/supporto/domande-frequenti/classificazione-dati-e-servizi/cosa-intende-allegare-documentazione-supporto-giustifichi"
+}
 ```
 
-`source` indica il fragment che deve essere presente nella URL per scatenare il redirect (il simbolo `#` è omesso). Mentre `destination` è il path verso il quale va fatto il redirect.
+La chiave indica il fragment che deve essere presente nella URL per scatenare il redirect (il simbolo `#` è omesso). Il valore è il path verso il quale va fatto il redirect. Ogni chiave deve essere unica: le chiavi duplicate vengono segnalate da Biome.
 
 In questo esempio, la URL:
 
@@ -53,5 +52,7 @@ effettuerà un redirect via Javascript a:
 Notare che non ha rilevanza il path della URL: l'unica cosa che viene considerata è l'hash fragment.
 
 Il tutto è gestito dal componente `FragmentRedirect` in `src/components/FragmentRedirect/index.tsx` che è incluso in ogni pagina.
+
+Il file dei redirect viene caricato on demand, solo se il fragment inizia con il prefisso di una sezione FAQ (es. `05_`). Le nuove chiavi devono quindi rispettare questo formato, altrimenti il redirect non viene eseguito.
 
 Sebbene sia pensato esplicitamente per le FAQ, questo concetto può essere esteso per qualsiasi altro tipo di contenuto.
