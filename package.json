@@ -28,7 +28,7 @@
     "design-react-kit": "5.11.0",
     "dotenv": "18.0.10",
     "graphql": "17.1.0",
-    "jose": "6.2.18",
+    "jose": "6.2.19",
     "jsforce": "3.13.4",
     "next": "16.4.6",
     "nodemailer": "10.6.2",
