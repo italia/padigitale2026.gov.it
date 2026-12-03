@@ -56,7 +56,7 @@ import {
   getFooter,
   getHeader,
 } from "@/lib/datocms";
-import AgentforceMessaging from "@/src/components/AgentforceMessaging";
+import ChatbotWidget from "@/src/components/ChatbotWidget";
 import Footer from "@/src/components/footer";
 import Header from "@/src/components/header";
 import WebAnalyticsItalia from "@/src/components/WebAnalyticsItalia";
@@ -111,7 +111,7 @@ export default async function RootLayout({
           <main id={"main"}>{children}</main>
           <Footer props={footerProps} />
         </PagesProvider>
-        <AgentforceMessaging />
+        <ChatbotWidget />
         <WebAnalyticsItalia />
       </body>
     </html>
