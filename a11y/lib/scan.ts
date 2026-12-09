@@ -14,13 +14,7 @@ export const AXE_TAGS = [
 
 // Third-party containers/iframes excluded from the analysis.
 const EXCLUDE_SELECTORS = [
-  "#agentforce-embedded-messaging",
-  "#embedded-messaging",
-  ".embedded-messaging",
-  "[class*='embeddedMessaging']",
-  "iframe[src*='salesforce']",
-  "iframe[src*='force.com']",
-  "iframe[src*='my.site.com']",
+  "[data-teseo-widget]",
   "iframe[src*='recaptcha']",
   ".grecaptcha-badge",
   "iframe[src^='https://challenges.cloudflare.com/']",
@@ -31,11 +25,7 @@ const BLOCKED_URL = [
   /^https?:\/\/www\.google\.com\/recaptcha/,
   /^https?:\/\/www\.gstatic\.com\/recaptcha/,
   /^https:\/\/challenges\.cloudflare\.com\//,
-  /^https?:\/\/[^/]*\.salesforce\.com/,
-  /^https?:\/\/[^/]*\.force\.com/,
-  /^https?:\/\/[^/]*\.my\.site\.com/,
-  /^https?:\/\/[^/]*\.salesforce-scrt\.com/,
-  /^https?:\/\/[^/]*sfdc[^/]*/,
+  /^https?:\/\/rag-padigitale2026[^/]*\.innovazione\.gov\.it\//,
 ];
 
 export const REPORTS_DIR = path.resolve(process.cwd(), "reports");

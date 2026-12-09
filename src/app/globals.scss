@@ -122,20 +122,36 @@ $utilities: (
   z-index: 1;
 }
 
-// Keep the Agentforce launcher 16px above the visible Bootstrap Italia BackToTop.
-// Clearance = BackToTop's bottom offset + its height + the gap.
-body:has(.back-to-top.back-to-top-show) {
-  .embeddedMessagingConversationButtonWrapper,
-  .embedded-messaging > .embeddedMessagingFrame.isMinimized {
-    --eswButtonBottom: calc(16px + 40px + 16px);
+// Chatbot launcher (56px, positioned by loader.js from these custom
+// properties, which inherit into its shadow root): it takes the Bootstrap
+// Italia BackToTop slot and moves 16px above it while the BackToTop is shown.
+// Bottom = BackToTop's bottom offset + its height + the gap.
+[data-teseo-widget] {
+  --teseo-launcher-right: 16px;
+  --teseo-launcher-bottom: 16px;
 
-    @include media-breakpoint-up(md) {
-      --eswButtonBottom: calc(16px + 56px + 16px);
-    }
+  @include media-breakpoint-up(xl) {
+    --teseo-launcher-right: 32px;
+    --teseo-launcher-bottom: 32px;
+  }
+}
 
-    @include media-breakpoint-up(xl) {
-      --eswButtonBottom: calc(32px + 56px + 16px);
-    }
+body:has(.back-to-top.back-to-top-show) [data-teseo-widget] {
+  --teseo-launcher-bottom: calc(16px + 40px + 16px);
+
+  @include media-breakpoint-up(md) {
+    --teseo-launcher-bottom: calc(16px + 56px + 16px);
+  }
+
+  @include media-breakpoint-up(xl) {
+    --teseo-launcher-bottom: calc(32px + 56px + 16px);
+  }
+}
+
+// Below md the BackToTop is 40px wide: center it under the launcher.
+body:has([data-teseo-widget]) .back-to-top {
+  @include media-breakpoint-down(md) {
+    right: calc(16px + (56px - 40px) / 2);
   }
 }
 
