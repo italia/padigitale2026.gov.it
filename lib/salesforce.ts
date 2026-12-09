@@ -1,5 +1,5 @@
-import jsforce from "jsforce";
 import { createClient } from "redis";
+import { connectToSalesforce, getSalesforceConfig } from "./salesforce-auth";
 
 export type Sort = "ASC" | "DESC";
 
@@ -33,24 +33,24 @@ export async function getAvvisi(
   useCache: boolean = true,
   cacheTTL: number = 3600,
 ) {
-  if (!process.env.SF_USERNAME || !process.env.SF_PASSWORD) {
-    console.error("SF_USERNAME and SF_PASSWORD, must be defined.");
-    return [];
-  }
-
-  // Inizializza Redis se non è già connesso
   let redis: ReturnType<typeof createClient> | null = null;
-  if (useCache) {
-    try {
-      redis = createClient({ url: process.env.REDIS_URL });
-      await redis.connect();
-    } catch (error) {
-      console.warn("Redis connection failed, proceeding without cache:", error);
-      useCache = false;
-    }
-  }
 
   try {
+    const salesforceConfig = getSalesforceConfig();
+
+    if (useCache) {
+      try {
+        redis = createClient({ url: process.env.REDIS_URL });
+        await redis.connect();
+      } catch (error) {
+        console.warn(
+          "Redis connection failed, proceeding without cache:",
+          error,
+        );
+        useCache = false;
+      }
+    }
+
     // Genera una chiave di cache basata sui parametri
     const cacheKey = `avvisi:${n}:${sort}:${beneficiari?.join(",") || "all"}`;
 
@@ -69,18 +69,7 @@ export async function getAvvisi(
 
     console.log("Cache miss, fetching from Salesforce...");
 
-    const conn =
-      process.env.VERCEL_ENV === "production"
-        ? new jsforce.Connection()
-        : new jsforce.Connection({
-            loginUrl: "https://test.salesforce.com",
-          });
-
-    // Utilizziamo process.env invece di Deno.env
-    const username = process.env.SF_USERNAME || "";
-    const password = process.env.SF_PASSWORD || "";
-
-    await conn.login(username, password);
+    const conn = await connectToSalesforce(salesforceConfig);
 
     const records = await conn
       .sobject("outfunds__Funding_Program__c")
@@ -107,7 +96,7 @@ export async function getAvvisi(
         beneficiari: r.Enti_Beneficiari_CMS__c?.split(";"),
         plateaPotenziale: r.Platea_potenziale__c,
         oggettoBando: r.Oggetto_Bando__c,
-        url: `${process.env.SF_URL}?id=${r.Id}`,
+        url: `${process.env.AVVISI_URL}?id=${r.Id}`,
         misura: misure.find(
           ({ Id }) => r.outfunds__Parent_Funding_Program__c === Id,
         )?.Name,

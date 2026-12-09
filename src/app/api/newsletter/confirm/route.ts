@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { salesforceClient } from "../../salesforce/auth";
+import { connectToSalesforce } from "@/lib/salesforce-auth";
 import {
   ApiError,
   type ApiResponse,
@@ -19,10 +19,7 @@ export async function GET(
     const jwtToken = request.nextUrl.searchParams.get("jwt");
     const uuid = await verifyConfirmationToken(jwtToken);
 
-    await salesforceClient.login(
-      process.env.SF_WEBHOOK_USERNAME ?? "",
-      process.env.SF_WEBHOOK_PASSWORD ?? "",
-    );
+    const salesforceClient = await connectToSalesforce();
 
     await salesforceClient
       .sobject("Contact")

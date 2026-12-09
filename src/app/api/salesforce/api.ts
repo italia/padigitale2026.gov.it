@@ -1,5 +1,5 @@
 import { type JsonValue, sendPostToBetterStack } from "@/lib/datocms";
-import { getSalesforceToken } from "./auth";
+import { connectToSalesforce } from "@/lib/salesforce-auth";
 import type { records } from "./types";
 
 const version = "v57.0";
@@ -54,8 +54,7 @@ async function readSalesforceResponse(
 
 export async function upsertFaqAggiornamenti(records: records[]) {
   try {
-    // Ottieni il token di autenticazione
-    const authData = await getSalesforceToken();
+    const connection = await connectToSalesforce();
 
     // Prepara il payload per la richiesta PATCH
     const payload = {
@@ -65,11 +64,11 @@ export async function upsertFaqAggiornamenti(records: records[]) {
 
     // Esegui la richiesta PATCH a Salesforce
     const response = await fetch(
-      `${authData.instanceUrl}/services/data/${version}/composite/sobjects/Informazione_CMS_Avviso__c/External_ID__c`,
+      `${connection.instanceUrl}/services/data/${version}/composite/sobjects/Informazione_CMS_Avviso__c/External_ID__c`,
       {
         method: "PATCH",
         headers: {
-          Authorization: `${authData.tokenType} ${authData.accessToken}`,
+          Authorization: `Bearer ${connection.accessToken}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
@@ -96,8 +95,7 @@ export async function cancellazioneLineeGuidaFaqAggiornamenti(
   records: records[],
 ) {
   try {
-    // Ottieni il token di autenticazione
-    const authData = await getSalesforceToken();
+    const connection = await connectToSalesforce();
 
     // Prepara il payload per la richiesta PATCH
     const payload = {
@@ -107,11 +105,11 @@ export async function cancellazioneLineeGuidaFaqAggiornamenti(
 
     // Esegui la richiesta PATCH a Salesforce
     const response = await fetch(
-      `${authData.instanceUrl}/services/data/${version}/composite/sobjects/Informazione_CMS_Avviso__c/External_ID__c`,
+      `${connection.instanceUrl}/services/data/${version}/composite/sobjects/Informazione_CMS_Avviso__c/External_ID__c`,
       {
         method: "PATCH",
         headers: {
-          Authorization: `${authData.tokenType} ${authData.accessToken}`,
+          Authorization: `Bearer ${connection.accessToken}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
@@ -136,16 +134,15 @@ export async function cancellazioneLineeGuidaFaqAggiornamenti(
 
 export async function creazioneLineeGuida(record: object) {
   try {
-    // Ottieni il token di autenticazione
-    const authData = await getSalesforceToken();
+    const connection = await connectToSalesforce();
 
     // Esegui la richiesta POST a Salesforce
     const response = await fetch(
-      `${authData.instanceUrl}/services/data/${version}/sobjects/ContentVersion`,
+      `${connection.instanceUrl}/services/data/${version}/sobjects/ContentVersion`,
       {
         method: "POST",
         headers: {
-          Authorization: `${authData.tokenType} ${authData.accessToken}`,
+          Authorization: `Bearer ${connection.accessToken}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(record),

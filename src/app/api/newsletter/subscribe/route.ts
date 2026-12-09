@@ -1,10 +1,7 @@
 import { SignJWT } from "jose";
 import { type NextRequest, NextResponse } from "next/server";
 import { v4 as uuidv4 } from "uuid";
-
-import { salesforceClient } from "../../salesforce/auth";
-
-//import { getSalesforceToken } from '../../salesforce/auth';
+import { connectToSalesforce } from "@/lib/salesforce-auth";
 
 interface SubscribeRequest {
   email: string;
@@ -58,10 +55,7 @@ export async function POST(
       .setProtectedHeader({ alg: "HS256" })
       .sign(secret);
 
-    await salesforceClient.login(
-      process.env.SF_WEBHOOK_USERNAME ?? "",
-      process.env.SF_WEBHOOK_PASSWORD ?? "",
-    );
+    const salesforceClient = await connectToSalesforce();
 
     await salesforceClient.sobject("Contact").create({
       Email: body.email,

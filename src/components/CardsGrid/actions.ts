@@ -5,12 +5,8 @@ import { getAvvisi } from "@/lib/salesforce";
 
 export async function fetchAnnouncements(props: CardsGridAnnouncementRecord) {
   try {
-    if (
-      !process.env.SF_USERNAME ||
-      !process.env.SF_PASSWORD ||
-      !process.env.SF_URL
-    ) {
-      console.error("Missing Salesforce credentials");
+    if (!process.env.AVVISI_URL) {
+      console.error("AVVISI_URL must be defined.");
       return [];
     }
 

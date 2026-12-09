@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { salesforceClient } from "../../salesforce/auth";
+import { connectToSalesforce } from "@/lib/salesforce-auth";
 import { ApiError, type ApiResponse, createErrorResponse } from "../lib";
 
 // GET /api/newsletter/unsubscribe?jwt=...
@@ -20,10 +20,7 @@ export async function GET(
       throw new ApiError("address or uuid not specified", 400);
     }
 
-    await salesforceClient.login(
-      process.env.SF_WEBHOOK_USERNAME ?? "",
-      process.env.SF_WEBHOOK_PASSWORD ?? "",
-    );
+    const salesforceClient = await connectToSalesforce();
 
     await salesforceClient
       .sobject("Contact")
