@@ -224,10 +224,15 @@ export function CardsGrid({
 
     if (fetchedAnnouncements) {
       const today = new Date();
-      announcements = fetchedAnnouncements.map((announcement: Avviso) => {
+      const dateOptions: Intl.DateTimeFormatOptions = {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      };
+      announcements = fetchedAnnouncements.map((announcement) => {
         // Parse start and end dates from the announcement
-        const startDate = new Date(announcement.startDate);
-        const endDate = new Date(announcement.endDate);
+        const startDate = new Date(announcement.startDate ?? "");
+        const endDate = new Date(announcement.endDate ?? "");
 
         // Calculate days difference between today and start date
         const diffTime = Math.abs(today.getTime() - startDate.getTime());
@@ -251,34 +256,25 @@ export function CardsGrid({
 
         return {
           __typename: "CardAnnouncementRecord",
-          id: announcement.id ?? announcement.name,
+          id: announcement.id ?? announcement.name ?? "",
           badge: badgeText,
-          istituto: announcement.entePromotore,
+          istituto: announcement.entePromotore ?? undefined,
           beneficiari:
             announcement.beneficiari?.filter(Boolean).join(", ") || "",
           stato:
             announcement.status === "PUBBLICATO"
               ? CardAnnouncementStatusType.Aperto
               : CardAnnouncementStatusType.Chiuso,
-          titolo: announcement.name,
-          dataDiPubblicazione: new Date(
-            announcement.startDate,
-          ).toLocaleDateString("it-IT", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          }),
-          dataDiScadenza: new Date(announcement.endDate).toLocaleDateString(
-            "it-IT",
-            {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            },
-          ),
+          titolo: announcement.name ?? undefined,
+          dataDiPubblicazione: announcement.startDate
+            ? startDate.toLocaleDateString("it-IT", dateOptions)
+            : undefined,
+          dataDiScadenza: announcement.endDate
+            ? endDate.toLocaleDateString("it-IT", dateOptions)
+            : undefined,
           href: `${announcement.url}`,
           target: "_blank",
-        } as CardAnnouncementRecord;
+        } satisfies CardAnnouncementRecord;
       });
     }
   }

@@ -1,7 +1,7 @@
 import { faqWithOption, updateWithOption } from "@/lib/datocms";
 import type { ContentType, WebhookPayload } from "../../algolia/types";
 import { upsertFaqAggiornamenti } from "../api";
-import type { records } from "../types";
+import type { InformazioneAvvisoPayload } from "../types";
 
 export async function POST(request: Request) {
   const secret = request.headers.get("X-Webhook-Secret");
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const records: records[] = [];
+    const records: InformazioneAvvisoPayload[] = [];
     const data: WebhookPayload = await request.json();
     const content_type: ContentType = data.related_entities.pop()?.attributes
       .api_key as ContentType;

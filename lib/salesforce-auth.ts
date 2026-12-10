@@ -1,4 +1,5 @@
 import { Connection } from "jsforce";
+import type { PAdigitale2026 } from "./salesforce-schema";
 
 export function getSalesforceConfig() {
   const {
@@ -18,7 +19,7 @@ export function getSalesforceConfig() {
 
 export async function connectToSalesforce(config = getSalesforceConfig()) {
   const { loginUrl, clientId, clientSecret, username, password } = config;
-  const connection = new Connection({
+  const connection = new Connection<PAdigitale2026>({
     loginUrl,
     oauth2: { clientId, clientSecret },
   });

@@ -1,6 +1,6 @@
 import { type JsonValue, sendPostToBetterStack } from "@/lib/datocms";
 import { connectToSalesforce } from "@/lib/salesforce-auth";
-import type { records } from "./types";
+import type { ContentVersionPayload, InformazioneAvvisoPayload } from "./types";
 
 const version = "v57.0";
 
@@ -52,7 +52,9 @@ async function readSalesforceResponse(
   return responseData;
 }
 
-export async function upsertFaqAggiornamenti(records: records[]) {
+export async function upsertFaqAggiornamenti(
+  records: InformazioneAvvisoPayload[],
+) {
   try {
     const connection = await connectToSalesforce();
 
@@ -92,7 +94,7 @@ export async function upsertFaqAggiornamenti(records: records[]) {
 }
 
 export async function cancellazioneLineeGuidaFaqAggiornamenti(
-  records: records[],
+  records: InformazioneAvvisoPayload[],
 ) {
   try {
     const connection = await connectToSalesforce();
@@ -132,7 +134,7 @@ export async function cancellazioneLineeGuidaFaqAggiornamenti(
   }
 }
 
-export async function creazioneLineeGuida(record: object) {
+export async function creazioneLineeGuida(record: ContentVersionPayload) {
   try {
     const connection = await connectToSalesforce();
 

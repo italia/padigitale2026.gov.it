@@ -73,6 +73,7 @@ bun run start
 - `bun run lint` - Lint code with Biome
 - `bun run format` - Format code with Biome
 - `bun run codegen` - Generate GraphQL types
+- `bun run codegen:salesforce` - Generate `lib/salesforce-schema.d.ts` for the objects used by the site with the `SF_*` OAuth configuration
 - `bun run a11y:templates` - Run [accessibility checks](a11y/README.md) on representative pages
 
 ## Configuration

@@ -1,6 +1,6 @@
 import type { WebhookPayload } from "../../algolia/types";
 import { cancellazioneLineeGuidaFaqAggiornamenti } from "../api";
-import type { records } from "../types";
+import type { InformazioneAvvisoPayload } from "../types";
 
 export async function POST(request: Request) {
   const secret = request.headers.get("X-Webhook-Secret");
@@ -19,11 +19,11 @@ export async function POST(request: Request) {
   try {
     const data: WebhookPayload = await request.json();
 
-    const records: records[] = [
+    const records: InformazioneAvvisoPayload[] = [
       {
         attributes: { type: "Informazione_CMS_Avviso__c" },
         External_ID__c: data.entity.id,
-        Deleted__c: "true",
+        Deleted__c: true,
       },
     ];
 

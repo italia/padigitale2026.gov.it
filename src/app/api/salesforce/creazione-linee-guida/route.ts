@@ -2,6 +2,7 @@ import type { GuidelineQuery } from "@/graphql/generated";
 import { guidelineWithOption } from "@/lib/datocms";
 import type { WebhookPayload } from "../../algolia/types";
 import { creazioneLineeGuida } from "../api";
+import type { ContentVersionPayload } from "../types";
 
 async function getFileBase64(url: string) {
   try {
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    let record = {};
+    let record: ContentVersionPayload = {};
     const data: WebhookPayload = await request.json();
     const entityId = data.entity.id;
 

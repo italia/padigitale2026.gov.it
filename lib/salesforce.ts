@@ -1,21 +1,40 @@
 import { createClient } from "redis";
 import { connectToSalesforce, getSalesforceConfig } from "./salesforce-auth";
+import type { PAdigitale2026 } from "./salesforce-schema";
 
 export type Sort = "ASC" | "DESC";
 
-export interface Avviso {
-  id: string | undefined;
-  name: string;
-  startDate: string;
-  endDate: string;
-  status: string;
-  entePromotore: string;
-  beneficiari: string[];
-  plateaPotenziale: string;
-  oggettoBando: string;
-  url?: string;
-  misura?: string;
+type FundingProgram =
+  PAdigitale2026["SObjects"]["outfunds__Funding_Program__c"]["Fields"] & {
+    // Campi letti dal sito che possono mancare nello schema esportato.
+    Fondi_disponibili__c?: number | null;
+    Fondi_disponibili_Padre_1__c?: number | null;
+    Fondi_disponibili_Padre_2__c?: number | null;
+    Platea_potenziale__c?: string | null;
+    Oggetto_Bando__c?: string | null;
+  };
+
+function toAvviso(record: FundingProgram, misura?: string | null) {
+  return {
+    id: record.Id,
+    name: record.Name,
+    startDate: record.outfunds__Start_Date__c,
+    endDate: record.outfunds__End_Date__c,
+    status: record.outfunds__Status__c,
+    entePromotore: record.Ente_Promotore_CMS__c,
+    fondiDisponibili: record.Fondi_disponibili__c,
+    fondiDisponibili1: record.Fondi_disponibili_Padre_1__c,
+    fondiDisponibili2: record.Fondi_disponibili_Padre_2__c,
+    totalProgramAmount: record.outfunds__Total_Program_Amount__c,
+    beneficiari: record.Enti_Beneficiari_CMS__c?.split(";"),
+    plateaPotenziale: record.Platea_potenziale__c,
+    oggettoBando: record.Oggetto_Bando__c,
+    url: `${process.env.AVVISI_URL}?id=${record.Id}`,
+    misura,
+  };
 }
+
+export type Avviso = ReturnType<typeof toAvviso>;
 
 /**
  * Recupera tutti gli avvisi in una lista di oggetti JSON.
@@ -32,7 +51,7 @@ export async function getAvvisi(
   beneficiari?: string[],
   useCache: boolean = true,
   cacheTTL: number = 3600,
-) {
+): Promise<Avviso[]> {
   let redis: ReturnType<typeof createClient> | null = null;
 
   try {
@@ -73,7 +92,7 @@ export async function getAvvisi(
 
     const records = await conn
       .sobject("outfunds__Funding_Program__c")
-      .find({})
+      .find<FundingProgram>({})
       .autoFetch(true);
 
     const misure = records.filter(
@@ -82,30 +101,18 @@ export async function getAvvisi(
 
     let avvisi = records
       .filter((r) => r.outfunds__Parent_Funding_Program__c !== null)
-      .map((r) => ({
-        id: r.Id,
-        name: r.Name,
-        startDate: r.outfunds__Start_Date__c,
-        endDate: r.outfunds__End_Date__c,
-        status: r.outfunds__Status__c,
-        entePromotore: r.Ente_Promotore_CMS__c,
-        fondiDisponibili: r.Fondi_disponibili__c,
-        fondiDisponibili1: r.Fondi_disponibili_Padre_1__c,
-        fondiDisponibili2: r.Fondi_disponibili_Padre_2__c,
-        totalProgramAmount: r.outfunds__Total_Program_Amount__c,
-        beneficiari: r.Enti_Beneficiari_CMS__c?.split(";"),
-        plateaPotenziale: r.Platea_potenziale__c,
-        oggettoBando: r.Oggetto_Bando__c,
-        url: `${process.env.AVVISI_URL}?id=${r.Id}`,
-        misura: misure.find(
-          ({ Id }) => r.outfunds__Parent_Funding_Program__c === Id,
-        )?.Name,
-      }));
+      .map((r) =>
+        toAvviso(
+          r,
+          misure.find(({ Id }) => r.outfunds__Parent_Funding_Program__c === Id)
+            ?.Name,
+        ),
+      );
 
     // Filtra per beneficiari se specificati
     if (beneficiari && beneficiari.length > 0) {
       avvisi = avvisi.filter((avviso) =>
-        avviso.beneficiari?.some((b: string) =>
+        avviso.beneficiari?.some((b) =>
           beneficiari.some(
             (beneficiario) =>
               b.trim().toLowerCase() === beneficiario.trim().toLowerCase(),

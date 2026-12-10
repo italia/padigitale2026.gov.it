@@ -10,6 +10,7 @@
     "lint": "biome check --error-on-warnings",
     "format": "biome format --write",
     "codegen": "graphql-codegen --config codegen.ts",
+    "codegen:salesforce": "bun scripts/codegen-salesforce.ts --schemaName PAdigitale2026 --outputFile ./lib/salesforce-schema.d.ts --no-cache",
     "a11y:templates": "cd a11y && rm -rf reports && playwright test tests/templates.spec.ts",
     "a11y:full": "cd a11y && rm -rf reports && playwright test tests/full.spec.ts --project=desktop",
     "a11y:report": "cd a11y && node lib/report.ts"
