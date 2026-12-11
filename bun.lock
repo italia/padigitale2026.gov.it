@@ -25,7 +25,7 @@
         "react": "19.3.1",
         "react-datocms": "8.1.3",
         "react-dom": "19.3.1",
-        "react-instantsearch": "7.55.1",
+        "react-instantsearch": "7.56.0",
         "redis": "6.4.0",
         "uuid": "14.0.3",
         "zod": "4.6.7",
@@ -652,7 +652,7 @@
 
     "algoliasearch": ["algoliasearch@5.65.1", "", { "dependencies": { "@algolia/abtesting": "1.31.1", "@algolia/client-abtesting": "5.65.1", "@algolia/client-analytics": "5.65.1", "@algolia/client-common": "5.65.1", "@algolia/client-insights": "5.65.1", "@algolia/client-personalization": "5.65.1", "@algolia/client-query-suggestions": "5.65.1", "@algolia/client-search": "5.65.1", "@algolia/ingestion": "1.65.1", "@algolia/monitoring": "1.65.1", "@algolia/recommend": "5.65.1", "@algolia/requester-browser-xhr": "5.65.1", "@algolia/requester-fetch": "5.65.1", "@algolia/requester-node-http": "5.65.1" } }, "sha512-2D0deW89wLYQE6nLosj/l9wgbda1ekFJKhy/PRmbwhD7lr6DQwJHLZiBjZQ6zsh/nzR2J0l3q2Bch7zFpHCeDg=="],
 
-    "algoliasearch-helper": ["algoliasearch-helper@3.30.3", "", { "dependencies": { "@algolia/events": "^4.0.1" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6" } }, "sha512-gMl/BG+1200HGAB40jr0pa29hoc1RgQ3LnPrj2RkxmXDF1XdsYS+xO6pOZwqY0y75FMWSxornuqIq3A106uhug=="],
+    "algoliasearch-helper": ["algoliasearch-helper@3.30.4", "", { "dependencies": { "@algolia/events": "^4.0.1" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6" } }, "sha512-4Wy6pJGA2RqF0url7NctrqQeGtDfBHiDUeuhlvipibd3FUzuBd5k7p7+ohR68JI7z9StSBU1eHLTJaPIrncRDw=="],
 
     "animejs": ["animejs@3.2.2", "", {}, "sha512-Ao95qWLpDPXXM+WrmwcKbl6uNlC5tjnowlaRYtuVDHHoygjtIPfDUoK9NthrlZsQSKjZXlmji2TrBUAVbiH0LQ=="],
 
@@ -1058,9 +1058,9 @@
 
     "inquirer": ["inquirer@8.2.7", "", { "dependencies": { "@inquirer/external-editor": "^1.0.0", "ansi-escapes": "^4.2.1", "chalk": "^4.1.1", "cli-cursor": "^3.1.0", "cli-width": "^3.0.0", "figures": "^3.0.0", "lodash": "^4.17.21", "mute-stream": "0.0.8", "ora": "^5.4.1", "run-async": "^2.4.0", "rxjs": "^7.5.5", "string-width": "^4.1.0", "strip-ansi": "^6.0.0", "through": "^2.3.6", "wrap-ansi": "^6.0.1" } }, "sha512-UjOaSel/iddGZJ5xP/Eixh6dY1XghiBw4XK13rCCIJcJfyhhoul/7KhLLUGtebEj6GDYM6Vnx/mVsjx2L/mFIA=="],
 
-    "instantsearch-ui-components": ["instantsearch-ui-components@0.46.1", "", { "dependencies": { "@swc/helpers": "0.5.18" } }, "sha512-C2htYrsgz/zTZigJ+SN4FxMXiyBRcNX/NqmoCqQ+58sIPK+Msns6EnJBXBP4a0uwiVjGhMfIQMQCnKVAKUYswg=="],
+    "instantsearch-ui-components": ["instantsearch-ui-components@0.47.0", "", { "dependencies": { "@swc/helpers": "0.5.18" } }, "sha512-ySRmKZXANn9hNpd7d6DRg6usFG+RLEmbCzPN1545uf2eQom3mue1ReJPfCR/aRn80HHOETN++q2Bv8uWArSfTg=="],
 
-    "instantsearch.js": ["instantsearch.js@4.123.1", "", { "dependencies": { "@algolia/events": "^4.0.1", "@swc/helpers": "0.5.18", "@types/dom-speech-recognition": "^0.0.1", "@types/google.maps": "^3.55.12", "@types/hogan.js": "^3.0.0", "@types/qs": "^6.5.3", "algoliasearch-helper": "3.30.3", "hogan.js": "^3.0.2", "htm": "^3.0.0", "instantsearch-ui-components": "0.46.1", "preact": "^10.10.0", "qs": "^6.5.1", "react": ">= 0.14.0", "search-insights": "^2.17.2" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6" } }, "sha512-+Bgjd15AmF/EcX8XM2RDZJoOP76jEDfbV3ajcJdT+1B9pEIiUdGTCstFO7jCr5X1xbrivAtYvt8HTnrp5kDOAg=="],
+    "instantsearch.js": ["instantsearch.js@4.124.0", "", { "dependencies": { "@algolia/events": "^4.0.1", "@swc/helpers": "0.5.18", "@types/dom-speech-recognition": "^0.0.1", "@types/google.maps": "^3.55.12", "@types/hogan.js": "^3.0.0", "@types/qs": "^6.5.3", "algoliasearch-helper": "3.30.4", "hogan.js": "^3.0.2", "htm": "^3.0.0", "instantsearch-ui-components": "0.47.0", "preact": "^10.10.0", "qs": "^6.5.1", "react": ">= 0.14.0", "search-insights": "^2.17.2" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6" } }, "sha512-4T8nmmx4uIbknXMVbpHO/UIR2THXUwrhNPFS24S2G4J10iPJd7RoiPz7V9UIcca/hwc87D2m8brxncKnKOyNAg=="],
 
     "intl-messageformat": ["intl-messageformat@10.7.18", "", { "dependencies": { "@formatjs/ecma402-abstract": "2.3.6", "@formatjs/fast-memoize": "2.2.7", "@formatjs/icu-messageformat-parser": "2.11.4", "tslib": "^2.8.0" } }, "sha512-m3Ofv/X/tV8Y3tHXLohcuVuhWKo7BBq62cqY15etqmLxg2DZ34AGGgQDeR+SCta2+zICb1NX83af0GJmbQ1++g=="],
 
@@ -1476,9 +1476,9 @@
 
     "react-fast-compare": ["react-fast-compare@3.2.4", "", {}, "sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw=="],
 
-    "react-instantsearch": ["react-instantsearch@7.55.1", "", { "dependencies": { "@swc/helpers": "0.5.18", "instantsearch-ui-components": "0.46.1", "instantsearch.js": "4.123.1", "react-instantsearch-core": "7.55.1" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6", "react": ">= 16.8.0 < 20", "react-dom": ">= 16.8.0 < 20" } }, "sha512-ApubQ+4aI+JuZMItWrphkQ80yBxR3OIVoZ+l5K3G9UfKXlMRRCN+N9WGYJtfkQ4zNTGS4R6A5sXidmyvr4Dn6Q=="],
+    "react-instantsearch": ["react-instantsearch@7.56.0", "", { "dependencies": { "@swc/helpers": "0.5.18", "instantsearch-ui-components": "0.47.0", "instantsearch.js": "4.124.0", "react-instantsearch-core": "7.56.0" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6", "react": ">= 16.8.0 < 20", "react-dom": ">= 16.8.0 < 20" } }, "sha512-urSkgMKbwQGMW760jDZVagMrFyNArkgQHQqJCNSQNIvFz+WO0o5G/T61lViFG8ih8fyIQz9Zg5DHgfkyptB85w=="],
 
-    "react-instantsearch-core": ["react-instantsearch-core@7.55.1", "", { "dependencies": { "@swc/helpers": "0.5.18", "algoliasearch-helper": "3.30.3", "instantsearch.js": "4.123.1", "use-sync-external-store": "^1.0.0" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6", "react": ">= 16.8.0 < 20" } }, "sha512-UTTcCt9qWLd2jrd8bRSnDp4iGLTz4vlQg3lo2uVgbW2ZmFXwAgrEP4E3eQqhrSCR04QOKGFnR9kj2n4mjGdVcg=="],
+    "react-instantsearch-core": ["react-instantsearch-core@7.56.0", "", { "dependencies": { "@swc/helpers": "0.5.18", "algoliasearch-helper": "3.30.4", "instantsearch.js": "4.124.0", "use-sync-external-store": "^1.0.0" }, "peerDependencies": { "algoliasearch": ">= 3.1 < 6", "react": ">= 16.8.0 < 20" } }, "sha512-J2jwtesqCjUZopzloadYQIpD5urxPDZExBz27jpBgdw56blZsOJdd5696B/tqOIUaaG/D69iPKxtRiUGV8qoHA=="],
 
     "react-intersection-observer": ["react-intersection-observer@9.16.0", "", { "peerDependencies": { "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" }, "optionalPeers": ["react-dom"] }, "sha512-w9nJSEp+DrW9KmQmeWHQyfaP6b03v+TdXynaoA964Wxt7mdR3An11z4NNCQgL4gKSK7y1ver2Fq+JKH6CWEzUA=="],
 
