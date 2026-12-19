@@ -7,6 +7,7 @@ import {
 import { Col, Container, Row, Section, Spinner } from "design-react-kit";
 import { useEffect, useRef, useState } from "react";
 import type { VideoPlayerRecord } from "@/graphql/generated";
+import "./VideoPlayer.scss";
 
 export function VideoPlayer({ props }: { props: VideoPlayerRecord }) {
   const { id, title, videoSources, poster, transcription, transcriptionLabel } =

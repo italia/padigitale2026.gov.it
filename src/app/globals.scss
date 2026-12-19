@@ -1,6 +1,7 @@
 @use "sass:map";
 
-@import "bootstrap-italia/src/scss/bootstrap-italia";
+// Bootstrap Italia without the per-component parts (see the file)
+@import "../styles/bootstrap-italia";
 
 :root {
   //  --background: #ffffff;
