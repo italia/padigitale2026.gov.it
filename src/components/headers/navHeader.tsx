@@ -106,7 +106,11 @@ export default function NavHeader({
                 >
                   <HeaderToggler
                     aria-controls="nav1"
-                    aria-label="Toggle navigation"
+                    aria-label={
+                      openNav
+                        ? "Chiudi il menu di navigazione"
+                        : "Apri il menu di navigazione"
+                    }
                     isOpen={openNav}
                     onClick={() => setOpenNav((open) => !open)}
                     className="p-4"
