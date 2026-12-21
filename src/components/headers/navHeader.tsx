@@ -5,6 +5,7 @@ import { type MouseEvent, useEffect, useState } from "react";
 import { NavItem, NavLink } from "reactstrap";
 import type { HeaderQuery } from "@/graphql/generated";
 import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
+import { useFocusTrap } from "@/src/hooks/useFocusTrap";
 import { useBreakpoint } from "@/src/hooks/useViewport";
 
 export default function NavHeader({
@@ -29,6 +30,9 @@ export default function NavHeader({
   useEffect(() => {
     if (isDesktop) setOpenNav(false);
   }, [isDesktop]);
+
+  // Keep Tab inside the open mobile menu and start on its first control.
+  useFocusTrap("nav1", openNav);
 
   // design-react-kit's track-focus marks mouse-focused elements with
   // data-focus-mouse, and bootstrap-italia hides the bottom bar of such nav
