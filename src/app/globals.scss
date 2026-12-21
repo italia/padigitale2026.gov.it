@@ -146,6 +146,31 @@ $utilities: (
   }
 }
 
+// bootstrap-italia draws the focus ring 5px outside the element. In the slim
+// header, the brand and the login button span the whole 48px row from lg, so
+// the top of the page and the center header cut their ring on two sides
+// (WCAG 2.4.7).
+//
+// The brand text is still vertically centered with less padding: keep its
+// ring within the row.
+@include media-breakpoint-up(lg) {
+  .it-header-slim-wrapper .it-header-slim-wrapper-content a.navbar-brand {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+// The login button must fill the row: draw the same two-color ring inside it,
+// and the forced-colors outline too.
+.it-header-slim-wrapper .btn-full:focus:not([data-focus-mouse="true"]) {
+  // biome-ignore-start lint/complexity/noImportantStyles: must win over Bootstrap Italia's !important focus ring
+  box-shadow:
+    inset 0 0 0 3px $focus-outline-color-out,
+    inset 0 0 0 5px $focus-outline-color-in !important;
+  outline-offset: -3px !important;
+  // biome-ignore-end lint/complexity/noImportantStyles: must win over Bootstrap Italia's !important focus ring
+}
+
 .it-header-center-wrapper {
   height: auto;
   min-height: $header-center-max-height-mob;
