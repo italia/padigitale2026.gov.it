@@ -196,7 +196,7 @@ export async function indexAvvisi(algoliaClient: Algoliasearch) {
           action: "partialUpdateObject",
           body: {
             objectID: avviso.id,
-            url: `${process.env.AVVISI_URL}?id=${avviso.id}`,
+            url: avviso.url,
             title: avviso.name,
             content: avviso.oggettoBando,
             content_type: "avviso",

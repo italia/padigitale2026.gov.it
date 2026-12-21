@@ -29,9 +29,7 @@ function AnnullaIscrizioneContent() {
 
     try {
       const response = await fetch(
-        `/api/newsletter/unsubscribe?address=${encodeURIComponent(
-          address,
-        )}&uuid=${encodeURIComponent(uuid)}`,
+        `/api/newsletter/unsubscribe?${new URLSearchParams({ address, uuid })}`,
       );
       const data = await response.json();
 

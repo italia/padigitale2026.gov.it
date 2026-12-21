@@ -23,7 +23,9 @@ function ConfermaContent() {
 
     const confirmSubscription = async () => {
       try {
-        const response = await fetch(`/api/newsletter/confirm?jwt=${jwt}`);
+        const response = await fetch(
+          `/api/newsletter/confirm?${new URLSearchParams({ jwt })}`,
+        );
         const data = await response.json();
 
         if (response.ok) {

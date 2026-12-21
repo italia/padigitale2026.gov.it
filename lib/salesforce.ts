@@ -29,7 +29,7 @@ function toAvviso(record: FundingProgram, misura?: string | null) {
     beneficiari: record.Enti_Beneficiari_CMS__c?.split(";"),
     plateaPotenziale: record.Platea_potenziale__c,
     oggettoBando: record.Oggetto_Bando__c,
-    url: `${process.env.AVVISI_URL}?id=${record.Id}`,
+    url: `${process.env.AVVISI_URL}?${new URLSearchParams({ id: record.Id })}`,
     misura,
   };
 }

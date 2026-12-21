@@ -63,6 +63,8 @@ CI runs Biome on every PR; Lighthouse and axe (`a11y/`) run on Vercel preview de
   controls, no new axe violations.
 - Internal links must navigate client-side: use `next/link` with `prefetch={false}`,
   or `NoPrefetchLink` as the `tag` of Design React Kit components that render an `<a>`.
+- Build query strings with `URLSearchParams`, never by interpolating values:
+  `` `/cerca?${new URLSearchParams({ q: query, filters: "faq" })}` ``.
 - Redirects: server-side in `next.config.ts`, FAQ hash redirects in
   `src/components/FragmentRedirect/faq_redirects.json` (see `doc/REDIRECTS.md`).
 - Code, comments and commit messages in English; user-facing text in Italian.
