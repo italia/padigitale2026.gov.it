@@ -10,7 +10,7 @@ const cn = classNames.bind(styles);
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
-const EMAIL_SCHEMA = z.string().email();
+const EMAIL_SCHEMA = z.email();
 
 export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
   const { id } = props;

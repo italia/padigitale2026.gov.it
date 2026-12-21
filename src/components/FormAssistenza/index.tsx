@@ -28,7 +28,7 @@ type FormStatus = "idle" | "loading" | "success" | "error";
 const OBJECT_MAX_LENGTH = 150;
 const DESCRIPTION_MAX_LENGTH = 32000;
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_V2_SITE_KEY ?? "";
-const EMAIL_SCHEMA = z.string().email();
+const EMAIL_SCHEMA = z.email();
 const PHONE_SCHEMA = z
   .string()
   .trim()

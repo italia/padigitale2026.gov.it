@@ -22,7 +22,7 @@ const cn = classNames.bind(styles);
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-const EMAIL_SCHEMA = z.string().email();
+const EMAIL_SCHEMA = z.email();
 const PHONE_SCHEMA = z
   .string()
   .trim()
