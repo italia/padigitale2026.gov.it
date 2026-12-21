@@ -56,6 +56,11 @@ export function TableListItem({ props }: { props: TableListItemRecord }) {
               style={{ fontSize: "0.875rem", lineHeight: "1.556" }}
             >
               {link?.text}
+              {/* The link texts repeat across items ("Vai alle domande
+                  frequenti"): name each link after its item. */}
+              {title && (
+                <span className="visually-hidden">{` — ${title}`}</span>
+              )}
             </h3>
             {link?.icon && (
               <Icon

@@ -214,12 +214,23 @@ export function TableListUpdates({
                                 return buttonHref.length > 0 ? (
                                   <Link
                                     prefetch={false}
-                                    className="fw-semibold text-nowrap"
+                                    className="fw-semibold text-nowrap position-relative"
                                     href={buttonHref}
-                                    aria-label={cta?.text || ""}
                                     target={"_self"}
                                   >
                                     <span className="small">{cta?.text}</span>
+                                    {/* The CTA texts repeat across updates
+                                        ("Vai alla notizia"): name each link
+                                        after its update. The link is
+                                        position-relative so that this
+                                        absolute span stays inside the
+                                        horizontally scrolling table instead
+                                        of widening the page. */}
+                                    {itemTitle && (
+                                      <span className="visually-hidden">
+                                        {` — ${itemTitle}`}
+                                      </span>
+                                    )}
                                     {cta?.icon && (
                                       <Icon
                                         className="my-0"
