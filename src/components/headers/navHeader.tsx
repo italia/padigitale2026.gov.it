@@ -121,11 +121,7 @@ export default function NavHeader({
                     onOverlayClick={() => setOpenNav(false)}
                   >
                     <div className="menu-wrapper">
-                      <Nav
-                        navbar
-                        aria-label="Menu principale"
-                        className="w-100"
-                      >
+                      <Nav navbar className="w-100">
                         <NavItem>
                           <NavLink href="https://areariservata.padigitale2026.gov.it/Pa_digitale2026_avvisi">
                             <span className="fw-semibold">Avvisi</span>
