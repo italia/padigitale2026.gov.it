@@ -73,14 +73,18 @@ export function TableListLinkItem({
   return (
     <div className="row border-bottom m-0 p-0 py-3 w-100">
       <div className="col ps-0">
+        {/* When the text is enlarged, the badge and the arrow move below the
+            title instead of widening the page (WCAG 1.4.4, 1.4.12). The
+            title's zero flex basis makes the row wrap only when even its
+            longest word does not fit; otherwise it fills the row as before. */}
         <Link
           prefetch={false}
-          className="d-flex justify-content-between align-items-center text-decoration-none"
+          className="d-flex flex-wrap justify-content-between align-items-center text-decoration-none"
           href={getHref(link)}
           title={getTitle(link)}
           target={link?.target as HTMLAttributeAnchorTarget}
         >
-          <div className="me-4">
+          <div className="me-4 flex-grow-1" style={{ flexBasis: 0 }}>
             <h3
               className="fw-semibold text-decoration-underline mb-1"
               style={{ fontSize: "1.125rem", lineHeight: "1.556" }}

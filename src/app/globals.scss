@@ -221,3 +221,10 @@ body:has(.back-to-top.back-to-top-show) {
   font-size: inherit;
   line-height: inherit;
 }
+
+// Break words that are wider than their line, such as long email addresses or
+// headings with enlarged text, instead of letting them widen the page (WCAG
+// 1.4.4, 1.4.10, 1.4.12). Text that fits is not affected.
+body {
+  overflow-wrap: break-word;
+}
