@@ -88,6 +88,16 @@ export default function NavHeader({
     return false;
   };
 
+  // Tell assistive technologies which link is active: "page" when it is the
+  // current page, "true" when the current page is inside its section.
+  const getAriaCurrent = (
+    slug: string | null | undefined,
+    allLinks: Array<{ slug?: string | null | undefined }>,
+  ) => {
+    if (!isActiveLinkSpecific(slug, allLinks)) return undefined;
+    return pathname === `/${slug}` ? "page" : "true";
+  };
+
   return (
     <>
       <style jsx global>{`
@@ -144,11 +154,12 @@ export default function NavHeader({
                                 mainLinks,
                               )}
                               href={`/${link.slug || "#"}`}
+                              aria-current={getAriaCurrent(
+                                link.slug,
+                                mainLinks,
+                              )}
                             >
                               <span className="fw-semibold">{link.title}</span>
-                              {isActiveLinkSpecific(link.slug, mainLinks) && (
-                                <span className="visually-hidden">current</span>
-                              )}
                             </NavLink>
                           </NavItem>
                         ))}
@@ -169,14 +180,12 @@ export default function NavHeader({
                                 secondaryLinks,
                               )}
                               href={`/${link.slug || "#"}`}
-                            >
-                              <span className="fw-semibold">{link.title}</span>
-                              {isActiveLinkSpecific(
+                              aria-current={getAriaCurrent(
                                 link.slug,
                                 secondaryLinks,
-                              ) && (
-                                <span className="visually-hidden">current</span>
                               )}
+                            >
+                              <span className="fw-semibold">{link.title}</span>
                             </NavLink>
                           </NavItem>
                         ))}
