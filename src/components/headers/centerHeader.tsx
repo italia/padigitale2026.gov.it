@@ -25,13 +25,15 @@ export default function CenterHeader({
           href="/"
           className="d-flex align-items-center gap-4 text-decoration-none ms-4 ms-lg-0 ps-3 ps-lg-0"
         >
+          {/* The emblem is the only mention of the Republic in the link: give
+              it a text alternative. The site logo below repeats the site
+              name, which follows as text, so it stays decorative. */}
           <Image
             src="/images/logo-ri.svg"
-            alt=""
+            alt="Logo della Repubblica Italiana"
             title=""
             width={56}
             height={63}
-            aria-hidden="true"
           />
           <Image
             src="/images/site-logo.svg"
