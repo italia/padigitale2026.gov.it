@@ -30,16 +30,39 @@ export function useFocusTrap(containerId: string, active: boolean): void {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    // design-react-kit focuses the panel asynchronously (after two animation
-    // frames): redirect that first focus to the first focusable element. Only
-    // once per activation, so that clicking an empty area of the panel later
-    // does not jump to the close button.
-    let initialFocusHandled = false;
-    const handleFocusIn = (event: FocusEvent) => {
-      if (initialFocusHandled || event.target !== container) return;
-      initialFocusHandled = true;
-      getFocusableElements(container)[0]?.focus();
+    const focusFirst = () => getFocusableElements(container)[0]?.focus();
+
+    // design-react-kit focuses the panel itself, two animation frames after
+    // opening: redirect that focus to the first focusable element. Skip focus
+    // caused by a click on an empty area of the panel, which should not jump
+    // to the close button.
+    let pointerDown = false;
+    const handlePointerDown = () => {
+      pointerDown = true;
+      setTimeout(() => {
+        pointerDown = false;
+      });
     };
+    const handleFocusIn = (event: FocusEvent) => {
+      if (event.target === container && !pointerDown) focusFirst();
+    };
+
+    // design-react-kit often calls focus() while the panel is still
+    // display: none, before React applies its display: block, and then the
+    // focus is lost. Wait until the panel is visible and, if focus is still
+    // outside it, move it to the first focusable element.
+    let frame = 0;
+    let framesLeft = 60;
+    const focusWhenVisible = () => {
+      if (container.getClientRects().length > 0) {
+        const current = document.activeElement;
+        if (!current || current === container || !container.contains(current))
+          focusFirst();
+        return;
+      }
+      if (--framesLeft > 0) frame = requestAnimationFrame(focusWhenVisible);
+    };
+    frame = requestAnimationFrame(focusWhenVisible);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
@@ -62,9 +85,12 @@ export function useFocusTrap(containerId: string, active: boolean): void {
       }
     };
 
+    container.addEventListener("pointerdown", handlePointerDown);
     container.addEventListener("focusin", handleFocusIn);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      cancelAnimationFrame(frame);
+      container.removeEventListener("pointerdown", handlePointerDown);
       container.removeEventListener("focusin", handleFocusIn);
       document.removeEventListener("keydown", handleKeyDown);
     };
