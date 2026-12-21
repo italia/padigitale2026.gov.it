@@ -145,7 +145,9 @@ export function FormValutazione({ id }: { id: string }) {
                     disabled={isUseful === null}
                     onClick={() => toggleModal(!isOpen)}
                   >
-                    Invia
+                    {/* "Invia" alone is too generic for assistive
+                        technologies: name the button "Invia feedback". */}
+                    Invia<span className="visually-hidden"> feedback</span>
                   </Button>
                 </>
               )}
@@ -198,7 +200,13 @@ export function FormValutazione({ id }: { id: string }) {
             onClick={handleSubmit}
             disabled={status === "loading"}
           >
-            {status === "loading" ? "Invio in corso..." : "Invia"}
+            {status === "loading" ? (
+              "Invio in corso..."
+            ) : (
+              <>
+                Invia<span className="visually-hidden"> feedback</span>
+              </>
+            )}
           </Button>
         </ModalFooter>
       </Modal>
