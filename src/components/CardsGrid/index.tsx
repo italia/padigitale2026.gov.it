@@ -407,7 +407,6 @@ export function CardsGrid({
                     "mb-0 lh-sm",
                     alignment === "center" ? "text-center" : "text-start",
                   )}
-                  aria-label={`Sezione: ${title}`}
                 >
                   {title}
                 </h2>
