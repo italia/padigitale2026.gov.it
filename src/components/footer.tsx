@@ -79,9 +79,10 @@ export default function Footer({ props }: { props: FooterQuery }) {
                           className="text-primary d-block"
                           style={{ fontSize: "0.75rem", minWidth: "181px" }}
                         >
-                          Governo Italiano
-                          <br />
-                          Presidenza del Consiglio dei Ministri
+                          <span className="d-block">Governo Italiano</span>
+                          <span className="d-block">
+                            Presidenza del Consiglio dei Ministri
+                          </span>
                         </small>
                       </div>
                     </Link>
@@ -118,7 +119,8 @@ export default function Footer({ props }: { props: FooterQuery }) {
                   {/* <Icon icon="it-pa" /> */}
                   <Image
                     src="/images/site-logo_white.svg"
-                    alt="Logo PA digitale 2026"
+                    // Decorative: the site name follows as text.
+                    alt=""
                     width={49}
                     height={48}
                     className="me-1"
@@ -134,7 +136,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
             <Row>
               {linkColonna1.length > 0 && (
                 <Col className="pb-2" lg={3} md={6}>
-                  <div className="h4">{titleColonna1}</div>
+                  <h2 className="h4">{titleColonna1}</h2>
                   <LinkList className="footer-list clearfix">
                     <LinkListItem
                       tag={Link}
@@ -158,7 +160,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
               )}
               {linkColonna2.length > 0 && (
                 <Col className="pb-2" lg={3} md={6}>
-                  <div className="h4">{titleColonna2}</div>
+                  <h2 className="h4">{titleColonna2}</h2>
                   <LinkList className="footer-list clearfix">
                     {linkColonna2.map((link) => (
                       <LinkListItem
@@ -175,7 +177,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
               )}
               {linkColonna3.length > 0 && (
                 <Col className="pb-2" lg={3} md={6}>
-                  <div className="h4">{titleColonna3}</div>
+                  <h2 className="h4">{titleColonna3}</h2>
                   <LinkList className="footer-list clearfix">
                     {linkColonna3.map((link) => (
                       <LinkListItem
@@ -192,10 +194,10 @@ export default function Footer({ props }: { props: FooterQuery }) {
               )}
               {linkNewsletter && (
                 <Col className="pb-2 bg-dark bg-transparent" lg={3} md={6}>
-                  <div className="d-flex align-items-center gap-2 h4">
+                  <h2 className="d-flex align-items-center gap-2 h4">
                     <Icon color="white" icon="it-mail" />
                     Newsletter
-                  </div>
+                  </h2>
                   <p>Ricevi via email le novità di PA digitale 2026.</p>
                   <Button
                     tag={NoPrefetchLink}
