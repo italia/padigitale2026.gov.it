@@ -3,6 +3,7 @@ import { Hero as HeroComponent, HeroTitle, Icon } from "design-react-kit";
 import Link from "next/link";
 import { SRCImage } from "react-datocms";
 import type { HeroRecord } from "@/graphql/generated";
+import { getButtonContext } from "@/src/lib/buttons";
 import { Breadcrumbs } from "../Breadcrumbs";
 import styles from "./index.module.scss";
 
@@ -48,6 +49,10 @@ export function Hero({ props }: { props: HeroRecord }) {
     image,
     updateDate,
   } = props;
+  const buttonContext = getButtonContext(button);
+  const buttonContextText = buttonContext && (
+    <span className="visually-hidden">{` — ${buttonContext}`}</span>
+  );
   return (
     <HeroComponent className={cn("wrapper", { "light-theme": lightTheme })}>
       <div
@@ -100,6 +105,7 @@ export function Hero({ props }: { props: HeroRecord }) {
                     title={getButtonTitle(button)}
                   >
                     {button.text}
+                    {buttonContextText}
                     {button.icon && (
                       <Icon
                         className="my-0"
@@ -120,6 +126,7 @@ export function Hero({ props }: { props: HeroRecord }) {
                     title={getButtonTitle(button)}
                   >
                     {button.text}
+                    {buttonContextText}
                     {button.icon && (
                       <Icon
                         className="my-0"

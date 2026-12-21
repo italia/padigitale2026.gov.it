@@ -3,6 +3,7 @@ import { Icon, Hero as SplitBannerComponent } from "design-react-kit";
 import Link from "next/link";
 import { SRCImage } from "react-datocms";
 import type { SplitBannerRecord } from "@/graphql/generated";
+import { getButtonContext } from "@/src/lib/buttons";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -47,6 +48,7 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
     imgLeft,
     button,
   } = props;
+  const buttonContext = getButtonContext(button);
   return (
     <SplitBannerComponent
       className={cn(
@@ -83,6 +85,9 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
                 title={getButtonTitle(button)}
               >
                 {button.text}
+                {buttonContext && (
+                  <span className="visually-hidden">{` — ${buttonContext}`}</span>
+                )}
                 {button.icon && (
                   <Icon
                     className="my-0"

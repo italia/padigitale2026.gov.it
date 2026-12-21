@@ -207,7 +207,12 @@ export default function Footer({ props }: { props: FooterQuery }) {
                     href={linkNewsletter.slug ? `/${linkNewsletter.slug}` : "#"}
                     title={`Vai alla pagina: ${linkNewsletter.title || ""}`}
                   >
-                    <span>Iscriviti</span>
+                    <span>
+                      Iscriviti
+                      {/* "Iscriviti" alone is too generic for assistive
+                          technologies. */}
+                      <span className="visually-hidden"> alla newsletter</span>
+                    </span>
                   </Button>
                 </Col>
               )}
