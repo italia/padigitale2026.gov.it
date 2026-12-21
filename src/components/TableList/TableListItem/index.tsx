@@ -50,16 +50,6 @@ export function TableListItem({ props }: { props: TableListItemRecord }) {
             className="fw-semibold text-nowrap d-flex align-items-center"
             href={getHref(link)}
             title={getTitle(link)}
-            aria-label={
-              date
-                ? `Data: ${new Intl.DateTimeFormat("it-IT", {
-                    timeZone: "Europe/Rome",
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric",
-                  }).format(Date.parse(date))}`
-                : undefined
-            }
           >
             <h3
               className="p-0 m-0"

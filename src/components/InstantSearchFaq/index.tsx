@@ -119,7 +119,6 @@ function SearchResults({ isFocused }: { isFocused: boolean }) {
                     href={`/${item.slug}`}
                     title={item.title || ""}
                     key={`faq-link-${item.id || idx}`}
-                    aria-label={`Vai alla domanda: ${item.title}`}
                   >
                     <div>
                       <h3

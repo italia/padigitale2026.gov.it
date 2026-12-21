@@ -79,7 +79,6 @@ export function TableListLinkItem({
           href={getHref(link)}
           title={getTitle(link)}
           target={link?.target as HTMLAttributeAnchorTarget}
-          aria-label={category ? `Categoria: ${category.label}` : undefined}
         >
           <div className="me-4">
             <h3
