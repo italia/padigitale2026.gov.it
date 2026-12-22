@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Select, Spinner } from "design-react-kit";
 import { useEffect, useMemo, useState } from "react";

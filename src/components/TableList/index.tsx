@@ -1,3 +1,5 @@
+"use client";
+
 import classNames from "classnames/bind";
 import { Icon } from "design-react-kit";
 import Link from "next/link";
