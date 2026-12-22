@@ -157,9 +157,16 @@ export function CardMisura({ props }: { props: CardMisuraRecord }) {
                   >
                     BENEFICIARI
                   </small>
-                  <p className="fw-semibold h6 mb-0">
-                    {entiBeneficiari.map((ente) => ente.label).join(", ")}
-                  </p>
+                  {/* A real list so assistive technologies announce the
+                      number of beneficiaries; shown inline, comma-separated. */}
+                  <ul className="list-unstyled fw-semibold h6 mb-0">
+                    {entiBeneficiari.map((ente, index) => (
+                      <li key={ente.id} className="d-inline">
+                        {ente.label?.trim()}
+                        {index < entiBeneficiari.length - 1 && ", "}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
