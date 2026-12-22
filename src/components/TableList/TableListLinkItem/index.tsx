@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { HTMLAttributeAnchorTarget } from "react";
 import type { TableListLinkItemRecord } from "@/graphql/generated";
 import styles from "@/src/components/CardBadge/index.module.scss";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 
 const cn = classNames.bind(styles);
 
@@ -126,6 +127,7 @@ export function TableListLinkItem({
               padding
             />
           </div>
+          <LinkTargetHint href={getHref(link)} target={link?.target} />
         </Link>
       </div>
     </div>

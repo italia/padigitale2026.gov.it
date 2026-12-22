@@ -3,6 +3,7 @@ import { Hero as HeroComponent, HeroTitle, Icon } from "design-react-kit";
 import Link from "next/link";
 import { RSCImage } from "react-datocms";
 import type { HeroRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { getButtonContext } from "@/src/lib/buttons";
 import { Breadcrumbs } from "../Breadcrumbs";
 import styles from "./index.module.scss";
@@ -116,6 +117,10 @@ export function Hero({ props }: { props: HeroRecord }) {
                         padding
                       />
                     )}
+                    <LinkTargetHint
+                      href={getButtonHref(button)}
+                      target={button.target || "_self"}
+                    />
                   </Link>
                 ) : (
                   <Link
@@ -137,6 +142,10 @@ export function Hero({ props }: { props: HeroRecord }) {
                         padding
                       />
                     )}
+                    <LinkTargetHint
+                      href={getButtonHref(button)}
+                      target={button.target || "_self"}
+                    />
                   </Link>
                 )}
               </div>

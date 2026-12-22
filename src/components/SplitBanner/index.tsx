@@ -3,6 +3,7 @@ import { Icon, Hero as SplitBannerComponent } from "design-react-kit";
 import Link from "next/link";
 import { RSCImage } from "react-datocms";
 import type { SplitBannerRecord } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { getButtonContext } from "@/src/lib/buttons";
 import styles from "./index.module.scss";
 
@@ -98,6 +99,10 @@ export function SplitBanner({ props }: { props: SplitBannerRecord }) {
                     padding
                   />
                 )}
+                <LinkTargetHint
+                  href={getButtonHref(button)}
+                  target={button.target || "_self"}
+                />
               </Link>
             )}
 

@@ -15,6 +15,7 @@ import type {
   CardImageFragmentFragment,
   CardsGridImagesFragmentFragment,
 } from "@/graphql/generated";
+import { linkTargetHintText } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -104,7 +105,7 @@ export function CardsGridImages({
                                   cardFragment?.href ||
                                   `/${cardFragment?.cmsPage?.slug}`
                                 }
-                                aria-label={"Questa immagine apre un link"}
+                                aria-label={`Questa immagine apre un link${linkTargetHintText(cardFragment?.href, cardFragment?.target)}`}
                                 target={cardFragment?.target || "_self"}
                               >
                                 {(captions && captions === "show" && (

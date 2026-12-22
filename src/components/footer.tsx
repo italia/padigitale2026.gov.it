@@ -17,6 +17,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { FooterQuery } from "@/graphql/generated";
 import { ACCESSIBILITY_STATEMENT_URL } from "@/lib/links";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { NoPrefetchLink } from "@/src/components/NoPrefetchLink";
 
 export default function Footer({ props }: { props: FooterQuery }) {
@@ -57,6 +58,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
                           width={153}
                           height={49}
                         />
+                        <LinkTargetHint target="_blank" />
                       </Link>
                     </li>
 
@@ -86,6 +88,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
                             </span>
                           </small>
                         </div>
+                        <LinkTargetHint target="_blank" />
                       </Link>
                     </li>
 
@@ -103,6 +106,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
                           width={217}
                           height={41}
                         />
+                        <LinkTargetHint target="_blank" />
                       </Link>
                     </li>
                   </ul>
@@ -236,6 +240,7 @@ export default function Footer({ props }: { props: FooterQuery }) {
             <li className="list-inline-item">
               <Link href={ACCESSIBILITY_STATEMENT_URL} target="_blank">
                 Dichiarazione di accessibilità
+                <LinkTargetHint target="_blank" />
               </Link>
             </li>
           </ul>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ElementType } from "react";
 import type { CardAttachmentRecord } from "@/graphql/generated";
 import { CardBadge } from "@/src/components/CardBadge";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -56,6 +57,10 @@ export function CardAttachment({
               className={cn("decoration-1")}
             >
               {title}
+              <LinkTargetHint
+                href={href || cmsAsset?.url}
+                target={targetLink}
+              />
             </Link>
           )}
           {!href && !cmsAsset?.url && (

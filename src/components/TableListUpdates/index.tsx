@@ -11,6 +11,7 @@ import type {
   TableListUpdateRecord,
   UpdateRecord,
 } from "@/graphql/generated";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import { usePages } from "@/src/contexts/PagesContext";
 import styles from "./index.module.scss";
 
@@ -330,6 +331,10 @@ export function TableListUpdates({
                   padding
                 />
               )}
+              <LinkTargetHint
+                href={getButtonHref(button)}
+                target={button.target || "_self"}
+              />
             </Link>
           </Col>
         </Row>

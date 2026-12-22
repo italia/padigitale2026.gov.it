@@ -11,6 +11,7 @@ import "dataviz-components/dist/style.css";
 import classNames from "classnames/bind";
 import { Icon, Spinner } from "design-react-kit";
 import Link from "next/link";
+import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
 
 const cn = classNames.bind(styles);
@@ -258,6 +259,10 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
                     padding
                   />
                 )}
+                <LinkTargetHint
+                  href={getButtonHref(button)}
+                  target={button.target || "_self"}
+                />
               </Link>
             </div>
           )}
