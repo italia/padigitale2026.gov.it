@@ -851,7 +851,9 @@ export function CardsGrid({
                           : ""
                       }`,
                       date: card.customUpdateDate,
-                      href: card.allegato?.url || "",
+                      // As the uploaded file, so that the card can announce
+                      // its format and size.
+                      cmsAsset: card.allegato,
                     } as CardAttachmentRecord;
 
                     return (
