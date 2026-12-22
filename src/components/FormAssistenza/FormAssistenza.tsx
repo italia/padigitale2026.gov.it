@@ -1,9 +1,5 @@
 "use client";
 
-import {
-  GoogleReCaptchaProvider,
-  useGoogleReCaptcha,
-} from "@google-recaptcha/react";
 import classNames from "classnames/bind";
 import {
   Alert,
@@ -16,6 +12,7 @@ import {
   TextArea,
 } from "design-react-kit";
 import Link from "next/link";
+import Script from "next/script";
 import { type SubmitEvent, useCallback, useRef, useState } from "react";
 import { z } from "zod";
 import type { FormAssistanceRecord } from "@/graphql/generated";
@@ -29,6 +26,8 @@ type FormStatus = "idle" | "loading" | "success" | "error";
 const OBJECT_MAX_LENGTH = 150;
 const DESCRIPTION_MAX_LENGTH = 32000;
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_V2_SITE_KEY ?? "";
+const RECAPTCHA_SCRIPT_URL =
+  "https://www.google.com/recaptcha/api.js?render=explicit";
 const EMAIL_SCHEMA = z.email();
 const PHONE_SCHEMA = z
   .string()
@@ -43,9 +42,34 @@ const PHONE_SCHEMA = z
     );
   });
 
-function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
+interface ReCaptcha {
+  ready(callback: () => void): void;
+  render(
+    container: HTMLElement,
+    parameters: {
+      sitekey: string;
+      size?: "normal" | "compact";
+      callback?: (token: string) => void;
+      "expired-callback"?: () => void;
+    },
+  ): number;
+  reset(widgetId?: number): void;
+}
+
+declare global {
+  interface Window {
+    grecaptcha?: ReCaptcha;
+  }
+}
+
+function FormAssistenzaContent({
+  props,
+  instance,
+}: {
+  props: FormAssistanceRecord;
+  instance: ReCaptcha | null;
+}) {
   const { id } = props;
-  const { instance, siteKey } = useGoogleReCaptcha();
   const recaptchaWidgetId = useRef<number | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [formState, setFormState] = useState({
@@ -69,7 +93,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
 
   const renderRecaptcha = useCallback(
     (container: HTMLDivElement | null) => {
-      if (!container || !instance || !siteKey) return;
+      if (!container || !instance || !RECAPTCHA_SITE_KEY) return;
 
       const widget = document.createElement("div");
       container.appendChild(widget);
@@ -77,7 +101,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
         if (widget.isConnected) setCaptchaToken(token);
       };
       const widgetId = instance.render(widget, {
-        sitekey: siteKey,
+        sitekey: RECAPTCHA_SITE_KEY,
         size: "normal",
         callback: updateToken,
         "expired-callback": () => updateToken(null),
@@ -90,7 +114,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
         widget.remove();
       };
     },
-    [instance, siteKey],
+    [instance],
   );
 
   // Logica per abilitare il bottone
@@ -531,9 +555,20 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
 }
 
 export function FormAssistenza({ props }: { props: FormAssistanceRecord }) {
+  const [instance, setInstance] = useState<ReCaptcha | null>(null);
+
+  // Load the reCAPTCHA script once per document and keep it across client
+  // navigations: removing and re-injecting it leaves a stale `grecaptcha`
+  // whose `render` throws on the reset `___grecaptcha_cfg`.
+  const handleScriptReady = useCallback(() => {
+    const grecaptcha = window.grecaptcha;
+    grecaptcha?.ready(() => setInstance(grecaptcha));
+  }, []);
+
   return (
-    <GoogleReCaptchaProvider type="v2-checkbox" siteKey={RECAPTCHA_SITE_KEY}>
-      <FormAssistenzaContent props={props} />
-    </GoogleReCaptchaProvider>
+    <>
+      <Script src={RECAPTCHA_SCRIPT_URL} onReady={handleScriptReady} />
+      <FormAssistenzaContent props={props} instance={instance} />
+    </>
   );
 }

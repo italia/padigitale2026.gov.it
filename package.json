@@ -18,7 +18,6 @@
   "dependencies": {
     "@datocms/cda-client": "0.3.2",
     "@datocms/cma-client": "6.11.0",
-    "@google-recaptcha/react": "2.5.3",
     "@marsidev/react-turnstile": "1.7.0",
     "@socialgouv/matomo-next": "1.15.1",
     "algoliasearch": "5.68.0",
