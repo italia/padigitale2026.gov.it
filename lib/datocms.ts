@@ -61,7 +61,11 @@ const baseOptions = {
 function getOptions(referer: string) {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://padigitale2026.gov.it";
-  const refererUrl = `${baseUrl}/api/${referer}`;
+  // The referer ends up in an HTTP header, which only accepts byte strings:
+  // percent-encode anything outside printable ASCII (e.g. slugs from
+  // non-Latin URLs) so lookups of unknown pages return 404 instead of 500.
+  const safeReferer = referer.replace(/[^\x21-\x7e]+/g, encodeURIComponent);
+  const refererUrl = `${baseUrl}/api/${safeReferer}`;
 
   return {
     ...baseOptions,
