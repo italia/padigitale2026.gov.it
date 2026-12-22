@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Spinner } from "design-react-kit";
+import { Alert, Button, Spinner } from "design-react-kit";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -68,7 +68,7 @@ function ConfermaContent() {
       <div className="row justify-content-center">
         <div className="col-md-8">
           {status === "success" ? (
-            <div className="alert alert-success" role="alert">
+            <Alert color="success" fade={false}>
               <h1 className="alert-heading h4">Indirizzo confermato</h1>
               <p>{message}</p>
               <hr />
@@ -78,9 +78,9 @@ function ConfermaContent() {
                   <Button color="primary">Torna alla home</Button>
                 </Link>
               </div>
-            </div>
+            </Alert>
           ) : (
-            <div className="alert alert-danger" role="alert">
+            <Alert color="danger" fade={false}>
               <h1 className="alert-heading h4">Errore durante la conferma</h1>
               <p>{message}</p>
               <hr />
@@ -92,7 +92,7 @@ function ConfermaContent() {
                   <Button color="primary">Torna alla home</Button>
                 </Link>
               </div>
-            </div>
+            </Alert>
           )}
         </div>
       </div>

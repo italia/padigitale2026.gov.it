@@ -9,7 +9,7 @@ import type { BloccoGraficoRecord } from "@/graphql/generated";
 import "dataviz-components/dist/style.css";
 
 import classNames from "classnames/bind";
-import { Icon, Spinner } from "design-react-kit";
+import { Alert, Icon, Spinner } from "design-react-kit";
 import Link from "next/link";
 import { LinkTargetHint } from "@/src/components/LinkTargetHint";
 import styles from "./index.module.scss";
@@ -184,12 +184,13 @@ export function BloccoGrafico({ props }: { props: BloccoGraficoRecord }) {
                 <>
                   <ChartWrapper {...chartWrapperProps} />
                   {isLinkCopied && (
-                    <div
-                      className="alert alert-success position-absolute top-100 start-50 translate-middle"
-                      role="alert"
+                    <Alert
+                      color="success"
+                      fade={false}
+                      className="position-absolute top-100 start-50 translate-middle"
                     >
                       Link copiato!
-                    </div>
+                    </Alert>
                   )}
                 </>
               ) : (

@@ -6,6 +6,7 @@ import {
 } from "@google-recaptcha/react";
 import classNames from "classnames/bind";
 import {
+  Alert,
   Button,
   Col,
   Form,
@@ -239,7 +240,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
         <h2 className="mb-5">Lascia i tuoi dati per essere contattato</h2>
         <div className="row">
           <div className="col-12 col-md-10">
-            <div className="alert alert-success" role="alert">
+            <Alert color="success" fade={false}>
               <h3 className="alert-heading h4">
                 Richiesta di assistenza inviata
               </h3>
@@ -248,7 +249,7 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
               <Button color="primary" onClick={resetForm}>
                 Invia una nuova richiesta
               </Button>
-            </div>
+            </Alert>
           </div>
         </div>
       </div>
@@ -268,9 +269,9 @@ function FormAssistenzaContent({ props }: { props: FormAssistanceRecord }) {
           <p className="text-muted">I campi con asterisco sono obbligatori</p>
 
           {status === "error" && (
-            <div className="alert alert-danger mt-3" role="alert">
+            <Alert color="danger" fade={false} className="mt-3">
               {message}
-            </div>
+            </Alert>
           )}
           <Form onSubmit={handleSubmit}>
             <Row className="mt-5">

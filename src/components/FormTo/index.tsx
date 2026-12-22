@@ -3,6 +3,7 @@
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import classNames from "classnames/bind";
 import {
+  Alert,
   Button,
   Col,
   Form,
@@ -165,14 +166,14 @@ export function FormTo({ props }: { props: FormToRecord }) {
         <h2 className="mb-5">Lascia i tuoi dati per essere contattato</h2>
         <div className="row">
           <div className="col-12 col-md-10">
-            <div className="alert alert-success" role="alert">
+            <Alert color="success" fade={false}>
               <h3 className="alert-heading h4">Messaggio inviato!</h3>
               <p>{message}</p>
               <hr />
               <Button color="primary" onClick={resetForm}>
                 Invia una nuova richiesta
               </Button>
-            </div>
+            </Alert>
           </div>
         </div>
       </div>
@@ -189,9 +190,9 @@ export function FormTo({ props }: { props: FormToRecord }) {
           <p className="text-muted">I campi con asterisco sono obbligatori</p>
 
           {status === "error" && (
-            <div className="alert alert-danger mt-3" role="alert">
+            <Alert color="danger" fade={false} className="mt-3">
               {message}
-            </div>
+            </Alert>
           )}
           <Form aria-labelledby={id} onSubmit={handleSubmit}>
             <Row className="mt-5">
@@ -361,9 +362,9 @@ export function FormTo({ props }: { props: FormToRecord }) {
               />
             )}
             {(!TURNSTILE_SITE_KEY || turnstileError) && (
-              <p className="alert alert-danger mt-3" role="alert">
+              <Alert tag="p" color="danger" fade={false} className="mt-3">
                 Verifica di sicurezza non disponibile. Riprova più tardi.
-              </p>
+              </Alert>
             )}
 
             <Row className="mt-4">

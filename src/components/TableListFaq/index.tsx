@@ -149,7 +149,7 @@ export function TableListFaq({
                           return (
                             badge && (
                               <Badge
-                                className={cn("badge me-2", {
+                                className={cn("me-2", {
                                   "lightgrey-bg-a3 text-primary":
                                     badge === "Nuovo",
                                   "neutral-1-bg-a2 text-dark":

@@ -1,5 +1,5 @@
 import classNames from "classnames/bind";
-import { Button, Col, Form, Input, Row, Select } from "design-react-kit";
+import { Alert, Button, Col, Form, Input, Row, Select } from "design-react-kit";
 import Link from "next/link";
 import { useState } from "react";
 import { z } from "zod";
@@ -111,14 +111,14 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
       <div className={cn("wrapper", "container-xxl px-md-4 py-5 my-5 mx-auto")}>
         <div className="row">
           <div className="col-12 col-md-10">
-            <div className="alert alert-success" role="alert">
+            <Alert color="success" fade={false}>
               <h2 className="alert-heading h4">Iscrizione completata!</h2>
               <p>{message}</p>
               <hr />
               <Button color="primary" onClick={resetForm}>
                 Iscrivere un&apos;altra email
               </Button>
-            </div>
+            </Alert>
           </div>
         </div>
       </div>
@@ -135,9 +135,9 @@ export function FormNewsletter({ props }: { props: FormNewsletterRecord }) {
           <p className="text-muted">I campi con asterisco sono obbligatori</p>
 
           {status === "error" && (
-            <div className="alert alert-danger mt-3" role="alert">
+            <Alert color="danger" fade={false} className="mt-3">
               {message}
-            </div>
+            </Alert>
           )}
           <Form>
             <Row className="mt-5">
