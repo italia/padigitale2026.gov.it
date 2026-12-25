@@ -24,7 +24,7 @@
         "react": "19.3.1",
         "react-datocms": "8.1.3",
         "react-dom": "19.3.1",
-        "react-instantsearch": "8.0.0",
+        "react-instantsearch": "8.0.1",
         "redis": "6.4.0",
         "uuid": "14.0.3",
         "zod": "4.6.7",
@@ -571,7 +571,7 @@
 
     "algoliasearch": ["algoliasearch@5.68.0", "", { "dependencies": { "@algolia/abtesting": "1.34.0", "@algolia/client-abtesting": "5.68.0", "@algolia/client-analytics": "5.68.0", "@algolia/client-common": "5.68.0", "@algolia/client-insights": "5.68.0", "@algolia/client-personalization": "5.68.0", "@algolia/client-query-suggestions": "5.68.0", "@algolia/client-search": "5.68.0", "@algolia/ingestion": "1.68.0", "@algolia/monitoring": "1.68.0", "@algolia/recommend": "5.68.0", "@algolia/requester-browser-xhr": "5.68.0", "@algolia/requester-fetch": "5.68.0", "@algolia/requester-node-http": "5.68.0" } }, "sha512-a+yQLFThLYFkd+VWw8q4Itwk0lIKAaKnAstgow2ogWwtOa9JR0qQP4xMD63aln0Mt4TkntveiGZuYR66ycNfzg=="],
 
-    "algoliasearch-helper": ["algoliasearch-helper@4.0.0", "", { "peerDependencies": { "algoliasearch": ">= 4 < 6" } }, "sha512-sIAcX+wMZCB5tUwi/nNOIxlj8juqOqAzxcUagTvg8yKCdUVMVVqSZBkuXZAb9UPNQ4YsFXtIuNANlQ/QgJVvsA=="],
+    "algoliasearch-helper": ["algoliasearch-helper@4.0.1", "", { "peerDependencies": { "algoliasearch": ">= 4 < 6" } }, "sha512-MsXkBx94ov1Opp+Nu7P/TKkiAPSE5rWZUoM5Erfkk3gvz7LMVvY80WrdTLYfkcQhpYb01k15kHn27tzpvfEK1A=="],
 
     "animejs": ["animejs@3.2.2", "", {}, "sha512-Ao95qWLpDPXXM+WrmwcKbl6uNlC5tjnowlaRYtuVDHHoygjtIPfDUoK9NthrlZsQSKjZXlmji2TrBUAVbiH0LQ=="],
 
@@ -957,9 +957,9 @@
 
     "inquirer": ["inquirer@8.2.7", "", { "dependencies": { "@inquirer/external-editor": "^1.0.0", "ansi-escapes": "^4.2.1", "chalk": "^4.1.1", "cli-cursor": "^3.1.0", "cli-width": "^3.0.0", "figures": "^3.0.0", "lodash": "^4.17.21", "mute-stream": "0.0.8", "ora": "^5.4.1", "run-async": "^2.4.0", "rxjs": "^7.5.5", "string-width": "^4.1.0", "strip-ansi": "^6.0.0", "through": "^2.3.6", "wrap-ansi": "^6.0.1" } }, "sha512-UjOaSel/iddGZJ5xP/Eixh6dY1XghiBw4XK13rCCIJcJfyhhoul/7KhLLUGtebEj6GDYM6Vnx/mVsjx2L/mFIA=="],
 
-    "instantsearch-core": ["instantsearch-core@1.0.0", "", { "dependencies": { "@swc/helpers": "0.5.18", "@types/dom-speech-recognition": "^0.0.1", "algoliasearch-helper": "4.0.0", "search-insights": "^2.17.2" } }, "sha512-u8jJK/N4pJbkbhRzExhf+d10p3jeOTyVSV+AR8doRAkQPOlLJceTe1hCfJlueCa/QzXCcDTCihcpck2g4R7mng=="],
+    "instantsearch-core": ["instantsearch-core@1.0.1", "", { "dependencies": { "@swc/helpers": "0.5.18", "@types/dom-speech-recognition": "^0.0.1", "algoliasearch-helper": "4.0.1", "search-insights": "^2.17.2" } }, "sha512-PO8sPxsnOwf8mVYJfBGq62hllvCJ/QuMN6k83dXzxZm2k8LHRzBmH6FBthlKqqgtIEoK9m3ekifzZrJ//Iugrw=="],
 
-    "instantsearch-ui-components": ["instantsearch-ui-components@1.0.0", "", { "dependencies": { "@swc/helpers": "0.5.18", "instantsearch-core": "1.0.0" } }, "sha512-qiJjop35eNf6nhRbu1ZSd3yhKaSJrpq+nHW1g8CugmJhrpX+s1wRLadNVzgg09J+qOgU12HOz83cKUzf0OGnmQ=="],
+    "instantsearch-ui-components": ["instantsearch-ui-components@1.0.1", "", { "dependencies": { "@swc/helpers": "0.5.18", "instantsearch-core": "1.0.1" } }, "sha512-53k6e/7mN8daIFuG1vuvDyTmvTnJOcbJoh19npRepdznuGH5zd0qYYvJGl/eaL/L6MqM3xearQn238Fc9yB7Ug=="],
 
     "intl-messageformat": ["intl-messageformat@12.2.2", "", { "dependencies": { "@formatjs/fast-memoize": "3.1.8", "@formatjs/icu-messageformat-parser": "3.5.23" } }, "sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ=="],
 
@@ -1341,9 +1341,9 @@
 
     "react-fast-compare": ["react-fast-compare@3.2.4", "", {}, "sha512-YbkgZfjvuokdt6zR8Oki8Bt4QXAZim/9HKSUr5J23GVyX2o8sYD/JlKSFrJvEFIPjotWvkGY7DgUS+udyr8cEw=="],
 
-    "react-instantsearch": ["react-instantsearch@8.0.0", "", { "dependencies": { "@swc/helpers": "0.5.18", "instantsearch-core": "1.0.0", "instantsearch-ui-components": "1.0.0", "react-instantsearch-core": "8.0.0" }, "peerDependencies": { "algoliasearch": ">= 4 < 6", "react": ">= 16.8.0 < 20", "react-dom": ">= 16.8.0 < 20" } }, "sha512-OQ5jEUcEZKf5wnPiyFc1Ng09wahRLpbTHYuHNTjbEko+nSp8iVDblmE2dTxjOH4JdICxVKv5SdY2viqaeSECjg=="],
+    "react-instantsearch": ["react-instantsearch@8.0.1", "", { "dependencies": { "@swc/helpers": "0.5.18", "instantsearch-core": "1.0.1", "instantsearch-ui-components": "1.0.1", "react-instantsearch-core": "8.0.1" }, "peerDependencies": { "algoliasearch": ">= 4 < 6", "react": ">= 16.8.0 < 20", "react-dom": ">= 16.8.0 < 20" } }, "sha512-GPVq/zfRB3teAmq00m9HWZuQUBPHVPGzQg/mq0mEzSNgBT6n3rZc8h4vAHoK7EfO3BHEyZIsqwaM+0vqdqrmUg=="],
 
-    "react-instantsearch-core": ["react-instantsearch-core@8.0.0", "", { "dependencies": { "@swc/helpers": "0.5.18", "algoliasearch-helper": "4.0.0", "instantsearch-core": "1.0.0", "use-sync-external-store": "^1.0.0" }, "peerDependencies": { "algoliasearch": ">= 4 < 6", "react": ">= 16.8.0 < 20" } }, "sha512-HE6jAzXqDtoBCE9l/ibiA3GWYPae2Rb2JAeEOuBvzx7ts6tZL9k7UQhjyq/p5N/hRFSy6YWQTGPxU0bY1CMg6g=="],
+    "react-instantsearch-core": ["react-instantsearch-core@8.0.1", "", { "dependencies": { "@swc/helpers": "0.5.18", "algoliasearch-helper": "4.0.1", "instantsearch-core": "1.0.1", "use-sync-external-store": "^1.0.0" }, "peerDependencies": { "algoliasearch": ">= 4 < 6", "react": ">= 16.8.0 < 20" } }, "sha512-u0l331QUjZ4Bi+ERxkyNoP+UfsswI/CP/xRUJhMLWBcWZXBG30Xi75lVdHXY4mhivCcRXCyBS1jIsNgw3BAl9A=="],
 
     "react-intersection-observer": ["react-intersection-observer@9.16.0", "", { "peerDependencies": { "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" }, "optionalPeers": ["react-dom"] }, "sha512-w9nJSEp+DrW9KmQmeWHQyfaP6b03v+TdXynaoA964Wxt7mdR3An11z4NNCQgL4gKSK7y1ver2Fq+JKH6CWEzUA=="],
 
