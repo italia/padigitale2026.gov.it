@@ -26,7 +26,7 @@
     "datocms-structured-text-to-plain-text": "6.0.0",
     "design-react-kit": "5.11.0",
     "dotenv": "18.0.10",
-    "graphql": "17.1.0",
+    "graphql": "17.2.0",
     "jose": "6.3.1",
     "jsforce": "3.13.4",
     "next": "16.5.3",
