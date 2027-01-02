@@ -127,11 +127,6 @@ const nextConfig: NextConfig = {
         destination: "/novita/newsletter",
         permanent: true,
       },
-      {
-        source: "/team-territoriali",
-        destination: "/supporto/team-territoriali",
-        permanent: true,
-      },
       // The CMS slug was missing a slash: keep the published URL working.
       {
         source:

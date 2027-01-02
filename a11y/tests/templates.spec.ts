@@ -16,7 +16,6 @@ const FIXED_PATHS = [
   "/supporto",
   "/supporto/domande-frequenti",
   "/supporto/richiedi-assistenza",
-  "/supporto/team-territoriali",
   "/cerca",
   "/open-data",
   "/a11y-check-not-found",

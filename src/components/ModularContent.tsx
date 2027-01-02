@@ -15,7 +15,6 @@ import type {
   FaqContentFragment,
   FormAssistanceRecord,
   FormNewsletterRecord,
-  FormToRecord,
   HeroRecord,
   HeroSearchRecord,
   ImageTextColumnRecord,
@@ -48,7 +47,6 @@ import { CardsGrid } from "@/src/components/CardsGrid";
 import { CardsGridImages } from "@/src/components/CardsGridImages";
 import { CardsListFilter } from "@/src/components/CardsListFilter";
 import { FormNewsletter } from "@/src/components/FormNewsletter";
-import { FormTo } from "@/src/components/FormTo";
 import { Hero } from "@/src/components/Hero";
 import { HeroSearch } from "@/src/components/HeroSearch";
 import { HeroWithData } from "@/src/components/HeroWithData";
@@ -295,8 +293,6 @@ export function ModularContent({
                     props={el as FormNewsletterRecord}
                   />
                 );
-              case "FormToRecord":
-                return <FormTo key={el.id} props={el as FormToRecord} />;
               case "FormAssistanceRecord":
                 return (
                   <FormAssistenza

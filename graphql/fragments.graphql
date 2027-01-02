@@ -923,11 +923,6 @@ fragment FormNewsletterFragment on FormNewsletterRecord {
   id
 }
 
-fragment FormToFragment on FormToRecord {
-  __typename
-  id
-}
-
 fragment FormAssistanceFragment on FormAssistanceRecord {
   __typename
   id
@@ -1074,9 +1069,6 @@ fragment PageContent on PageRecord {
     }
     ... on FormNewsletterRecord {
       ...FormNewsletterFragment
-    }
-    ... on FormToRecord {
-      ...FormToFragment
     }
     ... on HeroSearchRecord {
       ...HeroSearchFragment
@@ -1399,9 +1391,6 @@ fragment SupportoContent on SupportoRecord {
     }
     ... on ImmagineRecord {
       ...ImmagineFragment
-    }
-    ... on FormToRecord {
-      ...FormToFragment
     }
     ... on FormAssistanceRecord {
       ...FormAssistanceFragment

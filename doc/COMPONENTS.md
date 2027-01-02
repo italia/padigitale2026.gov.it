@@ -31,7 +31,6 @@ In linea generale, tutti i componenti sono nella directory `src/components/<Cart
 | Card risorse                      |  ✓   |    ✓    |    ✓    |    ✓     |         ✓         |  ✓   | `src/components/CardsGrid/index.tsx`           |
 | Form Assistenza                   |  ✓   |    -    |    -    |    ✓     |         -         |  -   | `src/components/FormAssistenza/index.tsx`      |
 | Form newsletter                   |  ✓   |    -    |    -    |    -     |         -         |  -   | `src/components/FormNewsletter/index.tsx`      |
-| Form TO                           |  ✓   |    -    |    -    |    ✓     |         -         |  -   | `src/components/FormTo/index.tsx`              |
 | Grafico                           |  ✓   |    ✓    |    ✓    |    ✓     |         ✓         |  ✓   | `src/components/BloccoGrafico/index.tsx`       |
 | Hero                              |  ✓   |    ✓    |    ✓    |    ✓     |         ✓         |  ✓   | `src/components/Hero/index.tsx`                |
 | Image text column                 |  ✓   |    -    |    -    |    -     |         -         |  -   | `src/components/ImageTextColumn/index.tsx`     |
